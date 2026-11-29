@@ -1,0 +1,15 @@
+{
+  "topic": "عقوبة انتهاك حرمة الحياة الخاصة على الإنترنت حسب قانون 175/2018",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A realistic contemporary scene showing this specific situation: نشر صور أو بيانات شخصية لشخص دون رضاه الصريح يُعد جريمة وفق قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018، وتُفرض عليها عقوبات حبس وغرامة تتفاوت بحسب المادة المعنية. ما هو تعريف انتهاك حرمة الحياة الخاصة في قانون تقنية المعلومات؟ المادة 25 من قانون 175/2018 تُعرّف انتهاك حرمة الحياة الخاصة بأنه أي نشر عبر شبكة معلوماتية أو أي وسيلة تقنية معلوماتية لمعلومات أو أخبار أو صور تمس خصوصية شخص دون موافقته الصريحة، بغض النظر عن صحة هذه المعلومات.\nLEGAL TOPIC: عقوبة انتهاك حرمة الحياة الخاصة على الإنترنت حسب قانون 175/2018\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: عقوبة انتهاك حرمة الحياة الخاصة على الإنترنت حسب قانون 175/2018 نشر صور أو بيانات شخصية لشخص دون رضاه الصريح يُعد جريمة وفق قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018، وتُفرض عليها عقوبات حبس وغرامة تتفاوت بحسب المادة المعنية. نشر صور أو بيانات شخصية لشخص دون رضاه الصريح يُعد جريمة وفق قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018، وتُفرض عل\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: d28a88badb2f",
+  "prompt_sha256": "23179db94452696652391d6c688bb5345b54201bea27111876e8aef84551ef29",
+  "image_sha256": "164620e15e7822410928b27cb6f0e27b9eaff61779046703733f12114f6253e5",
+  "image_path": "generated/blogger/reviewed/9a3da0f3e841d0.jpg",
+  "visual_description": "A realistic contemporary scene showing this specific situation: نشر صور أو بيانات شخصية لشخص دون رضاه الصريح يُعد جريمة وفق قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018، وتُفرض عليها عقوبات حبس وغرامة تتفاوت بحسب المادة المعنية. ما هو تعريف انتهاك حرمة الحياة الخاصة في قانون تقنية المعلومات؟ المادة 25 من قانون 175/2018 تُعرّف انتهاك حرمة الحياة الخاصة بأنه أي نشر عبر شبكة معلوماتية أو أي وسيلة تقنية معلوماتية لمعلومات أو أخبار أو صور تمس خصوصية شخص دون موافقته الصريحة، بغض النظر عن صحة هذه المعلومات.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {}
+}
