@@ -1,0 +1,27 @@
+{
+  "topic": "النقل كجزاء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A closed employee file beside a small stack of blank leave-request forms, no people or legible text.\nLEGAL TOPIC: النقل كجزاء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار نقل الموظف من مكان عمله لآخر كنوع من الجزاء التأديبي هو إجراء دقيق جداً، وأي خطأ في تنفيذه ممكن يحول القرار من أداة إدارية قانونية إلى مخالفة تفتح باب التعويض أو الإلغاء أمام القضاء، قبل ما تاخد قرار زي ده، لازم تراجع 3 علامات تحذيرية أساسية، أولها: هل النقل ده بيؤدي لخفض الدرجة الوظيفية أو الأجر أو بيغير في طبيعة العمل بشكل يمس المركز القانوني للموظف؟ لو الإجابة أيوة، فأنت هنا بتخرج من نطاق سلطة الإدارة في التن\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE TYPOGRAPHY BAN: do not render letters, words, numbers, pseudo-writing, gibberish, watermarks, sig\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 5236b9559f5e",
+  "prompt_sha256": "9697bb647b3809b7e6cf26c1c01eeb7e4178bacffd4fbeb9256708e9bbbd94fa",
+  "image_sha256": "9eedb26983b8c61bad63020e251f24f7c1f8fff36f5682a7acc717fc3e78797c",
+  "image_path": "generated/reels/row_17/20261115-1700-R015/run_46308147821/scenes/ai_scene_04.jpg",
+  "visual_description": "A closed employee file beside a small stack of blank leave-request forms, no people or legible text.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 7,
+  "qa_relevance_score": 7,
+  "qa_issues": [
+    "Prominent, legible, and misspelled generated text ('LEAVE RGUEST' and 'TACE' on the bookshelf frame) violates the brand/text rule for professional legal content.",
+    "The primary document is meant to be a leave request form, but the text is clearly misspelled, which is unacceptable for professional legal publishing.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "9eedb26983b8c61bad63020e251f24f7c1f8fff36f5682a7acc717fc3e78797c"
+}
