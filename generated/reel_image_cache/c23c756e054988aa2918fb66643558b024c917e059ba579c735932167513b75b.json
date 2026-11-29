@@ -1,0 +1,48 @@
+{
+  "cache_key": "c23c756e054988aa2918fb66643558b024c917e059ba579c735932167513b75b",
+  "image_sha256": "fdf87eacc8b896ad04f32df47014e6a42ada53ebe0a72175249e84275d54597c",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 10,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "Professional office desk setup with appropriate 9:16 aspect ratio.",
+      "Clean, uncluttered background that allows for clear focus on the legal documents.",
+      "Well-composed for professional publishing."
+    ],
+    "relevance_findings": [
+      "The image accurately reflects the visual brief of a legal environment (employment contract folder, blank paper, pen) relevant to the topic 'النقل كجزاء' (Transfer as a penalty/legal action).",
+      "It avoids human subjects while successfully conveying a professional/legal atmosphere."
+    ],
+    "reference_findings": [
+      "No external character reference was required or used."
+    ],
+    "issues": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "النقل كجزاء",
+  "image_brief": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing."
+}

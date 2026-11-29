@@ -1,0 +1,45 @@
+{
+  "cache_key": "004679af54f78c06acac8ce669e12613c44f0e683d65c4d0cb0bb1e7c320595e",
+  "image_sha256": "3c5e7d323db25997ab993f4d6deea5bbfe58c99c82d9e504b7bc9981e5b6e43d",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 9,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "The image is composed in a vertical 9:16 portrait format suitable for Reels.",
+      "The focal elements (calculators, documents, desk) are clearly visible and well-arranged."
+    ],
+    "relevance_findings": [
+      "The image effectively depicts payroll/financial documents and calculators, which aligns well with the brief regarding the topic of payroll-related legal issues.",
+      "The inclusion of a scale of justice adds professional legal context appropriate for the topic 'النقل كجزاء' (Transfer as a disciplinary penalty), often involving payroll/employment records."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "النقل كجزاء",
+  "image_brief": "A payroll statement and dated salary-payment records beside a calculator, all text blurred."
+}

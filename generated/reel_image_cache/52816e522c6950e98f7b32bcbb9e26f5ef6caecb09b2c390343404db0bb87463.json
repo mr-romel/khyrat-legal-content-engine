@@ -1,0 +1,48 @@
+{
+  "cache_key": "52816e522c6950e98f7b32bcbb9e26f5ef6caecb09b2c390343404db0bb87463",
+  "image_sha256": "45a5fa2d53445ebfdde69f0c4e7fd57b326fb3b92f3174a0a2d5fad1454ba5bf",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "HR"
+    ],
+    "composition_findings": [
+      "Clean, professional composition suitable for 9:16 vertical format.",
+      "Focal subject (HR folder) is clear and well-centered."
+    ],
+    "relevance_findings": [
+      "The image directly corresponds to the brief (HR folder, calendar, desk setting).",
+      "The scene contextually implies administrative or human resources legal matters (the topic of job transfer/sanction)."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The text 'HR' is present on the folder, but as this is a standard label for a folder in a professional context rather than 'invented writing' or gibberish, it is acceptable and supports the legal subject matter.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "النقل كجزاء",
+  "image_brief": "A modern HR folder beside a desk calendar and capped pen, clean still-life composition."
+}

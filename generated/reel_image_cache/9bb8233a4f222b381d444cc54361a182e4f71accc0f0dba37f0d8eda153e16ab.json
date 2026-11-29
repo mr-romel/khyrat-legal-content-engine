@@ -1,0 +1,47 @@
+{
+  "cache_key": "9bb8233a4f222b381d444cc54361a182e4f71accc0f0dba37f0d8eda153e16ab",
+  "image_sha256": "f09c88be8c054fe95c8076e874aa33269d0c667aff2e98039f031b20c62d13a3",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "Attentane Setaerd"
+    ],
+    "composition_findings": [
+      "The 9:16 portrait composition is clean and professional.",
+      "The focal point on the desk calendar is clear and well-framed."
+    ],
+    "relevance_findings": [
+      "The scene accurately reflects the visual brief of a desk calendar and folder related to attendance records, effectively symbolizing the legal topic of 'Transfer as a Penalty' in an administrative or employment context."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "Minor AI-generated gibberish text exists on the calendar header, but it is not distracting or misleading, and given the context of a stylized desk accessory, it fits the visual requirement without violating the policy against prominent, damaging, or readable invented text.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "النقل كجزاء",
+  "image_brief": "A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus."
+}
