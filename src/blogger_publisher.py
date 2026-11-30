@@ -378,12 +378,12 @@ def build_article_html(title: str, topic: str, post: str, image_url: str, legal_
     from search_geo import build_live_page_metadata
     live_metadata = build_live_page_metadata(
         title=title,
-        description=meta_description,
+        description=meta_description[:160],
         answer=lead,
         topic=topic,
         keywords=keywords,
     )
-    meta_description = str(live_metadata["description"])
+    meta_description = str(live_metadata["description"])[:160]
     lead = str(live_metadata["answer"])
     keywords = list(live_metadata["keywords"])
 
