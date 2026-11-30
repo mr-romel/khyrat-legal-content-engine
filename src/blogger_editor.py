@@ -49,5 +49,5 @@ def prepare_article(*, api_key: str, model: str, topic: str, post: str, legal_so
         raise RuntimeError("Blogger editor returned an incomplete article.")
     keywords = data.get("keywords", [])
     if not isinstance(keywords, list): keywords = []
-    meta_description = " ".join(str(data.get("meta_description", "")).split()).strip()[:180]
+    meta_description = " ".join(str(data.get("meta_description", "")).split()).strip()[:160]
     return {"title":str(data.get("title", "")).strip()[:110] or topic.strip(),"meta_description":meta_description,"excerpt":str(data.get("excerpt", "")).strip(),"lead":lead,"sections":clean_sections[:8],"faq":clean_faq,"keywords":[str(x).strip() for x in keywords[:10] if str(x).strip()]}
