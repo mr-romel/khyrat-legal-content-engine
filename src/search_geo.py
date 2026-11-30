@@ -204,7 +204,7 @@ def build_live_page_metadata(*, title: str, description: str, answer: str, topic
     """Normalize metadata from the actual reviewed article; never invent legal claims or sources."""
     clean_title = _clean(title, 110)
     clean_answer = _clean(answer, 1200)
-    clean_description = _clean(description, 180) or _clean(clean_answer, 155)
+    clean_description = _clean(description, 160) or _clean(clean_answer, 155)
     clean_keywords = list(dict.fromkeys(_clean(item, 60) for item in (keywords or []) if _clean(item, 60)))[:12]
     if not clean_title or not clean_answer:
         raise ValueError("Live page metadata requires a real article title and answer-first lead.")
