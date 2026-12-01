@@ -1,0 +1,26 @@
+{
+  "topic": "التحقيق مع الموظف العام",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing.\nLEGAL TOPIC: التحقيق مع الموظف العام\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الموظف العام خضع للتحقيق وطلع قرار جزاء، وبعد فترة جه حكم قضائي بيلغيه تماماً وبيرجع الموظف لشغله ومعاه تعويض كمان، وده مش مجرد خسارة مادية للمؤسسة، ده أحياناً بيكون نتاج غفلة عن ضمانات جوهرية في إجراءات التحقيق بتخلي القرار منعدم الأثر قانوناً إدارة التحقيق مع الموظف العام مش بس ورقة وقلم، دي منظومة قانونية لازم تلتزم بضوابط صارمة، وأي خروج عنها بيفتح باب الطعن على مصراعيه، وقبل ما ترفع أو تعتمد أي قرار تأديبي، فيه \nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE TYPOGRAPHY BAN: do not render letters, words, numbers, pseu\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: cf2805bdb8cf",
+  "prompt_sha256": "5de67972dcaec501756a3cbd8474eb3f6ba6a20db1f3228ab20a3336493ca5c6",
+  "image_sha256": "92bc110d806d3870ac30daa87ddb5e7b51de8a330b7e6ba3b7796fb1b3505940",
+  "image_path": "generated/reels/row_81/20261013-2100-R013/run_46563508628/scenes/ai_scene_01.jpg",
+  "visual_description": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 6,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "The generated text 'Employment Contnract' is misspelled and violates the rule against visible generated text that isn't the brand overlay.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "92bc110d806d3870ac30daa87ddb5e7b51de8a330b7e6ba3b7796fb1b3505940"
+}

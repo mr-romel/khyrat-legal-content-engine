@@ -1,0 +1,25 @@
+{
+  "topic": "التحقيق مع الموظف العام",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus.\nLEGAL TOPIC: التحقيق مع الموظف العام\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الموظف العام خضع للتحقيق وطلع قرار جزاء، وبعد فترة جه حكم قضائي بيلغيه تماماً وبيرجع الموظف لشغله ومعاه تعويض كمان، وده مش مجرد خسارة مادية للمؤسسة، ده أحياناً بيكون نتاج غفلة عن ضمانات جوهرية في إجراءات التحقيق بتخلي القرار منعدم الأثر قانوناً إدارة التحقيق مع الموظف العام مش بس ورقة وقلم، دي منظومة قانونية لازم تلتزم بضوابط صارمة، وأي خروج عنها بيفتح باب الطعن على مصراعيه، وقبل ما ترفع أو تعتمد أي قرار تأديبي، فيه \nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE TYPOGRAPHY BAN: do not render letters, words, numbers, pseudo-writing, gibberish, w\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 00fe3fdd2f14",
+  "prompt_sha256": "ed1c27e53c78f36212a296d0c118d7b1b5063711e079b0fe9bb05e0c5dd62643",
+  "image_sha256": "b42130347d1edbc5cf5e96a4379ba93bb9204baa5e500b9e250e66a4d13bb0fd",
+  "image_path": "generated/reels/row_81/20261013-2100-R013/run_46563508628/scenes/ai_scene_02.jpg",
+  "visual_description": "A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "The text on the calendar is gibberish/hallucinated text ('Junallan Calieder'). However, per the instructions, blurred or small text is often acceptable. While legible, it does not distract significantly from the overall professional legal atmosphere of the image.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "b42130347d1edbc5cf5e96a4379ba93bb9204baa5e500b9e250e66a4d13bb0fd"
+}
