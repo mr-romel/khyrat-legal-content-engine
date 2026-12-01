@@ -1,0 +1,48 @@
+{
+  "cache_key": "255cb452a8fa321bf1fe91c35b60fd9a041fff81ad5fb7ef1de29540d0dfd6ba",
+  "image_sha256": "b42130347d1edbc5cf5e96a4379ba93bb9204baa5e500b9e250e66a4d13bb0fd",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 9,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "Junallan Calieder"
+    ],
+    "composition_findings": [
+      "The image is professionally composed for a 9:16 portrait format.",
+      "The focus on the calendar and desk setting provides a clear and relevant legal context."
+    ],
+    "relevance_findings": [
+      "The scene effectively communicates the professional, record-keeping environment related to legal inquiries.",
+      "The inclusion of a gavel reinforces the legal theme while maintaining the brief's focus on the office/desk setting."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The text on the calendar is gibberish/hallucinated text ('Junallan Calieder'). However, per the instructions, blurred or small text is often acceptable. While legible, it does not distract significantly from the overall professional legal atmosphere of the image.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "التحقيق مع الموظف العام",
+  "image_brief": "A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus."
+}
