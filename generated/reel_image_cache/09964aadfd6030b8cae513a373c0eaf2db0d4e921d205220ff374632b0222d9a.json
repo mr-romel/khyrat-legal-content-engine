@@ -1,0 +1,50 @@
+{
+  "cache_key": "09964aadfd6030b8cae513a373c0eaf2db0d4e921d205220ff374632b0222d9a",
+  "image_sha256": "1b34d6d21b795db49f4ff95c5b03ca50c2f899d4a24583c739060ee8375b7406",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 8,
+    "relevance_score": 7,
+    "reference_score": 100,
+    "overall_score": 6,
+    "text_detected": true,
+    "detected_text": [
+      "Leave equertyer Files"
+    ],
+    "composition_findings": [
+      "The composition is clean and professional, suitable for the 9:16 portrait format."
+    ],
+    "relevance_findings": [
+      "The image successfully depicts a stack of documents/files, which aligns with the request for an employee file/leave-request form theme.",
+      "The visual theme is appropriate for the legal topic of employment sanctions."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The generated image contains clearly legible and nonsensical invented text ('Leave equertyer Files') on the document, which violates the brand overlay rule regarding generated typography.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "regeneration_prompt": "A professional, minimalist photograph of a closed employee file folder resting on a desk next to a small stack of blank, clean leave-request forms. No legible text, no writing, no gibberish on the papers. Soft office lighting, high quality, 9:16 aspect ratio. Professional, clean, and empty of any characters or signs.",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "qa_policy_override": "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  },
+  "topic": "قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلطة، والمحكمة الإدارية العليا بتعتبر الانحراف بالسلطة هو استعمال جهة الإدارة لسلطتها لغير الغرض الذي م",
+  "image_brief": "A closed employee file beside a small stack of blank leave-request forms, no people or legible text."
+}

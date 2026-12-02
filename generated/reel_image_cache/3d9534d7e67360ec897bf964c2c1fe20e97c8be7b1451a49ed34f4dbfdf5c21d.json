@@ -1,0 +1,49 @@
+{
+  "cache_key": "3d9534d7e67360ec897bf964c2c1fe20e97c8be7b1451a49ed34f4dbfdf5c21d",
+  "image_sha256": "b7ff35a372dfb155979a5386dde433ec37190cfbb7989c772f9229b7885a77fe",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 8,
+    "relevance_score": 9,
+    "reference_score": 100,
+    "overall_score": 7,
+    "text_detected": true,
+    "detected_text": [
+      "Employment Contract"
+    ],
+    "composition_findings": [
+      "The composition is clean and fits the 9:16 portrait format well."
+    ],
+    "relevance_findings": [
+      "The image successfully conveys an employment legal setting as requested."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The generated image contains explicit English text ('Employment Contract') which violates the BRAND OVERLAY RULE stating 'Any other visible generated text... is a defect'.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "regeneration_prompt": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people, no readable writing, no text on the document, professional legal environment, 9:16 aspect ratio.",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "qa_policy_override": "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  },
+  "topic": "قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلطة، والمحكمة الإدارية العليا بتعتبر الانحراف بالسلطة هو استعمال جهة الإدارة لسلطتها لغير الغرض الذي م",
+  "image_brief": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing."
+}

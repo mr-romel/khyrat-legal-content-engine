@@ -1,0 +1,46 @@
+{
+  "cache_key": "f98fbd5a173c417aa3530400c8b91a539ab27a7e54f9c2385db1fca5e4bfdced",
+  "image_sha256": "00a476c8bd49a785a60d0ec0db19ee23db6eb14af7a6539952cab582740ab5e1",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 10,
+    "text_detected": true,
+    "detected_text": [
+      "Payroll"
+    ],
+    "composition_findings": [
+      "The 9:16 portrait composition is well-balanced and professional, providing a clean focus on the legal-themed desk arrangement."
+    ],
+    "relevance_findings": [
+      "The image perfectly aligns with the payroll/legal brief, using the requested objects (calculator, folder, card) to symbolize employment-related financial/legal matters."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The generated text 'Payroll' is present on the document, but it is minimal, not distracting, and aligns with the professional context of the brief. It does not constitute a defect that damages the image.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلطة، والمحكمة الإدارية العليا بتعتبر الانحراف بالسلطة هو استعمال جهة الإدارة لسلطتها لغير الغرض الذي م",
+  "image_brief": "A payroll folder beside a calculator and a bank card, no visible numbers, names, or writing."
+}
