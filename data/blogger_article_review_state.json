@@ -28,6 +28,7 @@
     "2579685566696533390",
     "2607229777577527437",
     "2693088943540723493",
+    "2695014462935497307",
     "2872138824328948416",
     "2888718598669693310",
     "2969177969635672665",
@@ -46,6 +47,7 @@
     "3571749436976022944",
     "3612964115821449082",
     "3687439753170034322",
+    "3804882436704146888",
     "3889411763660278859",
     "3927766219661379031",
     "3927900266699058774",
@@ -88,6 +90,7 @@
     "5862028897646834134",
     "5909965978332251540",
     "5926460702820086343",
+    "6017362871689727078",
     "6043169212895093157",
     "6082585832973242203",
     "613771652767296110",
@@ -151,6 +154,7 @@
     "8849532992781769712",
     "8871383229951432517",
     "8887223368087413645",
+    "8889440291810451093",
     "8898932705474600514",
     "9149754378387030439",
     "9173586986861106759",
@@ -159,12 +163,22 @@
   ],
   "failed_ids": [
     {
-      "id": "1083670436835632939",
-      "title": "جريمة انتهاك حرمة الحياة الخاصة عبر الإنترنت في مصر: عقوبتها وضوابطها",
+      "id": "4838864691844690091",
+      "title": "انتهاك حرمة الحياة الخاصة: عملية قبل النشر",
+      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (400) | openrouter: RuntimeError (no HTTP status)"
+    },
+    {
+      "id": "9031689047413543028",
+      "title": "متى يعتبر امتناع الإدارة قراراً يتيح الطعن أمام مجلس الدولة؟",
+      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (400) | openrouter: RuntimeError (no HTTP status)"
+    },
+    {
+      "id": "101850462059147203",
+      "title": "امتناع الإدارة: 3 علامات تحذيرية قبل رفع الدعوى",
       "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (429) | openrouter: RuntimeError (no HTTP status)"
     }
   ],
-  "last_batch_success_count": 6,
-  "last_title": "عقوبة انتهاك حرمة الحياة الخاصة على الإنترنت حسب قانون 175/2018",
-  "last_post_url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_29.html"
+  "last_batch_success_count": 4,
+  "last_title": "انتهاك حرمة الحياة الخاصة على السوشيال ميديا حسب قانون 175/2018",
+  "last_post_url": "https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_964.html"
 }

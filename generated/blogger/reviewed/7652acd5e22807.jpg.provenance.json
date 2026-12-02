@@ -1,0 +1,15 @@
+{
+  "topic": "امتناع الإدارة في مصر: كيف تتعرف على 3 علامات تحذيرية قبل رفع الطعن",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A realistic contemporary scene showing this specific situation: إذا قدمت طلبًا لجهة إدارية ولم يصدر عنها قرار خلال المدة المحددة قانونًا، فهذا يُعرّف بـ«امتناع الإدارة» ويمكن الطعن فيه بشرط تحقق ثلاث علامات تحذيرية أساسية. ما هو امتناع الإدارة ومتى يُصنّف كقرار إداري؟ امتناع الإدارة يعني عدم اتخاذ الجهة الإدارية قرارًا كان من الواجب عليها اتخاذه وفقًا لنص قانوني أو لائحة ملزمة. يُصنّف هذا الامتناع كقرار إداري نهائي يمكن الطعن فيه أمام محكمة القضاء الإداري. لا يُعدّ الامتناع قرارًا إذا لم يكن هناك نص يُلزم الجهة باتخاذ إجراء.\nLEGAL TOPIC: امتناع الإدارة في مصر: كيف تتعرف على 3 علامات تحذيرية قبل رفع الطعن\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: امتناع الإدارة في مصر: كيف تتعرف على 3 علامات تحذيرية قبل رفع الطعن إذا قدمت طلبًا لجهة إدارية ولم يصدر عنها قرار خلال المدة المحددة قانونًا، فهذا يُعرّف بـ«امتناع الإدارة» ويمكن الطعن فيه بشرط تحقق ثلاث علامات تحذيرية أساسية. إذا قدمت طلبًا لجهة إدارية ولم يصدر عنها قرار خلال المدة المحددة قانونًا، فهذا يُعرّف بـ«امتناع الإدارة» ويمكن الط\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 33a9d9107001",
+  "prompt_sha256": "cb4d226a72219cc5fe096636e6d8a812c54862e38e2f306c28893a2927357039",
+  "image_sha256": "0cd28261ef2a9c89e456d63f92668a6e4e214e2c02b6512a659ebbf0b4853f27",
+  "image_path": "generated/blogger/reviewed/7652acd5e22807.jpg",
+  "visual_description": "A realistic contemporary scene showing this specific situation: إذا قدمت طلبًا لجهة إدارية ولم يصدر عنها قرار خلال المدة المحددة قانونًا، فهذا يُعرّف بـ«امتناع الإدارة» ويمكن الطعن فيه بشرط تحقق ثلاث علامات تحذيرية أساسية. ما هو امتناع الإدارة ومتى يُصنّف كقرار إداري؟ امتناع الإدارة يعني عدم اتخاذ الجهة الإدارية قرارًا كان من الواجب عليها اتخاذه وفقًا لنص قانوني أو لائحة ملزمة. يُصنّف هذا الامتناع كقرار إداري نهائي يمكن الطعن فيه أمام محكمة القضاء الإداري. لا يُعدّ الامتناع قرارًا إذا لم يكن هناك نص يُلزم الجهة باتخاذ إجراء.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {}
+}
