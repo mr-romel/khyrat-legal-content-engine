@@ -1,0 +1,26 @@
+{
+  "topic": "قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلطة، والمحكمة الإدارية العليا بتعتبر الانحراف بالسلطة هو استعمال جهة الإدارة لسلطتها لغير الغرض الذي م",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing.\nLEGAL TOPIC: قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلط\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرارات الجزاء في الشغل، زي الخصم أو الوقف عن العمل، مش مجرد سلطة في إيد المدير، دي مسؤولية قانونية لو خرجت عن مسارها بتتحول لـ انحراف بالسلطة، والمحكمة الإدارية العليا بتعتبر الانحراف بالسلطة هو استعمال جهة الإدارة لسلطتها لغير الغرض الذي من أجله مُنحت، وده معناه إن الهدف لازم يكون مصلحة العمل مش تصفية حسابات أو ممارسة ضغوط، والمبدأ ده مستقر عليه في أحكامها عشان يحمي الموظف من التعسف ويضمن إن القرارات بتصدر بناءً على\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: adaba7b68465",
+  "prompt_sha256": "65727d7c8844fb378e99464f243f3f1f044794a9a47a724e60ae9dec04a16aec",
+  "image_sha256": "b7ff35a372dfb155979a5386dde433ec37190cfbb7989c772f9229b7885a77fe",
+  "image_path": "generated/reels/row_85/20261009-1500-R009/run_46866869570/scenes/ai_scene_01.jpg",
+  "visual_description": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 7,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "The generated image contains explicit English text ('Employment Contract') which violates the BRAND OVERLAY RULE stating 'Any other visible generated text... is a defect'.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "b7ff35a372dfb155979a5386dde433ec37190cfbb7989c772f9229b7885a77fe"
+}
