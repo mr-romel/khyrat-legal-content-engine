@@ -9,7 +9,6 @@ from __future__ import annotations
 import re
 from typing import Any
 
-ARABIC_WORDS = re.compile(r"[\\u0621-\\u064a\\u0660-\\u0669A-Za-z0-9]+")
 QUESTION_MARKERS = ("؟", "هل ", "كيف ", "ازاي ", "إزاي ", "ما هي", "ما هو", "متى ", "لماذا ")
 SERVICE_MARKERS = ("محامي", "مكتب محاماة", "استشارة", "توكيل", "خدمات قانونية", "صياغة عقد", "مراجعة عقد")
 HOW_TO_MARKERS = ("ازاي", "إزاي", "كيف", "ماذا أفعل", "أعمل إيه", "اعمل ايه")
@@ -17,7 +16,7 @@ HOW_TO_MARKERS = ("ازاي", "إزاي", "كيف", "ماذا أفعل", "أعم
 
 def clean_text(value: Any, limit: int = 5000) -> str:
     text = re.sub(r"<[^>]+>", " ", str(value or ""))
-    text = re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
     return text[:limit]
 
 
@@ -36,19 +35,18 @@ def extract_direct_answer(content: str, limit: int = 320) -> str:
     text = clean_text(content)
     if not text:
         return ""
-    # Prefer the first complete sentence, preserving a useful stand-alone answer.
-    parts = re.split(r"(?<=[.!؟])\\s+", text)
+    parts = re.split(r"(?<=[.!؟])\s+", text)
     answer = next((part.strip() for part in parts if len(part.strip()) >= 35), text)
-    return answer[:limit].rstrip(" ،؛:") 
+    return answer[:limit].rstrip(" ،؛:")
 
 
 def build_visibility_brief(*, topic: str, content: str = "", platform: str = "BLOGGER",
                            jurisdiction: str = "مصر", observed_queries: list[str] | None = None) -> dict[str, Any]:
-    """Create a reusable, evidence-aware brief; never invent search-volume or rank data."""
+    """Create an evidence-aware brief; never invent search-volume or rank data."""
     clean_topic = clean_text(topic, 180)
     body = clean_text(content)
     intent = infer_search_intent(clean_topic, body)
-    queries = []
+    queries: list[str] = []
     for query in observed_queries or []:
         value = clean_text(query, 180)
         if value and value.casefold() not in {x.casefold() for x in queries}:
@@ -93,11 +91,7 @@ def build_visibility_brief(*, topic: str, content: str = "", platform: str = "BL
 
 def build_aso_listing(*, app_name: str, short_description: str, full_description: str,
                       platform: str, keywords: str = "") -> dict[str, str]:
-    """Validate supplied, factual app-store copy against common listing field limits.
-
-    This does not submit a listing. Feature claims must be supplied and verified
-    by the app owner; the function will not invent app capabilities.
-    """
+    """Validate supplied app-store copy; this does not submit a listing."""
     store = str(platform or "").strip().lower()
     if store not in {"google_play", "app_store"}:
         raise ValueError("platform must be google_play or app_store")
