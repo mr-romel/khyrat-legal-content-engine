@@ -31,6 +31,51 @@ def norm_title(value: str) -> str:
     return " ".join(re.findall(r"[\w\u0600-\u06ff]+", value))
 
 
+def extract_structured_data(html: str) -> tuple[list[str], int]:
+    """Return Schema.org @types and count of malformed JSON-LD script blocks."""
+    types: set[str] = set()
+    invalid = 0
+
+    def walk(value: object) -> None:
+        if isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, dict):
+            raw_type = value.get("@type", [])
+            values = raw_type if isinstance(raw_type, list) else [raw_type]
+            for item in values:
+                if isinstance(item, str) and item.strip():
+                    types.add(item.strip().rsplit("/", 1)[-1])
+            graph = value.get("@graph")
+            if graph is not None:
+                walk(graph)
+            for key, nested in value.items():
+                if key not in {"@type", "@graph", "@context"}:
+                    if isinstance(nested, (dict, list)):
+                        walk(nested)
+
+    scripts = re.findall(
+        r"<script\\b(?=[^>]*type=['\\\"]application/ld\\+json['\\\"])[^>]*>(.*?)</script\\s*>",
+        str(html or ""), re.I | re.S,
+    )
+    for raw in scripts:
+        try:
+            walk(json.loads(unescape(raw).strip()))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            invalid += 1
+    return sorted(types), invalid
+
+
+def has_meta_property(html: str, property_name: str) -> bool:
+    """Check Open Graph metadata regardless of attribute order."""
+    for tag in re.findall(r"<meta\\b[^>]*>", str(html or ""), re.I):
+        prop = re.search(r"\\bproperty=['\\\"]([^'\\\"]+)['\\\"]", tag, re.I)
+        if prop and prop.group(1).strip().casefold() == property_name.casefold():
+            content = re.search(r"\\bcontent=['\\\"]([^'\\\"]*)['\\\"]", tag, re.I)
+            return bool(content and content.group(1).strip())
+    return False
+
+
 def fetch(url: str) -> tuple[int, str, str]:
     response = requests.get(url, headers=HEADERS, timeout=TIMEOUT, allow_redirects=True)
     return response.status_code, response.url, response.text
@@ -138,10 +183,17 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
         image_tags = re.findall(r"<img\b[^>]*>", page_html, re.I)
         images_missing_alt = sum(1 for tag in image_tags if not re.search(r"\balt=['\"][^'\"]+['\"]", tag, re.I))
         noindex = bool(re.search(r"<meta[^>]+name=['\\\"]robots['\\\"][^>]+content=['\\\"][^'\\\"]*noindex", page_html, re.I))
+        schema_types, invalid_json_ld = extract_structured_data(page_html)
+        has_article_schema = bool(set(schema_types) & {"Article", "BlogPosting", "NewsArticle"})
+        has_og_title = has_meta_property(page_html, "og:title")
+        has_og_description = has_meta_property(page_html, "og:description")
         page = {"title": item["title"], "url": url, "http_status": status,
                 "html_title": title_tag, "meta_description": meta_description,
                 "canonical": canonical, "h1_count": h1_count,
                 "images": len(image_tags), "images_missing_alt": images_missing_alt,
+                "structured_data_types": schema_types, "has_article_schema": has_article_schema,
+                "invalid_json_ld_blocks": invalid_json_ld,
+                "has_og_title": has_og_title, "has_og_description": has_og_description,
                 "noindex": noindex}
         page_audits.append(page)
         # Keep the audit comprehensive without hammering Blogger's public pages.
@@ -171,6 +223,15 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
         if images_missing_alt:
             findings.append({"severity": "LOW", "code": "IMAGE_ALT_MISSING",
                              "message": f"{images_missing_alt} of {len(image_tags)} images have no alt text.", "title": item["title"], "url": url})
+        if invalid_json_ld:
+            findings.append({"severity": "MEDIUM", "code": "INVALID_JSON_LD",
+                             "message": f"{invalid_json_ld} JSON-LD block(s) could not be parsed.", "title": item["title"], "url": url})
+        if not has_article_schema:
+            findings.append({"severity": "LOW", "code": "MISSING_ARTICLE_STRUCTURED_DATA",
+                             "message": "No Article/BlogPosting structured data detected; review whether valid article schema can be added by the Blogger theme.", "title": item["title"], "url": url})
+        if not has_og_title or not has_og_description:
+            findings.append({"severity": "LOW", "code": "OPEN_GRAPH_METADATA_INCOMPLETE",
+                             "message": "Open Graph title or description is missing; social preview metadata should be reviewed.", "title": item["title"], "url": url})
 
     counts = Counter(x["normalized_title"] for x in entries if x["normalized_title"])
     for item in entries:
