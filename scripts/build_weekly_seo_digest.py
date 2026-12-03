@@ -28,6 +28,8 @@ def build_weekly_digest(audit: dict[str, Any], growth: dict[str, Any]) -> str:
         f"- CTR: {round(float(measurement.get('ctr', 0) or 0) * 100, 2)}%",
         f"- استعلامات البحث المرصودة: {measurement.get('queries_with_data', 0)}",
         f"- فرص الصفحة الثانية (مراكز 11–20): {measurement.get('page_two_keywords', 0)}",
+        f"- جميع فرص الترتيب المرصودة: {measurement.get('ranking_opportunities', 0)}",
+        f"- توزيع المراكز: {measurement.get('ranking_bucket_counts', {})}",
         "",
         "## أهم الإصلاحات الفنية",
         "",
@@ -59,6 +61,22 @@ def build_weekly_digest(audit: dict[str, Any], growth: dict[str, Any]) -> str:
             lines.append(f"   - رابط داخلي مقترح: [{suggestion.get('title', 'مقال مرتبط')}]({suggestion.get('url', '')})")
     if not priorities:
         lines.append("- لا توجد أولويات صفحات في هذه اللقطة.")
+    lines += [
+        "",
+        "## فرص تحسين الترتيب من المركز الأول وما بعد الخمسين",
+        "",
+    ]
+    ranking = growth.get("ranking_opportunities", [])
+    if ranking:
+        for item in ranking[:50]:
+            lines.append(
+                f"- **{item.get('query', '')}** — المركز {item.get('position', '')} "
+                f"({item.get('ranking_bucket', '')})، ظهور {item.get('impressions', '')}، "
+                f"CTR {item.get('ctr_percent', '')}%، المقال: {item.get('article_title') or item.get('page', '')}"
+            )
+            lines.append(f"  - الإجراء: {item.get('recommended_action', '')}")
+    else:
+        lines.append("- لم تُسترجع استعلامات كافية من Search Console لهذه الفترة.")
     lines += [
         "",
         "## كلمات الصفحة الثانية",
