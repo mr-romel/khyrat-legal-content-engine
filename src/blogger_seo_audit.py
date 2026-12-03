@@ -229,6 +229,31 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
             findings.append({"severity": "LOW", "code": "OPEN_GRAPH_METADATA_INCOMPLETE",
                              "message": "Open Graph title or description is missing; social preview metadata should be reviewed.", "title": item["title"], "url": url})
 
+    description_counts = Counter(
+        norm_title(page.get("meta_description", ""))
+        for page in page_audits if norm_title(page.get("meta_description", ""))
+    )
+    duplicate_description_pages = []
+    duplicate_description_groups = []
+    grouped_descriptions = {}
+    for page in page_audits:
+        normalized_description = norm_title(page.get("meta_description", ""))
+        if normalized_description and description_counts[normalized_description] > 1:
+            duplicate_description_pages.append(page["url"])
+            grouped_descriptions.setdefault(normalized_description, {
+                "description": page.get("meta_description", ""),
+                "count": description_counts[normalized_description],
+                "urls": [],
+            })["urls"].append(page["url"])
+            findings.append({
+                "severity": "MEDIUM",
+                "code": "DUPLICATE_META_DESCRIPTION",
+                "message": f"Meta description is repeated across {description_counts[normalized_description]} audited articles; write a page-specific snippet matching this article's search intent.",
+                "title": page["title"],
+                "url": page["url"],
+            })
+    duplicate_description_groups = list(grouped_descriptions.values())
+
     counts = Counter(x["normalized_title"] for x in entries if x["normalized_title"])
     for item in entries:
         if counts[item["normalized_title"]] > 1:
@@ -305,7 +330,7 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
     report = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "blog_url": base,
-        "audit_scope": "Public HTTP endpoints, Blogger feed metadata, exact normalized title duplicates and basic content-length flags.",
+        "audit_scope": "Public HTTP endpoints, Blogger feed metadata, duplicate normalized titles and meta descriptions, and basic content-length flags.",
         "important_limit": "This report does not measure Googlebot crawl, indexing, search impressions, or clicks. Use Search Console for those metrics.",
         "summary": {
             "posts_in_feed": len(entries),
@@ -314,6 +339,7 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
             "posts_without_internal_links": len(posts_without_internal_links),
             "article_pages_audited": len(page_audits),
             "articles_missing_meta_description": sum(1 for x in page_audits if not x["meta_description"]),
+            "articles_with_duplicate_meta_descriptions": len(set(duplicate_description_pages)),
             "articles_missing_canonical": sum(1 for x in page_audits if not x["canonical"]),
             "articles_with_noindex": sum(1 for x in page_audits if x["noindex"]),
             "feed_urls_missing_from_sitemap": len(missing_from_sitemap),
@@ -327,6 +353,7 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
         "checks": checks,
         "findings": findings,
         "posts_without_internal_links": posts_without_internal_links,
+        "duplicate_meta_description_groups": duplicate_description_groups,
         "feed_urls_missing_from_sitemap": missing_from_sitemap,
         "posts": entries,
         "article_pages": page_audits,
@@ -344,6 +371,7 @@ def run(output_dir: str = "artifacts/seo-audit") -> dict:
         f"- Public article pages audited: {len(page_audits)}",
         f"- Internal links between known posts: {internal_link_count}",
         f"- Posts without detected internal links: {len(posts_without_internal_links)}",
+        f"- Articles with duplicate meta descriptions: {len(set(duplicate_description_pages))}",
         f"- Feed URLs missing from sitemap response: {len(missing_from_sitemap)}",
         f"- Latest published timestamp in feed: {latest_published or 'not available'}",
         f"- Latest updated timestamp in feed: {latest_updated or 'not available'}",
