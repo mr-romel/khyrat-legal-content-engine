@@ -189,3 +189,34 @@ def test_indexing_action_recommendations_distinguish_discovery_from_quality():
     assert classify_indexing_action({
         "verdict": "UNKNOWN", "error": "API unavailable"
     }) == "RECHECK_INSPECTION_API"
+
+
+
+def test_page_two_queue_is_exactly_positions_11_to_20_and_uses_observed_queries():
+    from run_blogger_growth_loop import build_page_two_queue
+
+    audit = {"posts": [
+        {"title": "الفصل التعسفي في قانون العمل", "url": "https://example.com/labour"},
+    ]}
+    rows = [
+        {"query": "إجراءات الفصل التعسفي", "page": "https://example.com/labour", "clicks": 2, "impressions": 240, "ctr": 2/240, "position": 11.4},
+        {"query": "ما حقوق العامل؟", "page": "https://example.com/labour", "clicks": 1, "impressions": 90, "ctr": 1/90, "position": 20},
+        {"query": "مقال في الصفحة الأولى", "page": "https://example.com/labour", "clicks": 8, "impressions": 400, "ctr": .02, "position": 10.9},
+        {"query": "نتيجة خارج الصفحة الثانية", "page": "https://example.com/labour", "clicks": 0, "impressions": 20, "ctr": 0, "position": 20.1},
+        {"query": "لا ظهور", "page": "https://example.com/labour", "clicks": 0, "impressions": 0, "ctr": 0, "position": 15},
+    ]
+    result = build_page_two_queue(audit, rows)
+    assert [row["query"] for row in result] == ["إجراءات الفصل التعسفي", "ما حقوق العامل؟"]
+    assert result[0]["article_title"] == "الفصل التعسفي في قانون العمل"
+    assert result[0]["intent"] == "HOW_TO"
+    assert result[1]["intent"] == "QUESTION"
+    assert result[0]["recommended_action"] == "REVIEW_TITLE_META_AND_H2"
+
+
+def test_query_intent_classification_does_not_assume_every_legal_query_is_commercial():
+    from run_blogger_growth_loop import classify_query_intent
+    assert classify_query_intent("ما حقوق العامل؟") == "QUESTION"
+    assert classify_query_intent("خطوات رفع دعوى") == "HOW_TO"
+    assert classify_query_intent("الفرق بين الاستقالة والفصل") == "COMPARISON"
+    assert classify_query_intent("محامي قانون عمل") == "INFORMATIONAL"
+    assert classify_query_intent("تكلفة استشارة قانونية") == "COMMERCIAL"
