@@ -92,3 +92,41 @@ def test_article_http_429_is_reported_as_audit_rate_limit_not_broken_page(monkey
     report = run(str(tmp_path / "audit-429"))
     assert any(x["code"] == "ARTICLE_FETCH_RATE_LIMITED" for x in report["findings"])
     assert not any(x["code"] == "ARTICLE_HTTP_ERROR" and x.get("severity") == "HIGH" for x in report["findings"])
+
+
+
+def test_extract_structured_data_supports_graph_and_multiple_types():
+    from blogger_seo_audit import extract_structured_data
+
+    html = """
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@graph":[
+      {"@type":"BlogPosting","headline":"عنوان المقال"},
+      {"@type":["Person","Organization"],"name":"اسأل محمود"}
+    ]}
+    </script>
+    """
+    types, invalid = extract_structured_data(html)
+    assert set(types) == {"BlogPosting", "Organization", "Person"}
+    assert invalid == 0
+
+
+def test_extract_structured_data_reports_malformed_json_ld():
+    from blogger_seo_audit import extract_structured_data
+
+    types, invalid = extract_structured_data(
+        '<script type="application/ld+json">{bad json}</script>'
+    )
+    assert types == []
+    assert invalid == 1
+
+
+def test_open_graph_detection_ignores_attribute_order():
+    from blogger_seo_audit import has_meta_property
+
+    assert has_meta_property(
+        '<meta content="عنوان المقال" property="og:title">'
+    )
+    assert not has_meta_property(
+        '<meta content="" property="og:description">'
+    )
