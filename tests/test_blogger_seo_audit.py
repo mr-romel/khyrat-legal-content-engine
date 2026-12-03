@@ -130,3 +130,45 @@ def test_open_graph_detection_ignores_attribute_order():
     assert not has_meta_property(
         '<meta content="" property="og:description">', "og:description"
     )
+
+def test_run_flags_repeated_meta_descriptions_across_articles(monkeypatch, tmp_path):
+    import blogger_seo_audit as audit
+
+    entries = []
+    for slug in ("a", "b"):
+        entries.append({
+            "title": {"$t": f"موضوع قانوني {slug}"},
+            "content": {"$t": "<p>" + ("محتوى قانوني مفيد " * 80) + "</p>"},
+            "link": [{"rel": "alternate", "href": f"https://askmahmoudkhyrat.blogspot.com/2026/10/{slug}.html"}],
+        })
+    feed = {"feed": {"entry": entries}}
+    sitemap = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
+        f"<url><loc>https://askmahmoudkhyrat.blogspot.com/2026/10/{slug}.html</loc></url>"
+        for slug in ("a", "b")
+    ) + "</urlset>"
+    page_html = (
+        "<html><head><title>موضوع قانوني</title>"
+        '<meta name="description" content="وصف عام مكرر لا يعبر عن موضوع كل مقال قانوني بصورة مستقلة">'
+        '<link rel="canonical" href="https://askmahmoudkhyrat.blogspot.com/2026/10/a.html">'
+        "</head><body><h1>موضوع قانوني</h1></body></html>"
+    )
+
+    def fake_get(url, **kwargs):
+        if "feeds/posts/default" in url:
+            return FakeResponse(url, 200, json.dumps(feed, ensure_ascii=False))
+        if "sitemap.xml" in url:
+            return FakeResponse(url, 200, sitemap)
+        if "robots.txt" in url:
+            return FakeResponse(url, 200, "User-agent: *")
+        return FakeResponse(url, 200, page_html)
+
+    monkeypatch.setattr(audit.requests, "get", fake_get)
+    monkeypatch.setattr(audit.requests, "Session", lambda: type("Session", (), {
+        "headers": {},
+        "get": staticmethod(fake_get),
+    })())
+    report = run(str(tmp_path / "duplicate-meta"))
+    assert report["summary"]["articles_with_duplicate_meta_descriptions"] == 2
+    assert len(report["duplicate_meta_description_groups"]) == 1
+    assert sum(1 for item in report["findings"] if item["code"] == "DUPLICATE_META_DESCRIPTION") == 2
+
