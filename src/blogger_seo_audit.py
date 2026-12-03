@@ -55,7 +55,7 @@ def extract_structured_data(html: str) -> tuple[list[str], int]:
                         walk(nested)
 
     scripts = re.findall(
-        r"<script\\b(?=[^>]*type=['\\\"]application/ld\\+json['\\\"])[^>]*>(.*?)</script\\s*>",
+        r"<script\b(?=[^>]*type=['\\"]application/ld\+json['\\"])[^>]*>(.*?)</script\s*>",
         str(html or ""), re.I | re.S,
     )
     for raw in scripts:
@@ -68,10 +68,10 @@ def extract_structured_data(html: str) -> tuple[list[str], int]:
 
 def has_meta_property(html: str, property_name: str) -> bool:
     """Check Open Graph metadata regardless of attribute order."""
-    for tag in re.findall(r"<meta\\b[^>]*>", str(html or ""), re.I):
-        prop = re.search(r"\\bproperty=['\\\"]([^'\\\"]+)['\\\"]", tag, re.I)
+    for tag in re.findall(r"<meta\b[^>]*>", str(html or ""), re.I):
+        prop = re.search(r"\bproperty=['\\"]([^'\\"]+)['\\"]", tag, re.I)
         if prop and prop.group(1).strip().casefold() == property_name.casefold():
-            content = re.search(r"\\bcontent=['\\\"]([^'\\\"]*)['\\\"]", tag, re.I)
+            content = re.search(r"\bcontent=['\\"]([^'\\"]*)['\\"]", tag, re.I)
             return bool(content and content.group(1).strip())
     return False
 
