@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "15 5 * * *"
       timezone: "Africa/Cairo"
+    - cron: "30 6 * * 1"
+      timezone: "Africa/Cairo"
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - "src/blogger_search_console_prioritizer.py"
       - "tests/test_blogger_growth_loop.py"
       - "tests/test_search_geo.py"
+      - "scripts/build_weekly_seo_digest.py"
+      - "tests/test_weekly_seo_digest.py"
       - ".github/workflows/blogger-growth-loop.yml"
 
 permissions:
@@ -57,6 +61,9 @@ jobs:
         run: python scripts/run_blogger_growth_loop.py
       - name: Build and backfill Search GEO records in the connected content sheet
         run: python scripts/run_search_geo.py
+      - name: Build weekly SEO and GEO action digest
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 6 * * 1'
+        run: python scripts/build_weekly_seo_digest.py
       - name: Preserve dated SEO, GEO and Search Console evidence
         if: always()
         uses: actions/upload-artifact@v4
