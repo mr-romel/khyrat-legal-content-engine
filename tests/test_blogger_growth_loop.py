@@ -220,3 +220,30 @@ def test_query_intent_classification_does_not_assume_every_legal_query_is_commer
     assert classify_query_intent("الفرق بين الاستقالة والفصل") == "COMPARISON"
     assert classify_query_intent("محامي قانون عمل") == "INFORMATIONAL"
     assert classify_query_intent("تكلفة استشارة قانونية") == "COMMERCIAL"
+
+def test_ranking_opportunity_queue_covers_positions_1_through_50_and_beyond():
+    from run_blogger_growth_loop import build_ranking_opportunity_queue
+
+    rows = [
+        {"query": f"استعلام {position}", "page": "https://example.com/a",
+         "position": position, "impressions": 30, "clicks": 1, "ctr": 1 / 30}
+        for position in (2, 8, 15, 35, 67)
+    ]
+    result = build_ranking_opportunity_queue(
+        {"posts": [{"url": "https://example.com/a", "title": "مقال قانوني"}]}, rows
+    )
+    assert [item["ranking_bucket"] for item in result] == [
+        "TOP_3", "PAGE_1", "PAGE_2", "PAGE_3_TO_5", "BEYOND_50"
+    ]
+    assert result[-1]["recommended_action"] == "VALIDATE_RELEVANCE_AND_DISCOVERY_BEFORE_CONTENT_EXPANSION"
+
+
+def test_ranking_bucket_boundaries():
+    from run_blogger_growth_loop import ranking_bucket
+
+    assert ranking_bucket(3) == "TOP_3"
+    assert ranking_bucket(10) == "PAGE_1"
+    assert ranking_bucket(20) == "PAGE_2"
+    assert ranking_bucket(50) == "PAGE_3_TO_5"
+    assert ranking_bucket(50.1) == "BEYOND_50"
+
