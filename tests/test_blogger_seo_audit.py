@@ -125,8 +125,8 @@ def test_open_graph_detection_ignores_attribute_order():
     from blogger_seo_audit import has_meta_property
 
     assert has_meta_property(
-        '<meta content="عنوان المقال" property="og:title">'
+        '<meta content="عنوان المقال" property="og:title">', "og:title"
     )
     assert not has_meta_property(
-        '<meta content="" property="og:description">'
+        '<meta content="" property="og:description">', "og:description"
     )
