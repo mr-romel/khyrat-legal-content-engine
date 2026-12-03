@@ -121,6 +121,52 @@ def _totals(rows: list[dict]) -> dict[str, float]:
     }
 
 
+def classify_query_intent(query: str) -> str:
+    """Lightweight Arabic query intent; do not assume every legal query is commercial."""
+    q = str(query or "").casefold()
+    if any(term in q for term in ("سعر", "تكلفة", "أتعاب", "رقم محامي", "مكتب محاماة", "حجز استشارة", "اطلب استشارة")):
+        return "COMMERCIAL"
+    if any(term in q for term in ("ازاي", "إزاي", "كيف", "خطوات", "إجراءات", "المستندات", "طريقة")):
+        return "HOW_TO"
+    if any(term in q for term in ("هل", "يجوز", "يحق", "متى", "ما حكم", "ما هي", "ما هو", "لماذا")) or "؟" in q:
+        return "QUESTION"
+    if any(term in q for term in ("مقارنة", "الفرق بين", "أفضل", "افضل")):
+        return "COMPARISON"
+    return "INFORMATIONAL"
+
+
+def build_page_two_queue(audit: dict, query_rows: list[dict]) -> list[dict]:
+    """Return observed queries ranking 11–20, joined to their live article title."""
+    titles = {
+        str(post.get("url", "")).split("#", 1)[0].rstrip("/"): str(post.get("title", ""))
+        for post in audit.get("posts", []) if post.get("url")
+    }
+    output = []
+    for row in query_rows:
+        position = float(row.get("position", 0) or 0)
+        impressions = float(row.get("impressions", 0) or 0)
+        if not (11 <= position <= 20 and impressions > 0):
+            continue
+        page = str(row.get("page", "") or "")
+        query = str(row.get("query", "") or "").strip()
+        if not query or not page:
+            continue
+        ctr = float(row.get("ctr", 0) or 0)
+        output.append({
+            **row,
+            "article_title": titles.get(page.split("#", 1)[0].rstrip("/"), ""),
+            "intent": classify_query_intent(query),
+            "recommended_action": "REVIEW_TITLE_META_AND_H2",
+            "optimization_brief": (
+                "راجع مطابقة العنوان والوصف لنية الباحث، ثم أضف إجابة مباشرة وعناوين H2 للأسئلة الفرعية "
+                "والنقاط التي لا يغطيها المقال؛ لا تنشر تعديلًا قانونيًا دون مراجعة بشرية."
+            ),
+            "ctr_percent": round(ctr * 100, 2),
+        })
+    output.sort(key=lambda item: (-float(item.get("impressions", 0)), float(item.get("position", 0))))
+    return output[:500]
+
+
 def build_growth_snapshot(
     audit: dict, page_rows: list[dict], query_rows: list[dict], start: str, end: str,
     index_rows: list[dict] | None = None,
@@ -163,6 +209,7 @@ def build_growth_snapshot(
             float(row.get("position", 0)),
         )
     )
+    page_two_keywords = build_page_two_queue(audit, query_rows)
     totals = _totals(page_rows)
     previous_page_rows = previous_page_rows or []
     previous_query_rows = previous_query_rows or []
@@ -202,6 +249,7 @@ def build_growth_snapshot(
             "impressions": totals["impressions"],
             "ctr": totals["ctr"],
             "query_opportunities": len(query_opportunities),
+            "page_two_keywords": len(page_two_keywords),
             "queries_below_reliable_sample": sum(1 for row in query_rows if float(row.get("impressions", 0) or 0) < 100),
             "page_opportunities": sum(1 for item in priorities["priorities"] if any(reason in item["reasons"] for reason in ("HIGH_IMPRESSIONS_LOW_CTR", "RANKING_NEAR_PAGE_ONE"))),
             "pages_in_technical_backlog": sum(1 for item in priorities["priorities"] if any(reason != "NO_SEARCH_CONSOLE_ROW" for reason in item["reasons"])),
@@ -214,6 +262,7 @@ def build_growth_snapshot(
         "url_inspection": index_summary,
         "page_priorities": priorities,
         "query_opportunities": query_opportunities[:250],
+        "page_two_keywords": page_two_keywords,
         "page_metrics": page_rows,
         "query_metrics": query_rows,
         "previous_page_metrics": previous_page_rows,
@@ -264,6 +313,14 @@ def main() -> int:
         writer = csv.DictWriter(handle, fieldnames=["query", "page", "query_page_key", "clicks", "impressions", "ctr", "position"], extrasaction="ignore")
         writer.writeheader()
         writer.writerows(query_rows)
+    with (out / "page-two-keywords.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+        fields = ["query", "page", "article_title", "position", "impressions", "clicks", "ctr_percent", "intent", "recommended_action", "optimization_brief"]
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(snapshot["page_two_keywords"])
+    (out / "page-two-keywords.json").write_text(
+        json.dumps(snapshot["page_two_keywords"], ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     (out / "growth-priorities.json").write_text(
         json.dumps(snapshot["page_priorities"], ensure_ascii=False, indent=2), encoding="utf-8"
     )
