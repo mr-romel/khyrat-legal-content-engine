@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlparse
 
 from social_content import sanitize_topic
+from visibility_standards import build_visibility_brief
 
 BLOGGER_HOST = "askmahmoudkhyrat.blogspot.com"
 WHATSAPP_URL = "https://wa.me/201022718375"
@@ -127,6 +128,11 @@ def build_video_description(*, topic: str, post: str, script: str, article_url: 
     if len(body) < 20:
         raise ValueError("Cannot publish a video description without approved topic content: no clean Arabic topic-aligned source text is available.")
 
+    visibility = build_visibility_brief(topic=clean_topic, content=body, platform=platform.upper())
+    answer_extract = str(visibility["aeo"]["direct_answer"] or body).strip()
+    # Preserve the approved narration as source of truth; use the extract only as its concise lead.
+    if answer_extract and body and not body.startswith(answer_extract):
+        body = answer_extract + (" " + body if answer_extract not in body else "")
     lines = [
         f"🎬 {clean_topic}",
         "",
