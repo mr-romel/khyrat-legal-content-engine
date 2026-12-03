@@ -1,0 +1,15 @@
+{
+  "topic": "الانحراف بالسلطة في التعيين",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A recruitment committee discussing candidates around a clean meeting table, adult officials in a contemporary government office, no papers, no nameplates, no screens, no readable text.\nLEGAL TOPIC: الانحراف بالسلطة في التعيين\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: ليه قرار تعيين موظف معين بيتم إلغاؤه بعد فترة من صدوره؟ الموضوع غالباً بيتحرك في منطقة 'الانحراف بالسلطة' صحيح جهة الإدارة عندها سلطة تقديرية في التعيين، لكن السلطة دي مقيدة بالمصلحة العامة، مش بالأهواء الشخصية قبل ما تعتمد قرارات التعيين أو الترقية، خد بالك من 3 علامات تحذيرية: ١ انعدام الملاءمة: لما يتم اختيار شخص لا تتوافر فيه شروط الوظيفة أو تجاوز الأكفأ دون مبرر موضوعي، بتظهر شبهة المحاباة ٢ مخالفة الإجراءات الج\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: d2eb9f964766",
+  "prompt_sha256": "5c59035be73406d45207803c1f35d9d6cc6fc4582bde4a39deb88a3ab0ea436a",
+  "image_sha256": "b0082452faf34d15840c3b0929a124e298fa31fa8cc0645ec5dbf10545835b41",
+  "image_path": "generated/reels/row_87/20261007-1100-R007/run_47135203379/scenes/ai_scene_05.jpg",
+  "visual_description": "A recruitment committee discussing candidates around a clean meeting table, adult officials in a contemporary government office, no papers, no nameplates, no screens, no readable text.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PENDING",
+  "source_metadata": {}
+}
