@@ -1,0 +1,53 @@
+{
+  "cache_key": "4aab0ba51378b00d911c60dfdefbdf854d366763791b7f4cc4009a5e2a3905e1",
+  "image_sha256": "deb9a006cec37c7726551ffae94429e597fc3fedf5be9a66c3b956cd5a3f7629",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 8,
+    "relevance_score": 8,
+    "reference_score": 100,
+    "overall_score": 4,
+    "text_detected": true,
+    "detected_text": [
+      "البحاية التث اللحايل",
+      "النكر الدر اليل"
+    ],
+    "composition_findings": [
+      "The image is well-composed and fits the 9:16 aspect ratio perfectly.",
+      "The subjects are captured in a natural, documentary style consistent with an employment office setting."
+    ],
+    "relevance_findings": [
+      "The scene accurately reflects the visual brief of people arriving at an employment office."
+    ],
+    "reference_findings": [
+      "None"
+    ],
+    "issues": [
+      "The image contains prominent gibberish/fake Arabic text on the building signage above the entrance. This violates the 'No signs, no logos, no posters, no writing' requirement of the brief and the prohibition against generated text.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "regeneration_prompt": "A photorealistic documentary photograph of a contemporary Egyptian government employment office entrance, adult applicants arriving for recruitment, clean public architecture. Absolutely no signs, no logos, no posters, and no writing of any kind on the building or walls. Remove all text and signage from the architecture.",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "qa_policy_override": "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  },
+  "topic": "الانحراف بالسلطة في التعيين",
+  "image_brief": "Photorealistic documentary photograph of a contemporary Egyptian government employment office entrance, adult applicants arriving for recruitment, clean public architecture, no signs, no logos, no posters, no writing."
+}

@@ -1,0 +1,35 @@
+{
+  "cache_key": "9b2c0a1d8848b14a44fdb68b7b0ec0c02b07e333f598e02d87cb78426720e517",
+  "image_sha256": "f5aad97241e34a01f3f5002e0a2c4ca57502ba0a417190b0f8044b0825668b7f",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 0,
+    "relevance_score": 0,
+    "reference_score": 0,
+    "overall_score": 0,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [],
+    "relevance_findings": [],
+    "reference_findings": [],
+    "issues": [
+      "Visual QA unavailable (ServerError); accepted because no mismatch or severe distortion was established."
+    ],
+    "advisories": [
+      "Semantic QA unavailable; inspect manually when practical."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY"
+  },
+  "topic": "الانحراف بالسلطة في التعيين",
+  "image_brief": "A modern government recruitment waiting area with several adult applicants seated at a respectful distance, one reception counter in the background, no paperwork, no signage, no readable text."
+}
