@@ -5,6 +5,7 @@ import re
 from typing import Any
 
 from ai_router import create_client, has_any_provider_key
+from visibility_standards import build_visibility_brief
 
 
 DEFAULT_TEXT_MODEL = "gemini-3.6-flash"
@@ -337,6 +338,7 @@ def build_editorial_brief(topic: str, legal_sources: str = "", previous_context:
     if not clean_topic:
         raise RuntimeError("Cannot build an editorial brief for an empty topic.")
     source_text = str(legal_sources or "").strip()
+    visibility = build_visibility_brief(topic=clean_topic, content=source_text, platform="LEGAL_CONTENT")
     intent = "إجرائية/معلوماتية" if any(x in clean_topic for x in ("ميعاد", "إجراء", "دعوى", "طعن", "إلغاء", "ترخيص", "تظلم", "عقد")) else "معلوماتية"
     audience = "صاحب الشأن أو صاحب الشركة المتأثر بالمسألة القانونية"
     return {
@@ -345,6 +347,7 @@ def build_editorial_brief(topic: str, legal_sources: str = "", previous_context:
         "target_audience": audience,
         "reader_job": f"فهم القاعدة القانونية المتعلقة بـ {clean_topic} وتحديد الخطوة العملية الآمنة التالية",
         "direct_answer_required": True,
+        "visibility_standards": visibility,
         "seo": {
             "primary_keyword": clean_topic,
             "semantic_terms": [],
