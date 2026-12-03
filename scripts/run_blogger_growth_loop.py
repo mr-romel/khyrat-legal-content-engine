@@ -26,18 +26,29 @@ def _gsc_service():
 
 
 def _query(service, site: str, start: str, end: str, dimensions: list[str]) -> list[dict[str, Any]]:
-    response = service.searchanalytics().query(
-        siteUrl=site,
-        body={
-            "startDate": start,
-            "endDate": end,
-            "dimensions": dimensions,
-            "rowLimit": 25000,
-            "dataState": "final",
-        },
-    ).execute()
+    # Search Analytics caps each request at 25,000 rows; paginate to retain
+    # additional query/page combinations rather than silently dropping them.
+    raw_rows: list[dict[str, Any]] = []
+    page_size = 25000
+    max_rows = max(page_size, min(100000, int(os.getenv("SEARCH_CONSOLE_MAX_ROWS", "100000"))))
+    for start_row in range(0, max_rows, page_size):
+        response = service.searchanalytics().query(
+            siteUrl=site,
+            body={
+                "startDate": start,
+                "endDate": end,
+                "dimensions": dimensions,
+                "rowLimit": page_size,
+                "startRow": start_row,
+                "dataState": "final",
+            },
+        ).execute()
+        batch = response.get("rows", []) or []
+        raw_rows.extend(batch)
+        if len(batch) < page_size:
+            break
     result = []
-    for row in response.get("rows", []) or []:
+    for row in raw_rows:
         keys = row.get("keys", [])
         item = {
             "clicks": float(row.get("clicks", 0) or 0),
@@ -135,6 +146,64 @@ def classify_query_intent(query: str) -> str:
     return "INFORMATIONAL"
 
 
+def ranking_bucket(position: float) -> str:
+    if position <= 3:
+        return "TOP_3"
+    if position <= 10:
+        return "PAGE_1"
+    if position <= 20:
+        return "PAGE_2"
+    if position <= 50:
+        return "PAGE_3_TO_5"
+    return "BEYOND_50"
+
+
+def build_ranking_opportunity_queue(audit: dict, query_rows: list[dict]) -> list[dict]:
+    """Keep all observed query/page rows with impressions, including positions beyond 50."""
+    titles = {
+        str(post.get("url", "")).split("#", 1)[0].rstrip("/"): str(post.get("title", ""))
+        for post in audit.get("posts", []) if post.get("url")
+    }
+    output = []
+    for row in query_rows:
+        position = float(row.get("position", 0) or 0)
+        impressions = float(row.get("impressions", 0) or 0)
+        query = str(row.get("query", "") or "").strip()
+        page = str(row.get("page", "") or "")
+        if not query or not page or impressions <= 0 or position <= 0:
+            continue
+        ctr = float(row.get("ctr", 0) or 0)
+        bucket = ranking_bucket(position)
+        if bucket == "TOP_3" and ctr >= 0.05:
+            action = "PROTECT_TOP_RANKING_AND_IMPROVE_CONVERSION"
+        elif bucket in {"TOP_3", "PAGE_1"}:
+            action = "IMPROVE_SNIPPET_AND_MATCH_SEARCH_INTENT"
+        elif bucket == "PAGE_2":
+            action = "STRENGTHEN_RELEVANCE_AND_INTERNAL_LINKS"
+        elif bucket == "PAGE_3_TO_5":
+            action = "REVIEW_CONTENT_GAPS_AND_BUILD_TOPICAL_AUTHORITY"
+        else:
+            action = "VALIDATE_RELEVANCE_AND_DISCOVERY_BEFORE_CONTENT_EXPANSION"
+        output.append({
+            **row,
+            "article_title": titles.get(page.split("#", 1)[0].rstrip("/"), ""),
+            "intent": classify_query_intent(query),
+            "ranking_bucket": bucket,
+            "recommended_action": action,
+            "ctr_percent": round(ctr * 100, 2),
+            "optimization_brief": (
+                "راجع نية الباحث ومطابقة الصفحة، ثم حسّن العنوان والوصف والإجابة المباشرة والعناوين الفرعية "
+                "والروابط الداخلية ذات الصلة. لا تحشو الكلمات ولا تضف ادعاءات قانونية غير موثقة."
+            ),
+        })
+    output.sort(key=lambda item: (
+        -float(item.get("impressions", 0)),
+        float(item.get("position", 0)),
+        -float(item.get("clicks", 0)),
+    ))
+    return output[:5000]
+
+
 def build_page_two_queue(audit: dict, query_rows: list[dict]) -> list[dict]:
     """Return observed queries ranking 11–20, joined to their live article title."""
     titles = {
@@ -210,6 +279,11 @@ def build_growth_snapshot(
         )
     )
     page_two_keywords = build_page_two_queue(audit, query_rows)
+    ranking_opportunities = build_ranking_opportunity_queue(audit, query_rows)
+    ranking_bucket_counts = {
+        bucket: sum(1 for row in ranking_opportunities if row["ranking_bucket"] == bucket)
+        for bucket in ("TOP_3", "PAGE_1", "PAGE_2", "PAGE_3_TO_5", "BEYOND_50")
+    }
     totals = _totals(page_rows)
     previous_page_rows = previous_page_rows or []
     previous_query_rows = previous_query_rows or []
@@ -250,6 +324,8 @@ def build_growth_snapshot(
             "ctr": totals["ctr"],
             "query_opportunities": len(query_opportunities),
             "page_two_keywords": len(page_two_keywords),
+            "ranking_opportunities": len(ranking_opportunities),
+            "ranking_bucket_counts": ranking_bucket_counts,
             "queries_below_reliable_sample": sum(1 for row in query_rows if float(row.get("impressions", 0) or 0) < 100),
             "page_opportunities": sum(1 for item in priorities["priorities"] if any(reason in item["reasons"] for reason in ("HIGH_IMPRESSIONS_LOW_CTR", "RANKING_NEAR_PAGE_ONE"))),
             "pages_in_technical_backlog": sum(1 for item in priorities["priorities"] if any(reason != "NO_SEARCH_CONSOLE_ROW" for reason in item["reasons"])),
@@ -263,6 +339,8 @@ def build_growth_snapshot(
         "page_priorities": priorities,
         "query_opportunities": query_opportunities[:250],
         "page_two_keywords": page_two_keywords,
+        "ranking_opportunities": ranking_opportunities,
+        "ranking_bucket_counts": ranking_bucket_counts,
         "page_metrics": page_rows,
         "query_metrics": query_rows,
         "previous_page_metrics": previous_page_rows,
@@ -320,6 +398,14 @@ def main() -> int:
         writer.writerows(snapshot["page_two_keywords"])
     (out / "page-two-keywords.json").write_text(
         json.dumps(snapshot["page_two_keywords"], ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    ranking_fields = ["query", "page", "article_title", "position", "ranking_bucket", "impressions", "clicks", "ctr_percent", "intent", "recommended_action", "optimization_brief"]
+    with (out / "ranking-opportunities.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=ranking_fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(snapshot["ranking_opportunities"])
+    (out / "ranking-opportunities.json").write_text(
+        json.dumps(snapshot["ranking_opportunities"], ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (out / "growth-priorities.json").write_text(
         json.dumps(snapshot["page_priorities"], ensure_ascii=False, indent=2), encoding="utf-8"
