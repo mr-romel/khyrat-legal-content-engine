@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from blogger_publisher import publish_article
+from legal_research import has_verified_legal_source, research_legal_topic
 from config import load_blogger_config
 from sheets import create_service, get_values
 from googleapiclient.errors import HttpError
@@ -136,10 +137,10 @@ def main():
     svc = create_service(config["service_account_info"])
     _ensure_log_sheet(svc, config["sheet_id"])
     history = get_values(svc, config["sheet_id"], f"{LOG_SHEET}!A:J")
-    for row in history[1:]:
-        if len(row) > 1 and row[0] == today and row[1] == "PUBLISHED":
-            print(f"Trend article already published today: {row[6] if len(row)>6 else ''}")
-            return 0
+    todays_published = [row for row in history[1:] if len(row) > 1 and row[0] == today and row[1] == "PUBLISHED"]
+    if len(todays_published) >= 2:
+        print(f"Daily Egypt trend quota already reached: {len(todays_published)}/2")
+        return 0
 
     candidates = collect_candidates()
     if not candidates:
@@ -157,6 +158,11 @@ def main():
 
     topic = candidate["title"]
     post = _generate_article_input(candidate)
+    legal_packet = research_legal_topic(topic)
+    if not has_verified_legal_source(legal_packet):
+        _log(svc, config["sheet_id"], {"Date Cairo":today, "Status":"NO_VERIFIED_EGYPTIAN_LEGAL_SOURCE", "Trend":topic, "Source Title":candidate["title"], "Source URL":candidate["url"], "Error":"No retrieved, topic-relevant Egyptian primary/official legal source; article withheld.", "Created At":_now().isoformat()})
+        print(f"Trend withheld: no verified Egyptian legal source for {topic}")
+        return 0
     image_path = ""
     try:
         from image_generator import create_legal_image
@@ -169,7 +175,7 @@ def main():
         print(f"Trend article image generation unavailable: {exc}")
 
     try:
-        result = publish_article(topic=topic, post=post, image_path=image_path, legal_sources=f"المصدر الصحفي للخبر (للاطلاع على الواقعة وليس كسند تشريعي): {candidate['url']}", labels=["ترند مصر", "مستجدات قانونية", "قانون مصر", "اسأل محمود"], output_dir="generated/blogger-trends")
+        result = publish_article(topic=topic, post=post, image_path=image_path, legal_sources=legal_packet + f"\n\nTREND CONTEXT (not legal authority): {candidate['url']}", labels=["ترند مصر", "مستجدات قانونية", "قانون مصر", "اسأل محمود"], output_dir="generated/blogger-trends")
         _log(svc, config["sheet_id"], {"Date Cairo":today, "Status":"PUBLISHED", "Trend":topic, "Source Title":candidate["title"], "Source URL":candidate["url"], "Blogger Title":result.get("title",""), "Blogger URL":result.get("post_url",""), "Blogger Post ID":result.get("post_id",""), "Created At":_now().isoformat()})
         print(f"DAILY TREND ARTICLE PUBLISHED: {result.get('post_url','')}")
         return 0
