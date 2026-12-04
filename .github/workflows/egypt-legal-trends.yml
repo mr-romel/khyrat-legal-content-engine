@@ -18,17 +18,17 @@ concurrency:
 
 jobs:
   discover:
-    if: \${{ github.event_name != 'push' || github.event.head_commit.message == 'EGYPT_TRENDS_RUN_NOW' }}
+    if: ${{ github.event_name != 'push' || github.event.head_commit.message == 'EGYPT_TRENDS_RUN_NOW' }}
     name: Discover Egyptian trends and queue legal angles
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      GOOGLE_SERVICE_ACCOUNT_JSON: \${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-      GOOGLE_CREDENTIALS: \${{ secrets.GOOGLE_CREDENTIALS }}
-      GOOGLE_SHEET_ID: \${{ secrets.GOOGLE_SHEET_ID }}
-      GOOGLE_SHEET_URL: \${{ secrets.GOOGLE_SHEET_URL }}
-      GOOGLE_SHEET_RANGE: \${{ secrets.GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
-      BLOGGER_GOOGLE_SHEET_RANGE: \${{ secrets.BLOGGER_GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+      GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SHEET_URL: ${{ secrets.GOOGLE_SHEET_URL }}
+      GOOGLE_SHEET_RANGE: ${{ secrets.GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      BLOGGER_GOOGLE_SHEET_RANGE: ${{ secrets.BLOGGER_GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
       BLOGGER_ENABLED: "true"
     steps:
       - name: Checkout
