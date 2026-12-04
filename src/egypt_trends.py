@@ -40,10 +40,13 @@ def _norm(value: str) -> str:
 
 def fetch_egypt_trends() -> list[dict[str, str]]:
     items = []
-    for feed_url, source in (
+    feeds = (
         (TRENDS_URL, "Google Trends Egypt"),
+        ("https://trends.google.com/trends/trendingsearches/daily/rss?geo=EG", "Google Trends Egypt daily"),
         (GOOGLE_NEWS_RSS_URL, "Google News Egypt"),
-    ):
+        *NEWS_SEARCH_FEEDS,
+    )
+    for feed_url, source in feeds:
         try:
             response = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20)
             response.raise_for_status()
