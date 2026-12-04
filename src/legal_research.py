@@ -753,17 +753,15 @@ def research_legal_topic(topic, existing=""):
     search_result_count = 0
     rejected_domain_count = 0
     if seed_urls:
-        # Try known official documents first, but retain a small public-web fallback
-        # when those endpoints are unavailable or do not expose readable text.
         print(
             "Legal research: prioritizing topic-specific official source seeds; "
             f"keeping public-web fallback enabled ({len(seed_urls)} seed(s))."
         )
-        # Keep discovery genuinely multi-channel: official/legal authority first,
-        # then social, practitioner, academic, news and community context.
-        # Do not let the presence of official seed URLs suppress alternative sources.
-        preferred_queries = queries[:5] + queries[10:18] + queries[18:20]
-        queries = list(dict.fromkeys(preferred_queries))
+    # Apply the same balanced discovery mix to every topic, including topics
+    # without hard-coded seed URLs. This avoids an oversized search burst while
+    # still sampling authority, social, practitioner, academic, news and forums.
+    preferred_queries = queries[:5] + queries[10:18] + queries[18:20]
+    queries = list(dict.fromkeys(preferred_queries))
     for query in queries:
         found = _search(query)
         search_result_count += len(found)
