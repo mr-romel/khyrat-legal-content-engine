@@ -136,7 +136,7 @@ def test_unrelated_public_source_with_only_one_shared_generic_term_is_rejected(m
     monkeypatch.setattr(
         legal_research,
         "_fetch",
-        lambda _url: "هذا شرح عام للقانون والإجراءات الإدارية دون تناول بطلان الاستجواب أو إجراءاته أو ضماناته.",
+        lambda _url: "شرح عام عن الإجراءات، ويذكر مصطلح الاستجواب عرضًا ضمن قائمة موضوعات أخرى دون بيان أحكامه.",
     )
     packet = legal_research.research_legal_topic("بطلان الاستجواب")
     assert not legal_research.has_verified_legal_source(packet)
