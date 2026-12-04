@@ -814,6 +814,8 @@ def _backfill_latest_three_comment_queues(*, service, config, sheet_name: str, r
     """
     published = []
     for row_number, row in enumerate(rows, start=2):
+        if _is_blogger_only_trend_row(row):
+            continue
         status = str(row.get("الحالة", "")).strip().upper()
         if status != "PUBLISHED":
             continue
@@ -1449,7 +1451,8 @@ def main() -> None:
         print(f"Latest-3 comment backfill unavailable; normal publishing continues: {exc}")
     repair_candidates = [
         (i, r) for i, r in enumerate(rows, start=2)
-        if str(r.get("Recovery Next At", "") or "").strip().upper() != "HOLD"
+        if not _is_blogger_only_trend_row(r)
+        and str(r.get("Recovery Next At", "") or "").strip().upper() != "HOLD"
         and str(r.get("الحالة", "")).strip().upper() == "PUBLISHED"
         and _is_bad_published_image(r)
     ]
