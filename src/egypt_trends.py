@@ -100,61 +100,16 @@ def map_trend_to_legal_topic(trend_title: str) -> dict[str, str] | None:
 
 
 def main() -> int:
-    config = load_blogger_config()
-    service = create_service(config["service_account_info"])
-    sheet_name = config["sheet_range"].split("!", 1)[0]
-    ensure_headers(service, config["sheet_id"], sheet_name)
-    values = get_values(service, config["sheet_id"], config["sheet_range"])
-    headers = values[0] if values else []
-    rows = [row_to_dict(row, headers) for row in values[1:]] if values else []
+    """Legacy discovery runner retained as a safe no-op.
 
-    trends = fetch_egypt_trends()
-    if not trends:
-        print("Egypt trends feed returned no topics; no queue rows created.")
-        return 0
-
-    existing_topics = {_norm(row.get("الموضوع", "")) for row in rows}
-    existing_ids = {str(row.get("ID", "")).strip() for row in rows}
-    now = datetime.now(CAIRO)
-    scheduled = now + timedelta(minutes=20)
-    created = 0
-    considered = set()
-
-    for trend in trends:
-        mapped = map_trend_to_legal_topic(trend["title"])
-        if not mapped:
-            continue
-        topic = mapped["topic"]
-        topic_key = _norm(topic)
-        if topic_key in considered or topic_key in existing_topics:
-            continue
-        considered.add(topic_key)
-        row_id = "EGTREND-" + hashlib.sha256((now.date().isoformat() + "|" + topic_key).encode("utf-8")).hexdigest()[:14].upper()
-        if row_id in existing_ids:
-            continue
-        notes = (
-            "EGYPT_TREND_AUTO_DISCOVERY; "
-            f"trend={trend['title']}; traffic={trend.get('traffic', '')}; "
-            f"trend_url={trend.get('link', '')}; "
-            f"category={mapped['category']}; angle={mapped['angle']}. "
-            "Trend is a topic-discovery signal only. Egyptian legal source verification is mandatory."
-        )
-        append_row(service, config["sheet_id"], sheet_name, {
-            "ID": row_id,
-            "الموضوع": topic,
-            "تاريخ النشر": now.date().isoformat(),
-            "ساعة النشر": scheduled.strftime("%H:%M"),
-            "نوع الجدولة": "EGYPT_TREND",
-            "الحالة": "READY",
-            "ملاحظات": notes,
-            "المصادر القانونية": "",
-        })
-        existing_topics.add(topic_key)
-        existing_ids.add(row_id)
-        created += 1
-        print(f"Egypt trend queued: {topic} | trend={trend['title']} | target={scheduled.isoformat()}")
-
-    print(f"Egypt trend discovery complete: fetched={len(trends)}; mapped={len(considered)}; queued={created}.")
+    Trend articles are published exclusively by blogger_trend_worker.py.
+    This legacy mapper must never append trend rows to the shared Content
+    queue, because that queue is the source of Facebook and LinkedIn posts.
+    """
+    print(
+        "Blogger-only trend policy active: legacy Egypt trend-to-Content queue "
+        "is disabled. Daily trend articles are handled by blogger_trend_worker.py."
+    )
     return 0
 
 
