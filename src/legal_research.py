@@ -819,10 +819,17 @@ def research_legal_topic(topic, existing=""):
             print(f"Legal research candidate rejected: no topic-matched passage :: {url}")
             continue
         searchable = _norm_legal_text(item["title"] + " " + body)
-        matched = [term for term in terms if _matching_source_words([term], searchable)]
-        required_matches = 1
-        if len(set(matched)) < required_matches:
-            print(f"Legal research candidate rejected: insufficient topic-term matches ({len(set(matched))}/{required_matches}) :: {url}")
+        # A single generic word (for example "قانون" or "قرار") is not proof
+        # that a page concerns the queued topic. Require two distinct original
+        # topic terms whenever the topic contains at least two meaningful terms.
+        core_terms = _research_topic_terms(topic)
+        matched = [term for term in core_terms if _matching_source_words([term], searchable)]
+        required_matches = min(2, len(core_terms))
+        if required_matches == 0 or len(set(matched)) < required_matches:
+            print(
+                "Legal research candidate rejected: insufficient distinct core-topic matches "
+                f"({len(set(matched))}/{required_matches}) :: {url}"
+            )
             continue
 
         domain = _domain(url)
