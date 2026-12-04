@@ -108,6 +108,13 @@ def main() -> int:
             + ", ".join(unresolved[:20])
         )
 
+    remaining_image_ids = duplicate_blogger_hero_image_post_ids(blogger, bid)
+    if remaining_image_ids:
+        raise RuntimeError(
+            "Blogger repeated hero image verification failed after repair: "
+            + ", ".join(sorted(remaining_image_ids)[:20])
+        )
+
     print(
         "BLOGGER_ARCHIVE_CLEANUP_COMPLETE: "
         f"deleted_duplicate_posts={deleted}; remaining_duplicate_titles={remaining}; "
