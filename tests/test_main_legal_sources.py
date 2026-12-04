@@ -119,3 +119,42 @@ def test_failed_rows_obey_retry_cooldown_and_ready_rows_keep_priority():
     assert main._failed_retry(eligible, now)
     import run_main
     assert not run_main._smart_is_due(recent, now)
+
+
+
+def test_unrelated_public_source_with_only_one_shared_generic_term_is_rejected(monkeypatch):
+    import legal_research
+
+    monkeypatch.setattr(
+        legal_research,
+        "_search",
+        lambda _query: [{
+            "url": "https://example.com/unrelated",
+            "title": "شرح قانوني عام",
+        }],
+    )
+    monkeypatch.setattr(
+        legal_research,
+        "_fetch",
+        lambda _url: "هذا شرح عام للقانون والإجراءات الإدارية دون تناول بطلان الاستجواب أو إجراءاته أو ضماناته.",
+    )
+    packet = legal_research.research_legal_topic("بطلان الاستجواب")
+    assert not legal_research.has_verified_legal_source(packet)
+    assert "No sufficiently topic-matched public source" in packet
+
+
+def test_topic_post_alignment_rejects_generic_and_unrelated_copy():
+    from main import _topic_post_aligned
+
+    assert not _topic_post_aligned(
+        "تعويض نزع الملكية",
+        "شرح عام عن القانون والإجراءات القانونية وحقوق المواطنين في التعامل مع الجهات."
+    )
+    assert not _topic_post_aligned(
+        "تعويض نزع الملكية",
+        "جريمة السرقة والعقوبة وإجراءات تحرير المحضر."
+    )
+    assert _topic_post_aligned(
+        "تعويض نزع الملكية",
+        "تعويض نزع الملكية يرتبط بتقدير قيمة العقار والتعويض المستحق لصاحب الملك."
+    )
