@@ -96,9 +96,29 @@ def _legal_topic_family(value: str) -> str:
 
 
 def _topic_post_aligned(topic: str, post: str) -> bool:
+    """Fail closed when generated copy is generic or belongs to another legal subject."""
     topic_family = _legal_topic_family(topic)
     post_family = _legal_topic_family(post)
-    return topic_family == "general" or post_family in {"general", topic_family}
+    if topic_family != "general":
+        return post_family == topic_family
+
+    normalize = lambda value: re.sub(r"[إأآٱ]", "ا", str(value or "").casefold()).replace("ى", "ي").replace("ة", "ه")
+    stop = {
+        "القانون", "قانون", "المصري", "المصرية", "مصر", "بشأن", "بخصوص",
+        "موضوع", "حالة", "شرح", "علامات", "تحذيرية", "قبل", "بعد",
+        "اتخاذ", "عملي", "عملية", "قائمة", "فحص", "جديدة", "زاوية",
+        "مختلفة", "عن", "في", "من", "على", "الى", "إلى", "و", "او", "أو",
+        "مع", "هل", "كيف", "متى",
+    }
+    topic_terms = {
+        word for word in re.findall(r"[\\u0621-\\u064a]{3,}", normalize(topic))
+        if word not in stop
+    }
+    post_terms = set(re.findall(r"[\\u0621-\\u064a]{3,}", normalize(post)))
+    if not topic_terms:
+        return False
+    required = min(2, len(topic_terms))
+    return len(topic_terms & post_terms) >= required
 
 
 def _normalized_topic(value: str) -> str:
