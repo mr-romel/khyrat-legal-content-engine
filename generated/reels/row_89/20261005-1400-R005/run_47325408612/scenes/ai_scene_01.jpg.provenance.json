@@ -1,0 +1,26 @@
+{
+  "topic": "صدر حكم نهائي لصالحك، لكن الطرف التاني بيماطل وبيرفض التنفيذ، فبتفكر فوراً في تحريك دعوى الامتناع عن تنفيذ الأحكام، خد بالك إن الموضوع أعمق من مجرد تقديم طلب للمحضرين أو شكوى لجهة الإدارة، الامتناع عن التنفيذ جريمة جنائية بنص المادة 123 من ",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A police complaint folder and a smartphone containing blurred evidence, no readable text.\nLEGAL TOPIC: صدر حكم نهائي لصالحك، لكن الطرف التاني بيماطل وبيرفض التنفيذ، فبتفكر فوراً في تحريك دعوى الامتناع عن تنفيذ الأحكام، خد بالك إن الموضوع أعمق \nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: صدر حكم نهائي لصالحك، لكن الطرف التاني بيماطل وبيرفض التنفيذ، فبتفكر فوراً في تحريك دعوى الامتناع عن تنفيذ الأحكام، خد بالك إن الموضوع أعمق من مجرد تقديم طلب للمحضرين أو شكوى لجهة الإدارة، الامتناع عن التنفيذ جريمة جنائية بنص المادة 123 من قانون العقوبات، لكن تحريكها في توقيت غلط أو ضد شخص غير مسؤول قانوناً عن التنفيذ ممكن يخليك تبدأ مسار طويل وتخسر وقت ومجهود في بلاغات بتتحفظ، قبل ما تاخد الخطوة دي، ركز في 3 علامات \nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly fr\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 02099f5881a6",
+  "prompt_sha256": "483aa04aa823067340dd05f5da5fd9dc5836ad93e3459252d7b716ee427ba234",
+  "image_sha256": "e32e2abf657eea6f8d3d3287d5efcda089e15635423f6da4d7503aa09ebaf925",
+  "image_path": "generated/reels/row_89/20261005-1400-R005/run_47325408612/scenes/ai_scene_01.jpg",
+  "visual_description": "A police complaint folder and a smartphone containing blurred evidence, no readable text.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 7,
+  "qa_relevance_score": 7,
+  "qa_issues": [
+    "The presence of explicit, legible English text ('POLICE COMPLAINT') is a violation of the specific negative constraint provided in the prompt requiring no readable text.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "e32e2abf657eea6f8d3d3287d5efcda089e15635423f6da4d7503aa09ebaf925"
+}
