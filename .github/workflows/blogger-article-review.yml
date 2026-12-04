@@ -9,7 +9,7 @@ on:
       batch_size:
         description: "Number of live articles to review in this run (1-25)"
         required: false
-        default: "25"
+        default: "5"
   push:
     branches: [main]
     paths:
@@ -41,8 +41,8 @@ jobs:
       OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL || 'openrouter/free' }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      BLOGGER_REVIEW_LIMIT: ${{ github.event.inputs.batch_size || '25' }}
-      BLOGGER_REVIEW_STATE: data/blogger_article_review_state.json
+      BLOGGER_REVIEW_LIMIT: ${{ github.event.inputs.batch_size || '5' }}
+      BLOGGER_REVIEW_STATE: data/blogger_article_review_state_v2.json
     steps:
       - name: Checkout main
         uses: actions/checkout@v7
@@ -67,7 +67,7 @@ jobs:
           git config user.name "Khyrat Legal Content Engine"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p data generated/blogger/reviewed
-          git add data/blogger_article_review_state.json generated/blogger/reviewed/
+          git add data/blogger_article_review_state_v2.json generated/blogger/reviewed/
           if git diff --cached --quiet; then
             echo "No review state or generated image changes to persist."
             exit 0
