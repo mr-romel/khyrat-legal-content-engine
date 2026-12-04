@@ -219,10 +219,10 @@ def _research_web(*, client, model: str, topic: str, facebook_post: str, legal_s
 {topic}
 
 النص المراد التحقق منه:
-{bounded_facebook_post}
+{facebook_post}
 
 المصادر التي أدخلها المستخدم مسبقًا إن وجدت:
-{bounded_legal_sources or 'لا توجد مصادر مدخلة.'}
+{legal_sources or 'لا توجد مصادر مدخلة.'}
 
 نفّذ بحثًا متعدد الزوايا: التشريع الحالي، التعديلات، الاستثناءات، والمبادئ القضائية أو التنظيمية ذات الصلة. لا تكتفِ بنتيجة بحث واحدة.
 
@@ -341,7 +341,7 @@ def review_and_prepare(
 {bounded_research or 'غير متاح في هذه الدورة؛ نفّذ SIMPLE REVIEW MODE فقط.'}
 
 Facebook قبل المراجعة:
-{facebook_post}
+{bounded_facebook_post}
 
 تعليقات Facebook قبل المراجعة:
 {json.dumps(bounded_facebook_comments, ensure_ascii=False)}
