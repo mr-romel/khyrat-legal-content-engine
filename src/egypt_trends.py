@@ -14,6 +14,7 @@ from sheets import append_row, create_service, ensure_headers, get_values, row_t
 
 CAIRO = ZoneInfo("Africa/Cairo")
 TRENDS_URL = "https://trends.google.com/trending/rss?geo=EG"
+GOOGLE_NEWS_RSS_URL = "https://news.google.com/rss?hl=ar&gl=EG&ceid=EG:ar"
 USER_AGENT = "Mozilla/5.0 (compatible; KhyratEgyptTrends/1.0)"
 
 # Map only Egyptian search/news signals to a distinct Egyptian legal question.
@@ -27,6 +28,7 @@ TREND_MAP = (
     (("تعطيل الدراسة", "تعليق الدراسة", "المدارس", "الطقس غدا"), "تعطيل الدراسة بقرار إداري: الاختصاص وآثار القرار على الطلاب والعاملين", "القانون الإداري", "تمييز القرار الوقائي المؤقت عن القرارات الفردية وبيان طرق الاستعلام والتظلم"),
     (("انهيار منزل", "انهيار عقار", "عقار", "مبنى آيل للسقوط"), "انهيار العقارات في مصر: مسؤولية المالك والمقاول والجهة الإدارية عن الأضرار", "التعويض والمسؤولية المدنية", "حفظ الأدلة والتقارير الفنية وتحديد المسؤولية وفق سبب الانهيار"),
     (("فصل موظف", "انتهاء الخدمة", "جامعة عين شمس", "الانقطاع عن العمل"), "انتهاء خدمة الموظف العام بسبب الانقطاع: الضوابط والضمانات وحق الطعن", "الوظيفة العامة", "التحقق من النص المصري المنطبق والإجراءات والإخطار والاختصاص قبل ذكر أي مادة"),
+    (("ذوي الاعاقة", "ذوي الإعاقة", "ذوى الاعاقه", "ذوي الاحتياجات الخاصة"), "حقوق الأشخاص ذوي الإعاقة في العمل والخدمات: التزامات الجهات ووسائل التظلم", "حقوق الأشخاص ذوي الإعاقة", "التحقق من قانون حقوق الأشخاص ذوي الإعاقة المصري والقرارات التنفيذية والجهة المختصة"),
 )
 
 
@@ -37,25 +39,40 @@ def _norm(value: str) -> str:
 
 
 def fetch_egypt_trends() -> list[dict[str, str]]:
-    response = requests.get(TRENDS_URL, headers={"User-Agent": USER_AGENT}, timeout=20)
-    response.raise_for_status()
-    root = ET.fromstring(response.content)
     items = []
-    for node in root.iter():
-        if node.tag.rsplit("}", 1)[-1].lower() != "item":
-            continue
-        fields = {}
-        for child in node:
-            fields[child.tag.rsplit("}", 1)[-1].lower()] = (child.text or "").strip()
-        title = fields.get("title", "").strip()
-        if title:
-            items.append({
-                "title": title,
-                "traffic": fields.get("approx_traffic", ""),
-                "link": fields.get("link", ""),
-                "pub_date": fields.get("pubdate", ""),
-            })
-    return items
+    for feed_url, source in (
+        (TRENDS_URL, "Google Trends Egypt"),
+        (GOOGLE_NEWS_RSS_URL, "Google News Egypt"),
+    ):
+        try:
+            response = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=20)
+            response.raise_for_status()
+            root = ET.fromstring(response.content)
+            for node in root.iter():
+                if node.tag.rsplit("}", 1)[-1].lower() != "item":
+                    continue
+                fields = {}
+                for child in node:
+                    fields[child.tag.rsplit("}", 1)[-1].lower()] = (child.text or "").strip()
+                title = fields.get("title", "").strip()
+                if title:
+                    items.append({
+                        "title": title,
+                        "traffic": fields.get("approx_traffic", ""),
+                        "link": fields.get("link", ""),
+                        "pub_date": fields.get("pubdate", ""),
+                        "source": source,
+                    })
+        except Exception as exc:
+            print(f"Egypt trend feed unavailable: {source}: {exc}")
+    deduped = []
+    seen = set()
+    for item in items:
+        key = _norm(item["title"])
+        if key and key not in seen:
+            seen.add(key)
+            deduped.append(item)
+    return deduped
 
 
 def map_trend_to_legal_topic(trend_title: str) -> dict[str, str] | None:
