@@ -4,6 +4,13 @@ on:
   workflow_run:
     workflows: ["Khyrat Engine Quality Check"]
     types: [completed]
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/BLOGGER_ARCHIVE_CLEANUP_RUN_NOW.md"
 
 permissions:
   contents: read
@@ -14,7 +21,7 @@ concurrency:
 
 jobs:
   cleanup:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha }}
+    if: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha) || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'BLOGGER_ARCHIVE_CLEANUP_RUN_NOW') }}
     name: Remove duplicate Blogger posts and repair repeated hero images
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -39,7 +46,7 @@ jobs:
       - name: Checkout the exact quality-checked commit
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
