@@ -6,7 +6,8 @@ on:
     paths:
       - ".github/TREND_RUN_NOW.md"
   schedule:
-    - cron: "0 7 * * *"
+    - cron: "0 7,15 * * *"
+      timezone: "Africa/Cairo"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +19,7 @@ concurrency:
 
 jobs:
   publish-daily-trend:
-    name: Publish one verified Egypt legal trend article
+    name: Publish up to two verified Egypt legal trend articles daily
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
