@@ -291,7 +291,7 @@ def _repair_existing_blogger_post_image(svc, bid: str, post_id: str, row_number:
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         cloudflare_account_id=os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip(),
         cloudflare_api_token=os.getenv("CLOUDFLARE_API_TOKEN", "").strip(),
-        provider=provider,
+        provider="auto",
     )
     qa = qa_image(
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
