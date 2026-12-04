@@ -925,6 +925,28 @@ def main() -> int:
                     "title": title,
                     "publisher": "EXISTING_PUBLIC_POST",
                 }
+                # Public HTML may expose the permalink but not Blogger's internal
+                # post ID. Resolve that exact URL through the authenticated API so
+                # a public 429 cannot block verification of an already-published
+                # article and the worker never inserts a duplicate.
+                if has_blogger_oauth and not result["post_id"]:
+                    try:
+                        lookup_service = blogger_service()
+                        lookup_blog_id = bid or blog_id(lookup_service, config["blogger_url"])
+                        matched_post = _find_existing_blogger_post_for_row(
+                            lookup_service,
+                            lookup_blog_id,
+                            {"الموضوع": topic, "المحتوى": post},
+                        )
+                        matched_url = str((matched_post or {}).get("url", "") or "").strip()
+                        matched_id = str((matched_post or {}).get("id", "") or "").strip()
+                        if matched_id and matched_url.rstrip("/") == existing_public_url.rstrip("/"):
+                            result["post_id"] = matched_id
+                            print(f"Blogger exact permalink resolved to API post ID: {matched_id}")
+                        else:
+                            print("Blogger public permalink found, but exact API post ID could not be safely matched; duplicate insertion remains disabled.")
+                    except Exception as lookup_exc:
+                        print(f"Blogger exact permalink API lookup unavailable; duplicate insertion remains disabled: {lookup_exc}")
                 print(f"Blogger duplicate prevention: reusing existing public post {existing_public_url}")
             elif os.getenv("BLOGGER_OAUTH_JSON", "").strip():
                 # Prefer the REST API, but attempt the authenticated browser session if
