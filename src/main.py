@@ -105,7 +105,10 @@ def _contains_foreign_jurisdiction_law(value: str) -> bool:
         "الظهير الشريف", "المملكة المغربية", "المملكه المغربيه",
         "محكمة النقض المغربية", "محكمه النقض المغربيه",
     )
-    return any(marker in text for marker in markers)
+    return any(
+        re.sub(r"[إأآٱ]", "ا", marker).replace("ى", "ي").replace("ة", "ه") in text
+        for marker in markers
+    )
 
 
 def _topic_post_aligned(topic: str, post: str) -> bool:
