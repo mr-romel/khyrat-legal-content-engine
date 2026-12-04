@@ -97,8 +97,29 @@ def _host_matches(host, roots):
     host = str(host or "").lower().rstrip(".").removeprefix("www.")
     return any(host == root or host.endswith("." + root) for root in roots)
 def _unwrap(u):
-    q=parse_qs(urlparse(u).query).get("uddg",[""])[0]
-    return unquote(q) if q else u
+    """Resolve search-engine redirect wrappers into their actual destination URL."""
+    raw = html_lib.unescape(str(u or "")).strip()
+    parsed = urlparse(raw)
+    params = parse_qs(parsed.query)
+    for key in ("uddg", "url", "u"):
+        value = params.get(key, [""])[0]
+        if not value:
+            continue
+        value = unquote(value)
+        if value.startswith(("https://", "http://")):
+            return value
+        # Bing /ck/a links commonly encode the target as base64url after an 'a1' prefix.
+        if key == "u" and value.startswith("a1"):
+            try:
+                import base64
+                token = value[2:]
+                token += "=" * (-len(token) % 4)
+                decoded = base64.urlsafe_b64decode(token).decode("utf-8", "ignore")
+                if decoded.startswith(("https://", "http://")):
+                    return decoded
+            except Exception:
+                pass
+    return raw
 
 def _trusted_get(url, **kwargs):
     """Retry TLS validation with the OS trust store when certifi lacks a CA.
@@ -128,7 +149,7 @@ def _trusted_get(url, **kwargs):
 def _dedupe_search_items(items):
     out, seen = [], set()
     for item in items:
-        url = str(item.get("url", "")).strip()
+        url = _unwrap(str(item.get("url", "")).strip())
         title = _clean(item.get("title", ""))
         if not url.startswith("https://") or not title or url in seen:
             continue
