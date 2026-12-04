@@ -1,0 +1,25 @@
+{
+  "topic": "بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, slightly elevated view of a tidy office desk bathed in soft daylight from a nearby window, with a warm desk‑lamp glow filling the scene. In the foreground, a right hand holds a pen and is checking items on a simple wooden clipboard; the clipboard’s paper shows a short, unlabelled checklist with a few boxes, one of which is ticked. Beside the clipboard lies a thick multi‑page legal form; the top page is open to a section where a signature line is conspicuously blank, and a bold red circle with a diagonal slash is overlaid on that empty line, visually indicating a critical omission. To the right, an open wall calendar is turned to the current month; a highlighted date (shown only by a bright circle, n\nLEGAL TOPIC: بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بطلان الإجراء في العمل القانوني مش مجرد كلمة بنقولها عشان نوقف خصم، ده نتيجة حتمية لمخالفة جوهرية في القواعد اللي رسمها المشرع لضمان صحة التص\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: da84c137faf5",
+  "prompt_sha256": "f283bd16ae96c3a6f47051d61a59ab15302931de40df70f991a3557a26e523af",
+  "image_sha256": "7688075d6d1ae1521f3baa4287b379eae1fd2f01cd8a86d6933e1e6d07ce7b03",
+  "image_path": "generated/20261127-1900-R004.jpg",
+  "visual_description": "A close‑up, slightly elevated view of a tidy office desk bathed in soft daylight from a nearby window, with a warm desk‑lamp glow filling the scene. In the foreground, a right hand holds a pen and is checking items on a simple wooden clipboard; the clipboard’s paper shows a short, unlabelled checklist with a few boxes, one of which is ticked. Beside the clipboard lies a thick multi‑page legal form; the top page is open to a section where a signature line is conspicuously blank, and a bold red circle with a diagonal slash is overlaid on that empty line, visually indicating a critical omission. To the right, an open wall calendar is turned to the current month; a highlighted date (shown only by a bright circle, not readable) has already passed, and a small torn‑off corner of the page lies on the desk, suggesting a missed deadline. The background is shallowly blurred, keeping focus on the hand, the checklist, the marked form, and the calendar, conveying the careful review of procedural requirements and the consequences of a missed or incomplete step.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "clipboard, document, paper, clip, business, list, office, note, checklist, board, sheet, work, flat, page, blank, information, clipboard, clipboard, clipboard, clipboard, clipboard, list, list, list, checklist, checklist",
+    "source_page": "https://pixabay.com/photos/clipboard-document-paper-clip-2693417/",
+    "source_url": "https://pixabay.com/get/g0b6f54c89a68e65f68348d0f7b88ea7fc2144e0e08a479c80a0c3363ecd55ac0b1a060b0fb5fc71d54cdae7c56e52acdacf7f123cee7214025d4ac4dfcc784de_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "BRRT",
+    "attribution_required": "false",
+    "search_query": "office desk clipboard checklist calendar",
+    "image_id": "2693417"
+  }
+}
