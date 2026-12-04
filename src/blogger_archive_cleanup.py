@@ -111,12 +111,13 @@ def main() -> int:
     }
 
     repaired = 0
+    attempted = 0
     unresolved = []
     processed_ids: set[str] = set()
     max_repairs = 20
     ordered_duplicate_ids = sorted(duplicate_image_ids)
     for index, post_id in enumerate(ordered_duplicate_ids):
-        if repaired >= max_repairs:
+        if attempted >= max_repairs:
             break
         matched = row_by_post_id.get(post_id)
         if matched:
@@ -144,6 +145,7 @@ def main() -> int:
                 "Blogger URL": str(post_record.get("url", "") or ""),
             }
             persist_sheet_row = False
+        attempted += 1
         try:
             new_url, score, image_sha = _repair_existing_blogger_post_image(
                 blogger, bid, post_id, row_number, row
@@ -192,7 +194,7 @@ def main() -> int:
     print(
         "BLOGGER_ARCHIVE_CLEANUP_COMPLETE: "
         f"deleted_duplicate_posts={deleted}; remaining_duplicate_titles={remaining}; "
-        f"repaired_duplicate_hero_images={repaired}; pending_image_repairs={pending_image_repairs}; "
+        f"repaired_duplicate_hero_images={repaired}; attempted_image_repairs={attempted}; pending_image_repairs={pending_image_repairs}; "
         f"unresolved_images={len(unresolved)}"
     )
     return 0
