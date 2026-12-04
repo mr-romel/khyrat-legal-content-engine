@@ -222,7 +222,7 @@ def _research_web(*, client, model: str, topic: str, facebook_post: str, legal_s
 {facebook_post}
 
 المصادر التي أدخلها المستخدم مسبقًا إن وجدت:
-{legal_sources or 'لا توجد مصادر مدخلة.'}
+{bounded_legal_sources or 'لا توجد مصادر مدخلة.'}
 
 نفّذ بحثًا متعدد الزوايا: التشريع الحالي، التعديلات، الاستثناءات، والمبادئ القضائية أو التنظيمية ذات الصلة. لا تكتفِ بنتيجة بحث واحدة.
 
@@ -291,8 +291,29 @@ def review_and_prepare(
     else:
         print("Legal research gate: advisory only for this run; no publication block caused solely by research outage.")
 
-    reference_context = build_reference_context(user_sources=legal_sources)
-    grounded_source_text = format_grounding_sources(grounded_sources)
+    # Bound repeated source/context payloads before calling any provider. A single
+    # oversized review request (HTTP 413) must not prevent all configured providers
+    # from reviewing otherwise publishable content. Keep the legal evidence first,
+    # while avoiding duplicate full source packets in both reference_context and
+    # the dedicated sources section below.
+    def _bounded_review_text(value: str, limit: int) -> str:
+        text = str(value or "").strip()
+        if len(text) <= limit:
+            return text
+        clipped = text[:limit].rsplit("\\n", 1)[0].rstrip()
+        return clipped + "\\n[تم اختصار السياق الزائد للحفاظ على حجم طلب المراجعة]"
+
+    bounded_legal_sources = _bounded_review_text(legal_sources, 6500)
+    bounded_research = _bounded_review_text(research, 3500)
+    reference_context = build_reference_context(user_sources="")
+    grounded_source_text = _bounded_review_text(format_grounding_sources(grounded_sources), 1600)
+    bounded_facebook_post = _bounded_review_text(facebook_post, 6000)
+    bounded_facebook_comments = [
+        _bounded_review_text(item, 320) for item in list(facebook_comments or [])[:5]
+    ]
+    bounded_linkedin_comments = [
+        _bounded_review_text(item, 320) for item in list(linkedin_comments or [])[:5]
+    ]
     review_mode_instruction = (
         "RESEARCH MODE: استخدم تقرير البحث ومصادر Grounding للتحقق من الادعاءات بدقة."
         if research_available
@@ -317,7 +338,7 @@ def review_and_prepare(
 {grounded_source_text}
 
 تقرير البحث القانوني المعمق من الإنترنت:
-{research or 'غير متاح في هذه الدورة؛ نفّذ SIMPLE REVIEW MODE فقط.'}
+{bounded_research or 'غير متاح في هذه الدورة؛ نفّذ SIMPLE REVIEW MODE فقط.'}
 
 Facebook قبل المراجعة:
 {facebook_post}
