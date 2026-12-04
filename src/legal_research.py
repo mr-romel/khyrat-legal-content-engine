@@ -782,6 +782,9 @@ def research_legal_topic(topic, existing=""):
     # without hard-coded seed URLs. This avoids an oversized search burst while
     # still sampling authority, social, practitioner, academic, news and forums.
     preferred_queries = queries[:5] + queries[10:18] + queries[18:21]
+    # Preserve generic administrative-law discovery even when the balanced slice
+    # is adjusted; these queries are useful for topics outside the seeded bank.
+    preferred_queries.extend([f'site:gov.eg "{topic}"', f'"{topic}" قرار إداري لائحة'])
     queries = list(dict.fromkeys(preferred_queries))
     for query in queries:
         found = _search(query)
