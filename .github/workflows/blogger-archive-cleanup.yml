@@ -50,5 +50,6 @@ jobs:
           python -m pip install --disable-pip-version-check --retries 5 --timeout 60 --upgrade pip setuptools wheel
           pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements.txt
           pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements-worker.txt
+          pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements-browser.txt
       - name: Remove duplicate titles and repair repeated Blogger images
         run: PYTHONPATH=src python src/blogger_archive_cleanup.py
