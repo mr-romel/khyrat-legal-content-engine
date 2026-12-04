@@ -15,6 +15,14 @@ from sheets import append_row, create_service, ensure_headers, get_values, row_t
 CAIRO = ZoneInfo("Africa/Cairo")
 TRENDS_URL = "https://trends.google.com/trending/rss?geo=EG"
 GOOGLE_NEWS_RSS_URL = "https://news.google.com/rss?hl=ar&gl=EG&ceid=EG:ar"
+NEWS_SEARCH_FEEDS = (
+    ("https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%86%D9%8A%D8%A9%20%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: ration cards"),
+    ("https://news.google.com/rss/search?q=%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%A8%D8%A7%D8%AA%20%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: salaries"),
+    ("https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B4%D8%A7%D8%AA%20%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: pensions"),
+    ("https://news.google.com/rss/search?q=%D8%A3%D9%85%D8%B7%D8%A7%D8%B1%20%D9%85%D8%B5%D8%B1%20%D8%A7%D9%84%D8%B7%D9%82%D8%B3&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: weather"),
+    ("https://news.google.com/rss/search?q=%D8%AA%D8%B9%D8%B7%D9%8A%D9%84%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: school closures"),
+    ("https://news.google.com/rss/search?q=%D8%B0%D9%88%D9%8A%20%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9%20%D9%85%D8%B5%D8%B1&hl=ar&gl=EG&ceid=EG:ar", "Egypt news search: disability rights"),
+)
 USER_AGENT = "Mozilla/5.0 (compatible; KhyratEgyptTrends/1.0)"
 
 # Map only Egyptian search/news signals to a distinct Egyptian legal question.
