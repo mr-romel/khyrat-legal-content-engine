@@ -1,0 +1,24 @@
+{
+  "topic": "انقطاع ميعاد دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, slightly angled view of a modern home office desk bathed in soft natural light from a nearby window. In the foreground, a right hand holds a round magnifying glass, its lens focused on an official‑looking letter with a red stamp and a clearly visible date at the bottom. Beside the letter lies a small stack of similar documents, each with printed headers and signature lines. To the left, an open wall calendar is pinned to the desk, with today’s date circled in red and a deadline date highlighted in bold. A sleek ceramic coffee mug rests near the edge of the desk, and a thin LED desk lamp adds a gentle fill light, casting subtle shadows that emphasize the texture of the paper and the glass of the magn\nLEGAL TOPIC: انقطاع ميعاد دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: ميعاد دعوى الإلغاء مش مجرد رقم أيام بيعدي في التقويم، ده خط فاصل بين حقك في الاعتراض وبين سقوط الفرصة تماماً، وفكرة انقطاع الميع\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 3aafdb7f64cf",
+  "prompt_sha256": "efcc41ad66951d5f085966e7c22e4a3e15515bbfe409a0b6a92d691ada975024",
+  "image_sha256": "19a9b34d834debd1687251628212d3ca186c837c44f779efc1dc73cf779f002c",
+  "image_path": "generated/20261124-1800-R001.jpg",
+  "visual_description": "A close‑up, slightly angled view of a modern home office desk bathed in soft natural light from a nearby window. In the foreground, a right hand holds a round magnifying glass, its lens focused on an official‑looking letter with a red stamp and a clearly visible date at the bottom. Beside the letter lies a small stack of similar documents, each with printed headers and signature lines. To the left, an open wall calendar is pinned to the desk, with today’s date circled in red and a deadline date highlighted in bold. A sleek ceramic coffee mug rests near the edge of the desk, and a thin LED desk lamp adds a gentle fill light, casting subtle shadows that emphasize the texture of the paper and the glass of the magnifying lens. The composition centers on the hand‑magnifier‑letter interaction, drawing attention to the meticulous examination of the notification date and the deadline.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "19a9b34d834debd1687251628212d3ca186c837c44f779efc1dc73cf779f002c"
+}
