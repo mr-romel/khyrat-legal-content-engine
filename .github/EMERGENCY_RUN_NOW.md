@@ -232,3 +232,4 @@ Reason: validate current image-context restoration, fixed RTL brand overlay, and
 2026-10-09 recovery: run today's missing social publishing slot without deleting or republishing any existing social post IDs. Repair the failed Reel using the two-minute TTS limit.
 
 Recovery directive 2026-12-04: retry the oldest failed/overdue unpublished legal-content row using the expanded multi-source research and Bing redirect unwrapping. Do not force-republish any already-published Facebook or LinkedIn content. Preserve precise legal citation verification.
+Revision: 2026-12-04T11:32Z — rerun overdue failed queue after preserving generic gov.eg and administrative decision query coverage; no forced republishing.
