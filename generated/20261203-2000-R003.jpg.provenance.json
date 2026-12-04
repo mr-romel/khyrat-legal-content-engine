@@ -1,0 +1,38 @@
+{
+  "topic": "انقطاع ميعاد دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A top‑down view of a tidy office desk. In the foreground lies an opened official envelope; the top page is covered by a bold red circular seal with no legible text. Beside the envelope sits a clear glass hour‑glass with sand flowing, symbolizing the passage of time. To the right, a wall‑mounted monthly calendar is turned to a page where the days are shown only as blank squares; a bright‑yellow sticky strip covers a block of those squares, indicating that a new deadline period has just begun. A neutral‑skinned hand hovers over the envelope, about to place a second sheet of paper marked with a simple check‑mark. Soft daylight streams in from a window on the left, casting gentle shadows and giving the scene a calm\nLEGAL TOPIC: انقطاع ميعاد دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: هل التظلم الإداري بيوقف ميعاد رفع دعوى الإلغاء ولا بيقطعه؟ ده سؤال بيتردد كتير لما حد بيحاول يلحق ميعاده القانوني قبل ما يسقط بالتقادم، والفرق ب\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4770e3c8f6ec",
+  "prompt_sha256": "592b7810d38a09c5c4149e1c032a9d5f0bb0435c40d6b907047ae6874fae179f",
+  "image_sha256": "3dfee751352084911e89a9929dee384a2c750d16f697a9207e56adbc3111fc00",
+  "image_path": "generated/20261203-2000-R003.jpg",
+  "visual_description": "A top‑down view of a tidy office desk. In the foreground lies an opened official envelope; the top page is covered by a bold red circular seal with no legible text. Beside the envelope sits a clear glass hour‑glass with sand flowing, symbolizing the passage of time. To the right, a wall‑mounted monthly calendar is turned to a page where the days are shown only as blank squares; a bright‑yellow sticky strip covers a block of those squares, indicating that a new deadline period has just begun. A neutral‑skinned hand hovers over the envelope, about to place a second sheet of paper marked with a simple check‑mark. Soft daylight streams in from a window on the left, casting gentle shadows and giving the scene a calm, focused atmosphere.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "calendar, eyeglasses, plan, work, desk, business, office, coffee, calendar, calendar, calendar, calendar, calendar",
+    "source_page": "https://pixabay.com/photos/calendar-eyeglasses-plan-work-desk-2559708/",
+    "source_url": "https://pixabay.com/get/g5768935822560d7b5efdc1b30a9667ad15c5312973646223ee2f0d97afecb4c981b9a95c42a7ea65d405286d0d35bada19b6d8957fbdf7edd988296341a68b94_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "StockSnap",
+    "attribution_required": "false",
+    "search_query": "office desk calendar",
+    "image_id": "2559708"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 3,
+  "qa_relevance_score": 3,
+  "qa_issues": [
+    "Prominent generated text (calendar dates).",
+    "Low relevance to the specific legal prompt.",
+    "Missing critical visual elements (official envelope, seal, hourglass).",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "3dfee751352084911e89a9929dee384a2c750d16f697a9207e56adbc3111fc00"
+}
