@@ -563,6 +563,15 @@ def research_legal_topic(topic, existing=""):
         f'site:facebook.com "{topic}"',
         f'site:linkedin.com "{topic}"',
         f'site:youtube.com "{topic}"',
+        f'site:instagram.com "{topic}"',
+        f'site:x.com "{topic}" OR site:twitter.com "{topic}"',
+        f'site:t.me "{topic}" OR site:telegram.me "{topic}"',
+        f'site:reddit.com "{topic}" مصر',
+        f'"{topic}" محامي شرح تجربة عملية',
+        f'"{topic}" بحث قانوني مجلة جامعة مصر',
+        f'"{topic}" نقابة المحامين OR جمعية قانونية',
+        f'"{topic}" صحيفة OR جريدة مصر',
+        f'"{topic}" منتدى نقاش سؤال وجواب',
     ]
 
     # Universal semantic reformulations: derive additional searches from the
@@ -750,7 +759,11 @@ def research_legal_topic(topic, existing=""):
             "Legal research: prioritizing topic-specific official source seeds; "
             f"keeping public-web fallback enabled ({len(seed_urls)} seed(s))."
         )
-        queries = queries[:5]
+        # Keep discovery genuinely multi-channel: official/legal authority first,
+        # then social, practitioner, academic, news and community context.
+        # Do not let the presence of official seed URLs suppress alternative sources.
+        preferred_queries = queries[:5] + queries[10:18] + queries[18:20]
+        queries = list(dict.fromkeys(preferred_queries))
     for query in queries:
         found = _search(query)
         search_result_count += len(found)
@@ -831,7 +844,7 @@ def research_legal_topic(topic, existing=""):
             item["title"] or f"مصدر قانوني — {domain}", quote, url, evidence,
         ))
         print(f"Legal research candidate accepted: {domain} :: {url}")
-        if len(records) >= 6:
+        if len(records) >= 8:
             break
 
     lines = [
