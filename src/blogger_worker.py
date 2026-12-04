@@ -200,7 +200,7 @@ def regenerate_duplicate_published_image(svc, sheet_service, spreadsheet_id: str
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         cloudflare_account_id=os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip(),
         cloudflare_api_token=os.getenv("CLOUDFLARE_API_TOKEN", "").strip(),
-        provider=provider,
+        provider="auto",
     )
     qa = qa_image(
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
@@ -270,13 +270,14 @@ def _find_existing_blogger_post_for_row(svc, bid: str, row: dict[str, str]) -> d
 def _repair_existing_blogger_post_image(svc, bid: str, post_id: str, row_number: int, row: dict[str, str]) -> tuple[str, int, str]:
     """Replace a generic/failed Blogger hero with one topic-specific, locally QA-approved scene."""
     from gemini import _deterministic_legal_scene
-    from image_generator import create_legal_image, _supports_topic_specific_local_scene
+    from image_generator import create_legal_image
     from image_qa import qa_image
 
     topic = str(row.get("الموضوع", "") or "").strip()
     post = str(row.get("المحتوى", "") or "").strip()
     brief = _deterministic_legal_scene(topic, post) or post[:1400]
-    provider = "local_scene" if _supports_topic_specific_local_scene(topic, brief) else "auto"
+    # The image generator accepts only registered external providers; use its
+    # topic-derived auto cascade rather than a removed local-scene selector.
     source_id = str(row.get("ID", "") or f"row-{row_number}")
     safe_id = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in source_id)
     image_path = Path(BLOGGER_ARTIFACT_DIR) / f"row_{row_number}" / f"topic-repair-{safe_id}.jpg"
