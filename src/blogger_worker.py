@@ -200,7 +200,7 @@ def regenerate_duplicate_published_image(svc, sheet_service, spreadsheet_id: str
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
         cloudflare_account_id=os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip(),
         cloudflare_api_token=os.getenv("CLOUDFLARE_API_TOKEN", "").strip(),
-        provider="auto",
+        provider="gemini",
     )
     qa = qa_image(
         api_key=os.getenv("GEMINI_API_KEY", "").strip(),
