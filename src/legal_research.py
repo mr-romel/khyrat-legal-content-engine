@@ -450,6 +450,23 @@ def _allowed(u):
 
 
 
+def _foreign_jurisdiction_signal(url: str, title: str, body: str) -> str:
+    """Detect non-Egyptian Moroccan legal material before it enters an Egyptian research packet."""
+    host = (urlparse(str(url or "")).hostname or "").lower().rstrip(".")
+    if host == "ma" or host.endswith(".ma"):
+        return "moroccan_country_domain"
+    normalized = _norm_legal_text(" ".join((title, body)))
+    markers = (
+        "المملكه المغربيه", "القانون المغربي", "القانون الجنائي المغربي",
+        "مدونه الاسره", "مدونه الشغل", "الظهير الشريف",
+        "محكمه النقض المغربيه", "المحكمه الاداريه المغربيه", "المغرب",
+    )
+    for marker in markers:
+        if _norm_legal_text(marker) in normalized:
+            return "foreign_moroccan_legal_reference:" + marker
+    return ""
+
+
 def _public_url_allowed(url: str) -> bool:
     """Allow public HTTPS context without treating it as legal authority."""
     parsed = urlparse(str(url or ""))
@@ -813,6 +830,10 @@ def research_legal_topic(topic, existing=""):
         body = _fetch(url)
         if not body:
             print(f"Legal research candidate rejected: empty/unreadable source body :: {url}")
+            continue
+        foreign_signal = _foreign_jurisdiction_signal(url, item.get("title", ""), body)
+        if foreign_signal:
+            print(f"Legal research candidate rejected: non-Egyptian jurisdiction ({foreign_signal}) :: {url}")
             continue
         evidence = _source_evidence(body, topic)
         if len(evidence) < 30:
