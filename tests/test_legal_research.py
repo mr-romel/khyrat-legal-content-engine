@@ -803,3 +803,23 @@ def test_arbitrary_https_site_can_support_general_context_not_precise_citation(m
     assert legal_research.has_verified_legal_source(packet)
     assert "Type: secondary_public_context_source" in packet
     assert legal_research.validate_legal_citations("المادة 12 من قانون رقم 82 لسنة 2002", packet)
+
+
+def test_rejects_moroccan_legal_sources_for_egyptian_research():
+    from legal_research import _foreign_jurisdiction_signal
+
+    assert _foreign_jurisdiction_signal(
+        "https://example.ma/law",
+        "القانون المغربي",
+        "مدونة الأسرة والظهير الشريف",
+    )
+    assert _foreign_jurisdiction_signal(
+        "https://example.com/article",
+        "شرح قانوني",
+        "ينظم القانون الجنائي المغربي هذه المسألة وفق التشريع المغربي.",
+    )
+    assert not _foreign_jurisdiction_signal(
+        "https://moj.gov.eg/laws/labor",
+        "قانون العمل المصري",
+        "قانون العمل المصري ينظم علاقة العمل والأجر والإجازات.",
+    )
