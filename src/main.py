@@ -317,7 +317,7 @@ def _research_and_persist_legal_sources(*, topic: str, sheet_sources: str, servi
     Repeating the exact same 16+ queries three times inside one job does not
     recover a blocked search provider; it only burns the job timeout and delays
     every other queue row. The scheduler persists the failure and retries this
-    row in a later cycle, while legal citation/source gates remain mandatory.
+    row in a later cycle, while legal citation verification remains mandatory; secondary/public sources may support general context only.
     """
     try:
         legal_sources = research_legal_topic(topic, sheet_sources)
@@ -328,12 +328,12 @@ def _research_and_persist_legal_sources(*, topic: str, sheet_sources: str, servi
     if not has_verified_legal_source(legal_sources):
         print(
             "LEGAL SOURCE RECOVERY DEFERRED: "
-            f"topic={topic!r}; diagnostic=No retrieved primary/official source passed topic-evidence verification. "
+            f"topic={topic!r}; diagnostic=No retrieved topic-matched public source passed content verification. "
             "The failed row remains queued for a fresh scheduled recovery cycle."
         )
         return legal_sources
 
-    # Persist only a packet that passed the live primary/official source gate.
+    # Persist only a packet containing retrieved, topic-matched public source text; precise legal citations remain subject to the separate primary/official citation gate.
     if legal_sources != sheet_sources:
         try:
             update_row(service, config["sheet_id"], sheet_name, row_number, {
