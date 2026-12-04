@@ -111,10 +111,10 @@ def _topic_post_aligned(topic: str, post: str) -> bool:
         "مع", "هل", "كيف", "متى",
     }
     topic_terms = {
-        word for word in re.findall(r"[\\u0621-\\u064a]{3,}", normalize(topic))
+        word for word in re.findall(r"[\u0621-\u064a]{3,}", normalize(topic))
         if word not in stop
     }
-    post_terms = set(re.findall(r"[\\u0621-\\u064a]{3,}", normalize(post)))
+    post_terms = set(re.findall(r"[\u0621-\u064a]{3,}", normalize(post)))
     if not topic_terms:
         return False
     required = min(2, len(topic_terms))
