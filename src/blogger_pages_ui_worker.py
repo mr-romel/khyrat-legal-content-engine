@@ -202,6 +202,7 @@ def main() -> int:
     # of creating duplicate pages. Fail closed if we cannot inspect current pages.
     current_pages = _public_pages()
     by_title = {item["title"].casefold(): item for item in current_pages}
+    pending_pages = []
     for page in PAGES:
         title = _clean(page.get("title", ""))
         content = _page_content(page)
@@ -209,6 +210,13 @@ def main() -> int:
         if existing and re.sub(r"\s+", " ", existing.get("content", "")).strip() == re.sub(r"\s+", " ", content).strip():
             print(f"Blogger static page already current: {title} -> {existing.get('url', '')}")
             continue
+        pending_pages.append((page, title, content, existing))
+    if not pending_pages:
+        print("All managed Blogger static pages are already current; no browser session is required.")
+        return 0
+    # Resolve the browser session only when a page actually needs an update.
+    blog_id = BLOG_ID or resolve_blog_id_ui()
+    for page, title, content, existing in pending_pages:
         page_id = existing.get("page_id", "") if existing else ""
         result = publish_page_ui(title=title, content_html=content, blog_id=blog_id, page_id=page_id)
         print(f"Blogger static page {'updated' if page_id else 'published'}: {title}; editor={result.get('editor_url','')}")
