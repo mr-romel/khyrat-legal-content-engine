@@ -1,0 +1,24 @@
+{
+  "topic": "بصمات الأصابع كدليل — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A forensic technician wearing a white lab coat and nitrile gloves crouches on a tiled floor beside a wooden interior door. He carefully dusts the metal doorknob with a fine fingerprint‑powder brush, then presses a clear adhesive lift tape onto the powdery print, slowly peeling it back to reveal a crisp ridge pattern on the tape. He holds the tape up to a small portable light box that casts even illumination across the fingerprint. In the background, a metal evidence table holds a sealed evidence bag, a digital camera on a tripod, and an open notebook (no visible text). Soft natural daylight streams from a window on the left, supplemented by a focused LED lamp on the doorknob, creating gentle shadows that highli\nLEGAL TOPIC: بصمات الأصابع كدليل — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بصمات الأصابع بتعتبر من أقوى الأدلة الفنية في الإثبات الجنائي، لكن التعامل معاها كدليل في أي إجراء قانوني بيحتاج دقة متناهية لأن أي خطأ في جمعها أو\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4c8747c1fee7",
+  "prompt_sha256": "89b5003099a9df76dbe083f4645b10b74cf482a9c56bcda6a0c01bff44194e3c",
+  "image_sha256": "36026787e8c6517d3f42bbb709f804e56d511f02c9c935dd98e61527ffb3f708",
+  "image_path": "generated/20261122-1200-R022.jpg",
+  "visual_description": "A forensic technician wearing a white lab coat and nitrile gloves crouches on a tiled floor beside a wooden interior door. He carefully dusts the metal doorknob with a fine fingerprint‑powder brush, then presses a clear adhesive lift tape onto the powdery print, slowly peeling it back to reveal a crisp ridge pattern on the tape. He holds the tape up to a small portable light box that casts even illumination across the fingerprint. In the background, a metal evidence table holds a sealed evidence bag, a digital camera on a tripod, and an open notebook (no visible text). Soft natural daylight streams from a window on the left, supplemented by a focused LED lamp on the doorknob, creating gentle shadows that highlight the technician’s hands and the lifted print. The shot is taken from a slightly elevated side angle, with a shallow depth of field that keeps the tape and doorknob sharply in focus while the surrounding lab fades softly.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "36026787e8c6517d3f42bbb709f804e56d511f02c9c935dd98e61527ffb3f708"
+}
