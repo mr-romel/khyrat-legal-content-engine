@@ -1,0 +1,54 @@
+name: Blogger Archive Duplicate Cleanup
+
+on:
+  workflow_run:
+    workflows: ["Khyrat Engine Quality Check"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger-archive-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: \${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == github.sha }}
+    name: Remove duplicate Blogger posts and repair repeated hero images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLOGGER_ENABLED: \${{ secrets.BLOGGER_ENABLED || 'true' }}
+      BLOGGER_OAUTH_JSON: \${{ secrets.BLOGGER_OAUTH_JSON }}
+      BLOGGER_BLOG_ID: \${{ secrets.BLOGGER_BLOG_ID }}
+      BLOGGER_URL: \${{ secrets.BLOGGER_URL || 'https://askmahmoudkhyrat.blogspot.com/' }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: \${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS }}
+      GOOGLE_CREDENTIALS: \${{ secrets.GOOGLE_CREDENTIALS }}
+      GOOGLE_SHEET_ID: \${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SHEET_URL: \${{ secrets.GOOGLE_SHEET_URL }}
+      GOOGLE_SHEET_RANGE: \${{ secrets.BLOGGER_GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      BLOGGER_GOOGLE_SHEET_RANGE: \${{ secrets.BLOGGER_GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: \${{ secrets.GEMINI_MODEL || 'gemini-3.6-flash' }}
+      CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GROQ_API_KEY: \${{ secrets.GROQ_API_KEY }}
+      OPENROUTER_API_KEY: \${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - name: Checkout the exact quality-checked commit
+        uses: actions/checkout@v7
+        with:
+          ref: \${{ github.event.workflow_run.head_sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --retries 5 --timeout 60 --upgrade pip setuptools wheel
+          pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements.txt
+          pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements-worker.txt
+      - name: Remove duplicate titles and repair repeated Blogger images
+        run: PYTHONPATH=src python src/blogger_archive_cleanup.py
