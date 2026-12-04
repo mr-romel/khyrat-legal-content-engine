@@ -194,10 +194,6 @@ def main() -> int:
         return 0
     if _publish_pages_via_api():
         return 0
-    if not os.getenv("BLOGGER_UI_STORAGE_STATE_B64", "").strip():
-        raise RuntimeError("Set BLOGGER_OAUTH_JSON for REST API publication or BLOGGER_UI_STORAGE_STATE_B64 for the UI fallback.")
-    blog_id = BLOG_ID or resolve_blog_id_ui()
-
     # Read the public page feed first so retries update existing pages instead
     # of creating duplicate pages. Fail closed if we cannot inspect current pages.
     current_pages = _public_pages()
@@ -215,6 +211,8 @@ def main() -> int:
         print("All managed Blogger static pages are already current; no browser session is required.")
         return 0
     # Resolve the browser session only when a page actually needs an update.
+    if not os.getenv("BLOGGER_UI_STORAGE_STATE_B64", "").strip():
+        raise RuntimeError("Set BLOGGER_OAUTH_JSON for REST API publication or BLOGGER_UI_STORAGE_STATE_B64 for the UI fallback.")
     blog_id = BLOG_ID or resolve_blog_id_ui()
     for page, title, content, existing in pending_pages:
         page_id = existing.get("page_id", "") if existing else ""
