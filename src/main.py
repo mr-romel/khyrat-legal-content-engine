@@ -206,7 +206,26 @@ def _linkedin_token_blocked(row: dict[str, str]) -> bool:
     return linkedin_status == "BLOCKED_TOKEN" and facebook_status == "PUBLISHED" and ("401" in error or "TOKEN" in error or "USERINFO" in error)
 
 
+def _is_blogger_only_trend_row(row: dict[str, str]) -> bool:
+    """Trend-discovery rows are Blogger-only and must never enter social publishing."""
+    source_id = str(row.get("ID", "") or "").strip().upper()
+    schedule_type = str(row.get("نوع الجدولة", "") or "").strip().upper()
+    source = str(row.get("مصدر المحتوى", "") or "").strip().upper()
+    notes = str(row.get("ملاحظات", "") or "").strip().upper()
+    return (
+        source_id.startswith("EGTREND-")
+        or schedule_type in {"EGYPT_TREND", "BLOGGER_TREND", "TREND_BLOGGER_ONLY"}
+        or source in {"BLOGGER_TREND", "EGYPT_TREND", "BLOGGER_ONLY"}
+        or "EGYPT_TREND_AUTO_DISCOVERY" in notes
+        or "BLOGGER_ONLY_TREND" in notes
+    )
+
+
 def _is_due(row: dict[str, str], current) -> bool:
+    # Social posts are sourced only from ordinary Google Sheets editorial rows.
+    # Trend discovery is a separate Blogger-only publication lane.
+    if _is_blogger_only_trend_row(row):
+        return False
     # New READY content always has priority. Failed rows are handled by the
     # separate cooldown/round-robin recovery lane below, never repeatedly
     # selected ahead of untouched scheduled content.
@@ -229,6 +248,8 @@ def _image_qa_attempt_count(row: dict[str, str]) -> int:
 
 
 def _failed_retry(row: dict[str, str], current) -> bool:
+    if _is_blogger_only_trend_row(row):
+        return False
     if _linkedin_token_blocked(row):
         return False
     status = str(row.get("الحالة", "")).strip().upper()
@@ -1038,6 +1059,10 @@ def _repair_published_bad_image(*, service, config, sheet_name: str, row_number:
 
 
 def _process_row_once(*, service, config, sheet_name: str, row_number: int, row: dict[str, str], current) -> None:
+    if _is_blogger_only_trend_row(row):
+        raise RuntimeError(
+            "BLOGGER_ONLY_TREND_BLOCKED_FROM_SOCIAL: Egypt trend rows are reserved for Blogger and cannot publish to Facebook or LinkedIn."
+        )
     topic = row.get("الموضوع", "").strip()
     if not topic:
         raise RuntimeError(f"Row {row_number} has no topic.")
