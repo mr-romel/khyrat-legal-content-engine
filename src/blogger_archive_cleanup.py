@@ -58,11 +58,49 @@ def main() -> int:
     blogger = blogger_service()
     bid = blog_id(blogger, config["blogger_url"])
 
+    posts_before = _list_all_posts(blogger, bid)
+    before_by_id = {str(item.get("id", "")).strip(): item for item in posts_before if str(item.get("id", "")).strip()}
     deleted = dedupe_blogger_topics(blogger, bid, rows)
-    remaining = _duplicate_title_count(_list_all_posts(blogger, bid))
+    posts_after = _list_all_posts(blogger, bid)
+    after_by_id = {str(item.get("id", "")).strip(): item for item in posts_after if str(item.get("id", "")).strip()}
+    remaining = _duplicate_title_count(posts_after)
     if remaining:
         raise RuntimeError(f"Blogger archive cleanup verification failed: {remaining} exact duplicate title(s) remain.")
 
+    # Rows whose duplicate Blogger post was removed must point to the retained
+    # canonical post. Otherwise the normal publisher would see an empty Blogger
+    # status and recreate the duplicate on its next poll.
+    canonical_by_title: dict[str, dict] = {}
+    for item in sorted(posts_after, key=lambda post: str(post.get("published", "") or post.get("updated", ""))):
+        key = _title_key(item.get("title", ""))
+        if key:
+            canonical_by_title.setdefault(key, item)
+    reconciled_rows = 0
+    for row_number, row in enumerate(rows, start=2):
+        old_id = str(row.get("Blogger Post ID", "") or "").strip()
+        if not old_id or old_id in after_by_id or old_id not in before_by_id:
+            continue
+        removed_post = before_by_id[old_id]
+        canonical = canonical_by_title.get(_title_key(removed_post.get("title", "")))
+        if not canonical:
+            continue
+        canonical_id = str(canonical.get("id", "") or "").strip()
+        canonical_url = str(canonical.get("url", "") or "").strip()
+        update_row(sheets_service, config["sheet_id"], sheet_name, row_number, {
+            "Blogger Post ID": canonical_id,
+            "Blogger URL": canonical_url,
+            "Blogger Search Title": str(canonical.get("title", "") or ""),
+            "Blogger Status": "PUBLISHED",
+            "Blogger Last Error": "Duplicate archive copy removed; row now references the retained canonical Blogger post.",
+        })
+        row["Blogger Post ID"] = canonical_id
+        row["Blogger URL"] = canonical_url
+        row["Blogger Search Title"] = str(canonical.get("title", "") or "")
+        row["Blogger Status"] = "PUBLISHED"
+        reconciled_rows += 1
+        print(f"Blogger duplicate row reconciled to canonical post: row={row_number}; post={canonical_id}; url={canonical_url}")
+
+    print(f"Blogger duplicate sheet rows reconciled: {reconciled_rows}")
     duplicate_image_ids = duplicate_blogger_hero_image_post_ids(blogger, bid)
     row_by_post_id = {
         str(row.get("Blogger Post ID", "") or "").strip(): (index + 2, row)
