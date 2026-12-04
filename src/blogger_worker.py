@@ -361,17 +361,25 @@ def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
         if not token:
             break
 
+    # First deduplicate the live Blogger archive itself, not only titles inferred
+    # from the current sheet. Repeated exact titles are duplicates even when an
+    # older worker wrote different images or slightly different HTML around them.
     groups: dict[str, list[dict]] = {}
     for item in posts:
         title = key(item.get("title", ""))
-        body = key(item.get("content", ""))
+        body_html = str(item.get("content", "") or "")
+        body_text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", body_html, flags=re.I | re.S)
+        body_text = re.sub(r"<[^>]+>", " ", body_text)
+        body_text = key(body_text)
         match_key = ""
-        if title and title in canonical_titles:
+        if title:
             match_key = "title:" + title
-        else:
+        elif len(body_text) >= 240:
+            match_key = "body:" + body_text[:500]
+        if not match_key:
             for snippet in canonical_bodies:
-                if snippet and snippet in body:
-                    match_key = "body:" + snippet
+                if snippet and snippet in body_text:
+                    match_key = "sheet-body:" + snippet
                     break
         if match_key:
             groups.setdefault(match_key, []).append(item)
@@ -393,7 +401,41 @@ def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
                 print(f"Blogger dedupe: deleted duplicate post {pid}")
             except Exception as exc:
                 print(f"Blogger dedupe: could not delete duplicate {pid}: {exc}")
+    print(f"Blogger archive dedupe complete: inspected={len(posts)}; groups={len(groups)}; deleted={deleted}.")
     return deleted
+
+
+def duplicate_blogger_hero_image_post_ids(svc, bid: str) -> set[str]:
+    """Return later posts whose first hero image URL is reused by an older post."""
+    import re
+    posts = []
+    token = None
+    while True:
+        kwargs = {"blogId": bid, "maxResults": 500, "fetchBodies": True}
+        if token:
+            kwargs["pageToken"] = token
+        data = svc.posts().list(**kwargs).execute()
+        posts.extend(data.get("items", []) or [])
+        token = data.get("nextPageToken")
+        if not token:
+            break
+    posts.sort(key=lambda item: str(item.get("published", "") or item.get("updated", "")))
+    seen: dict[str, str] = {}
+    duplicates: set[str] = set()
+    for item in posts:
+        post_id = str(item.get("id", "") or "").strip()
+        content = str(item.get("content", "") or "")
+        match = re.search(r"<img\\b[^>]*?src=[\\"']([^\\"']+)", content, flags=re.I)
+        image_url = str(match.group(1) if match else "").split("?", 1)[0].rstrip("/")
+        if not post_id or not image_url:
+            continue
+        if image_url in seen:
+            duplicates.add(post_id)
+            print(f"Blogger duplicate hero image detected: post={post_id}; first_post={seen[image_url]}")
+        else:
+            seen[image_url] = post_id
+    return duplicates
+
 
 def cleanup_misdated_automation_posts(svc, bid: str, rows: list[dict[str, str]], today) -> int:
     older_snippets = []
