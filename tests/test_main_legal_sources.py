@@ -158,3 +158,10 @@ def test_topic_post_alignment_rejects_generic_and_unrelated_copy():
         "تعويض نزع الملكية",
         "تعويض نزع الملكية يرتبط بتقدير قيمة العقار والتعويض المستحق لصاحب الملك."
     )
+
+
+def test_egyptian_publication_gate_detects_moroccan_law():
+    from main import _contains_foreign_jurisdiction_law
+
+    assert _contains_foreign_jurisdiction_law("وفق القانون المغربي ومدونة الأسرة المغربية")
+    assert not _contains_foreign_jurisdiction_law("وفق قانون العمل المصري واللوائح التنفيذية")
