@@ -425,7 +425,7 @@ def duplicate_blogger_hero_image_post_ids(svc, bid: str) -> set[str]:
     for item in posts:
         post_id = str(item.get("id", "") or "").strip()
         content = str(item.get("content", "") or "")
-        match = re.search(r"<img\\b[^>]*?src=[\\"']([^\\"']+)", content, flags=re.I)
+        match = re.search(r"<img\b[^>]*?src=["']([^"']+)", content, flags=re.I)
         image_url = str(match.group(1) if match else "").split("?", 1)[0].rstrip("/")
         if not post_id or not image_url:
             continue
@@ -537,10 +537,9 @@ def main() -> int:
             # the primary REST API or leave repair calls with an empty blog ID.
             blogger_api = blogger_service()
             bid = blog_id(blogger_api, config["blogger_url"])
-            if not use_ui:
-                cleanup_misdated_automation_posts(blogger_api, bid, rows, today_cairo)
-                deduped = dedupe_blogger_topics(blogger_api, bid, rows)
-                print(f"Blogger dedupe: removed {deduped} duplicate posts.")
+            cleanup_misdated_automation_posts(blogger_api, bid, rows, today_cairo)
+            deduped = dedupe_blogger_topics(blogger_api, bid, rows)
+            print(f"Blogger dedupe: removed {deduped} duplicate posts.")
         except Exception as api_init_exc:
             if not use_ui:
                 raise
@@ -562,6 +561,8 @@ def main() -> int:
     if repair_service is not None:
         seen_image_urls = set()
         seen_image_hashes = set()
+        live_duplicate_hero_ids = duplicate_blogger_hero_image_post_ids(repair_service, bid)
+        print(f"Blogger duplicate hero image audit: posts_to_repair={len(live_duplicate_hero_ids)}")
         # Reconcile a Blogger API insert that succeeded even though the worker
         # crashed before it could write the post ID/permalink back to Sheets.
         if repair_service is not None and bid:
@@ -631,7 +632,12 @@ def main() -> int:
             blogger_image_url = str(existing.get("Blogger Image URL", "") or "").strip()
             image_url_key = str(blogger_image_url or existing.get("رابط الصورة", "")).strip().split("?", 1)[0].rstrip("/")
             image_hash_key = str(existing.get("Blogger Image SHA256", "") or existing.get("Image SHA256", "")).strip().lower()
-            duplicate_image = bool((image_url_key and image_url_key in seen_image_urls) or (image_hash_key and image_hash_key in seen_image_hashes))
+            live_post_id = str(existing.get("Blogger Post ID", "") or "").strip()
+            duplicate_image = bool(
+                (image_url_key and image_url_key in seen_image_urls)
+                or (image_hash_key and image_hash_key in seen_image_hashes)
+                or (live_post_id and live_post_id in live_duplicate_hero_ids)
+            )
             if image_url_key:
                 seen_image_urls.add(image_url_key)
             if image_hash_key:
