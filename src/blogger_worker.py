@@ -985,7 +985,11 @@ def main() -> int:
                 output_dir=f"{BLOGGER_ARTIFACT_DIR}/row_{row_number}",
             )
         # Verify the published Blogger resource itself before recording success.
-        if not str(result.get("post_id", "")).strip() or not str(result.get("post_url", "")).startswith("https://"):
+        # A permalink found in Blogger public HTML is valid idempotency evidence even
+        # when the public feed omits its internal post ID. The full public article,
+        # HTTPS origin and required image are independently verified below.
+        existing_public_permalink = result.get("publisher") == "EXISTING_PUBLIC_POST"
+        if (not str(result.get("post_id", "")).strip() and not existing_public_permalink) or not str(result.get("post_url", "")).startswith("https://"):
             raise BloggerPublishError("BLOGGER_POST_VERIFICATION_FAILED: missing published post ID or HTTPS permalink.")
 
         # Prefer authenticated API read-back whenever OAuth is available. If the
