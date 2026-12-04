@@ -327,9 +327,12 @@ def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
     """Delete duplicate Blogger posts for the same generated article, keeping the oldest copy."""
     import re
     def key(value: str) -> str:
-        text = re.sub(r"<[^>]+>", " ", str(value or ""))
-        text = re.sub(r"\s+", " ", text).strip().casefold()
-        return text
+        import html
+        text = html.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
+        text = re.sub(r"[إأآٱ]", "ا", text.casefold()).replace("ى", "ي").replace("ة", "ه")
+        text = re.sub(r"[\u064b-\u065f\u0670ـ]", "", text)
+        text = re.sub(r"[^\w\s]", " ", text)
+        return re.sub(r"\s+", " ", text).strip()
 
     canonical_titles = set()
     canonical_bodies = set()
