@@ -116,19 +116,26 @@ def main() -> int:
             source_text = visible_text(old_html)
             if len(source_text) < 300:
                 raise RuntimeError(f"Article body is too short to safely rewrite ({len(source_text)} chars).")
+            from legal_research import has_verified_legal_source, research_legal_topic, validate_legal_citations
+            legal_packet = research_legal_topic(old_title)
+            if not has_verified_legal_source(legal_packet):
+                raise RuntimeError("No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.")
             article = prepare_article(
                 api_key=api_key,
                 model=model,
                 topic=old_title,
                 post=source_text[:18000],
-                legal_sources=(
-                    "No separately verified source packet is available for this legacy post. "
-                    "Preserve only legal claims already supported by the source text; do not add statute numbers, "
-                    "penalties, deadlines, court rulings, citations, or precise legal conclusions. "
-                    "Where verification is missing, explain what facts and official sources the reader should check."
-                ),
+                legal_sources=legal_packet,
             )
             article = _article_copy(article)
+            combined_article_text = " ".join([
+                str(article.get("title", "")), str(article.get("lead", "")),
+                *(str(x.get("heading", "")) + " " + str(x.get("body", "")) for x in article.get("sections", []) if isinstance(x, dict)),
+                *(str(x.get("question", "")) + " " + str(x.get("answer", "")) for x in article.get("faq", []) if isinstance(x, dict)),
+            ])
+            citation_issues = validate_legal_citations(combined_article_text, legal_packet)
+            if citation_issues:
+                raise RuntimeError("Legal citation validation blocked legacy article rewrite: " + " | ".join(citation_issues[:4]))
             title = str(article.get("title") or old_title).strip()[:110]
             if not title or not article.get("lead") or len(article.get("sections", [])) < 2:
                 raise RuntimeError("Rewritten article failed minimum completeness checks.")
@@ -160,7 +167,7 @@ def main() -> int:
                 topic=title,
                 post=str(article.get("lead", "")),
                 image_url=image_url,
-                legal_sources="",
+                legal_sources=legal_packet,
                 related=related,
                 article=article,
             )
