@@ -781,7 +781,7 @@ def research_legal_topic(topic, existing=""):
     # Apply the same balanced discovery mix to every topic, including topics
     # without hard-coded seed URLs. This avoids an oversized search burst while
     # still sampling authority, social, practitioner, academic, news and forums.
-    preferred_queries = queries[:5] + queries[10:18] + queries[18:20]
+    preferred_queries = queries[:5] + queries[10:18] + queries[18:21]
     queries = list(dict.fromkeys(preferred_queries))
     for query in queries:
         found = _search(query)
