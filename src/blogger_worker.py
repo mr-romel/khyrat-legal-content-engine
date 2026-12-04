@@ -425,7 +425,7 @@ def duplicate_blogger_hero_image_post_ids(svc, bid: str) -> set[str]:
     for item in posts:
         post_id = str(item.get("id", "") or "").strip()
         content = str(item.get("content", "") or "")
-        match = re.search(r"<img\b[^>]*?src=["']([^"']+)", content, flags=re.I)
+        match = re.search(r'<img\b[^>]*?src="([^"]+)', content, flags=re.I)
         image_url = str(match.group(1) if match else "").split("?", 1)[0].rstrip("/")
         if not post_id or not image_url:
             continue
