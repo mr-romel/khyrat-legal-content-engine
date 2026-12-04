@@ -16,6 +16,7 @@ ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
 OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
 OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg")
 SECONDARY_LAWS=("manshurat.org","www.manshurat.org","lawhub.info","www.lawhub.info")
+PUBLIC_SOCIAL=("facebook.com","fb.watch","instagram.com","linkedin.com","x.com","twitter.com","youtube.com","youtu.be","t.me","telegram.me")
 LAWS=tuple(set(OFFICIAL_LAWS+SECONDARY_LAWS))
 
 class _P(HTMLParser):
@@ -428,7 +429,20 @@ def _allowed(u):
 
 
 
-def _norm_legal_text(value: str) -> str:
+def _public_url_allowed(url: str) -> bool:
+    """Allow public HTTPS context without treating it as legal authority."""
+    parsed = urlparse(str(url or ""))
+    host = (parsed.hostname or "").lower().rstrip(".").removeprefix("www.")
+    if parsed.scheme.lower() != "https" or not host or parsed.username or parsed.password:
+        return False
+    if host in {"localhost", "127.0.0.1", "::1"} or "." not in host:
+        return False
+    if host in {"google.com", "bing.com", "duckduckgo.com", "search.yahoo.com"}:
+        return False
+    return True
+
+
+def _norm_legal_text(value: str):
     value = str(value or "").casefold()
     value = re.sub(r"[إأآٱ]", "ا", value).replace("ى", "ي")
     # Definite-article form used in official statute headings is equivalent
@@ -496,7 +510,7 @@ def has_verified_legal_source(packet: str) -> bool:
     """
     text = str(packet or "").split("EXISTING SHEET LEGAL SOURCES:", 1)[0]
     blocks = re.split(r"(?m)^SOURCE\s+\d+\s*$", text)
-    allowed_types = {"current_legislation_source", "judgment_or_principle", "official_government_source"}
+    allowed_types = {"current_legislation_source", "judgment_or_principle", "official_government_source", "secondary_legislation_reference", "public_social_context_source", "secondary_public_context_source"}
     for block in blocks[1:]:
         match = re.search(r"(?m)^URL:\s*(https://\S+)", block)
         source_type = re.search(r"(?m)^Type:\s*(\S+)", block)
@@ -504,7 +518,7 @@ def has_verified_legal_source(packet: str) -> bool:
         title = re.search(r"(?m)^Title:\s*\S", block)
         if (
             match and source_type and source_type.group(1) in allowed_types
-            and evidence and title and _allowed(match.group(1).rstrip(").,;"))
+            and evidence and title and _public_url_allowed(match.group(1).rstrip(").,;"))
         ):
             return True
     return False
@@ -544,6 +558,11 @@ def research_legal_topic(topic, existing=""):
         f'site:elpai.idsc.gov.eg "{topic}" تشريع',
         f'site:moj.gov.eg "{topic}" قانون',
         f'site:manshurat.org "{topic}" قانون مصر',
+        f'"{topic}" شرح قانوني مصر',
+        f'"{topic}" فيسبوك مصر',
+        f'site:facebook.com "{topic}"',
+        f'site:linkedin.com "{topic}"',
+        f'site:youtube.com "{topic}"',
     ]
 
     # Universal semantic reformulations: derive additional searches from the
@@ -598,7 +617,7 @@ def research_legal_topic(topic, existing=""):
         title_match = re.search(r"(?m)^Title:\s*(.+)$", block)
         cached_url = url_match.group(1).rstrip(").,;") if url_match else ""
         cached_title = title_match.group(1).strip() if title_match else ""
-        if cached_url and _allowed(cached_url) and cached_url not in seen:
+        if cached_url and _public_url_allowed(cached_url) and cached_url not in seen:
             seen.add(cached_url)
             candidates.append({"url": cached_url, "title": cached_title or "Previously verified legal source — revalidation required"})
 
@@ -740,7 +759,7 @@ def research_legal_topic(topic, existing=""):
             url = str(item.get("url", "")).strip()
             if not url or url in seen:
                 continue
-            if not _allowed(url):
+            if not _public_url_allowed(url):
                 rejected_domain_count += 1
                 continue
             seen.add(url)
@@ -802,8 +821,12 @@ def research_legal_topic(topic, existing=""):
         elif _host_matches(domain, SECONDARY_LAWS):
             source_type = "secondary_legislation_reference"
             quote = ""
+        elif _host_matches(domain, PUBLIC_SOCIAL):
+            source_type = "public_social_context_source"
+            quote = ""
         else:
-            continue
+            source_type = "secondary_public_context_source"
+            quote = ""
         records.append((
             source_type, court, case, _date(body), _effective(body),
             item["title"] or f"مصدر قانوني — {domain}", quote, url, evidence,
@@ -817,7 +840,9 @@ def research_legal_topic(topic, existing=""):
         f"Research date: {datetime.now(timezone.utc).date().isoformat()}",
         f"Topic: {topic}",
         "",
-        "AUTOMATIC RESEARCH METHOD: topic-first discovery across Egyptian court and government sources.",
+        "AUTOMATIC RESEARCH METHOD: topic-first discovery across official sources, legal references, public social posts, and other retrievable HTTPS pages.",
+        "SOURCE TRUST RULE: official/court records are primary authority; social posts and other websites are contextual secondary material only. A social account is not authenticated merely because its page was fetched.",
+        "LEGAL CITATION RULE: secondary/public sources support general context only. Precise law/article/case numbers and legal quotations still require retrieved primary/official evidence.",
         "WRITER RULES:",
         "- Use only sources retrieved successfully in this run and listed below.",
         "- Prefer the newest effective legislation; check publication and commencement dates.",
@@ -833,7 +858,7 @@ def research_legal_topic(topic, existing=""):
             "Legal research final result: BLOCKED; "
             f"topic={topic!r}; candidates={len(candidates)}; no live source passed retrieval and topic-evidence validation."
         )
-        lines.append("No sufficiently verified topic-matched Egyptian court/legislation source was retrieved automatically.")
+        lines.append("No sufficiently topic-matched public source was retrieved automatically. Do not invent a legal basis.")
     else:
         print(f"Legal research final result: VERIFIED; topic={topic!r}; sources={len(records)}")
     for index, (kind, source, case, date, effective, title, quote, url, evidence) in enumerate(records, 1):
