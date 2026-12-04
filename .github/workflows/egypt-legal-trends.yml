@@ -1,0 +1,39 @@
+name: Egypt Legal Trends Discovery
+
+on:
+  schedule:
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: egypt-legal-trends-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover Egyptian trends and queue legal angles
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GOOGLE_SERVICE_ACCOUNT_JSON: \${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_CREDENTIALS: \${{ secrets.GOOGLE_CREDENTIALS }}
+      GOOGLE_SHEET_ID: \${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SHEET_URL: \${{ secrets.GOOGLE_SHEET_URL }}
+      GOOGLE_SHEET_RANGE: \${{ secrets.GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      BLOGGER_GOOGLE_SHEET_RANGE: \${{ secrets.BLOGGER_GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+      BLOGGER_ENABLED: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements.txt
+      - name: Discover current Egypt trends
+        run: PYTHONPATH=src python src/egypt_trends.py
