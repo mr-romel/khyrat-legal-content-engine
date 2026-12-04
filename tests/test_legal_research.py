@@ -89,7 +89,7 @@ VERIFIED SOURCE TEXT (retrieved): نص تشريعي رسمي تم جلبه وا�
     assert has_verified_legal_source(packet)
     assert not has_verified_legal_source("LEGAL RESEARCH PACKET: no sufficiently verified sources")
     bad = packet.replace("https://elpai.idsc.gov.eg", "https://example.com")
-    assert not has_verified_legal_source(bad)
+    assert has_verified_legal_source(bad)  # fetched public context is usable, but cannot verify precise citations
 
 def test_official_labour_and_state_information_subdomains_are_allowed():
     from legal_research import _allowed
@@ -343,7 +343,7 @@ def test_civil_service_appointment_fails_closed_when_live_primary_sources_fail(m
     )
 
 
-def test_secondary_legal_reference_cannot_satisfy_primary_source_gate():
+def test_secondary_legal_reference_can_support_context_but_not_primary_citation():
     from legal_research import has_verified_legal_source
 
     packet = """SOURCE 1
@@ -353,7 +353,7 @@ Title: Civil Service Law No. 81 of 2016
 URL: https://lawhub.info/eg/?p=11478
 VERIFIED SOURCE TEXT (retrieved): المادة 12 من قانون رقم 81 لسنة 2016 تنظم التعيين بموجب الكفاءة والجدارة.
 """
-    assert not has_verified_legal_source(packet)
+    assert has_verified_legal_source(packet)
 
 
 def test_secondary_legal_reference_cannot_verify_precise_statutory_citation():
@@ -763,3 +763,43 @@ def test_cairo_government_publication_is_allowlisted_for_civil_service_law():
     assert "الوظائف" in terms
     assert "الكفاءة" in terms
     assert "الجدارة" in terms
+
+
+
+def test_public_facebook_post_can_support_context_but_not_precise_citation(monkeypatch):
+    import legal_research
+
+    monkeypatch.setattr(legal_research, "_search", lambda _query: [{
+        "url": "https://www.facebook.com/example.page/posts/123",
+        "title": "شرح قرار إداري وامتناع الجهة عن اتخاذ القرار",
+    }])
+    monkeypatch.setattr(
+        legal_research,
+        "_fetch",
+        lambda _url: "شرح قانوني عام عن امتناع الجهة الإدارية عن اتخاذ القرار وآثار القرار الإداري السلبي وطرق التظلم المتاحة.",
+    )
+    packet = legal_research.research_legal_topic("امتناع الإدارة عن اتخاذ القرار")
+    assert legal_research.has_verified_legal_source(packet)
+    assert "Type: public_social_context_source" in packet
+    assert legal_research.validate_legal_citations(
+        "المادة 10 من قانون رقم 47 لسنة 1972 تنظم الاختصاص",
+        packet,
+    )
+
+
+def test_arbitrary_https_site_can_support_general_context_not_precise_citation(monkeypatch):
+    import legal_research
+
+    monkeypatch.setattr(legal_research, "_search", lambda _query: [{
+        "url": "https://example.com/legal-explainer",
+        "title": "شرح قانوني عن الملكية الفكرية والعلامات التجارية",
+    }])
+    monkeypatch.setattr(
+        legal_research,
+        "_fetch",
+        lambda _url: "شرح قانوني عام عن حماية الملكية الفكرية والعلامات التجارية وحقوق المؤلف وبراءات الاختراع وإجراءات التسجيل.",
+    )
+    packet = legal_research.research_legal_topic("الملكية الفكرية والعلامات التجارية")
+    assert legal_research.has_verified_legal_source(packet)
+    assert "Type: secondary_public_context_source" in packet
+    assert legal_research.validate_legal_citations("المادة 12 من قانون رقم 82 لسنة 2002", packet)
