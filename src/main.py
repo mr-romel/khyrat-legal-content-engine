@@ -95,6 +95,19 @@ def _legal_topic_family(value: str) -> str:
     return "general"
 
 
+def _contains_foreign_jurisdiction_law(value: str) -> bool:
+    """Prevent Moroccan legal rules from being represented as Egyptian law."""
+    text = str(value or "").casefold()
+    text = re.sub(r"[إأآٱ]", "ا", text).replace("ى", "ي").replace("ة", "ه")
+    markers = (
+        "القانون المغربي", "القانون الجنائي المغربي", "مدونة الاسرة",
+        "مدونه الاسره", "مدونة الشغل", "مدونه الشغل",
+        "الظهير الشريف", "المملكة المغربية", "المملكه المغربيه",
+        "محكمة النقض المغربية", "محكمه النقض المغربيه",
+    )
+    return any(marker in text for marker in markers)
+
+
 def _topic_post_aligned(topic: str, post: str) -> bool:
     """Fail closed when generated copy is generic or belongs to another legal subject."""
     topic_family = _legal_topic_family(topic)
@@ -345,6 +358,10 @@ def _research_and_persist_legal_sources(*, topic: str, sheet_sources: str, servi
         print(f"Legal research pass failed for {topic!r}: {type(research_exc).__name__}: {research_exc}")
         return ""
 
+    if _contains_foreign_jurisdiction_law(legal_sources):
+        print(f"LEGAL JURISDICTION GATE: rejected non-Egyptian legal source material for topic={topic!r}.")
+        return ""
+
     if not has_verified_legal_source(legal_sources):
         print(
             "LEGAL SOURCE RECOVERY DEFERRED: "
@@ -468,6 +485,9 @@ def _generate_if_needed(*, service, config, sheet_name, row_number, row, current
         row_number=row_number,
     )
 
+    if _contains_foreign_jurisdiction_law(legal_sources):
+        raise RuntimeError("FOREIGN_JURISDICTION_BLOCKED: Moroccan legal material cannot be used as Egyptian law.")
+
     if not has_verified_legal_source(legal_sources):
         # Research is an enrichment path, not a hard dependency for drafting.
         # A substantive original legal text already stored in the row can be used
@@ -504,6 +524,8 @@ def _generate_if_needed(*, service, config, sheet_name, row_number, row, current
             editorial_brief=editorial_brief,
         )
         post = str(result.get("post", "") or "").strip() or _fallback_post(topic, legal_sources)
+        if _contains_foreign_jurisdiction_law(post):
+            raise RuntimeError("FOREIGN_JURISDICTION_BLOCKED: generated article contains Moroccan legal rules.")
         if not _topic_post_aligned(topic, post):
             message = (
                 "TOPIC_CONTENT_MISMATCH: generated post does not match the scheduled legal topic; "
