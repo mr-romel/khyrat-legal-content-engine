@@ -219,7 +219,7 @@ def _research_web(*, client, model: str, topic: str, facebook_post: str, legal_s
 {topic}
 
 النص المراد التحقق منه:
-{facebook_post}
+{bounded_facebook_post}
 
 المصادر التي أدخلها المستخدم مسبقًا إن وجدت:
 {bounded_legal_sources or 'لا توجد مصادر مدخلة.'}
@@ -300,7 +300,7 @@ def review_and_prepare(
         text = str(value or "").strip()
         if len(text) <= limit:
             return text
-        clipped = text[:limit].rsplit("\\n", 1)[0].rstrip()
+        clipped = text[:limit].rsplit("\n", 1)[0].rstrip()
         return clipped + "\\n[تم اختصار السياق الزائد للحفاظ على حجم طلب المراجعة]"
 
     bounded_legal_sources = _bounded_review_text(legal_sources, 6500)
@@ -332,7 +332,7 @@ def review_and_prepare(
 {topic}
 
 المصادر القانونية المدخلة:
-{legal_sources or 'لا توجد مصادر مدخلة.'}
+{bounded_legal_sources or 'لا توجد مصادر مدخلة.'}
 
 مصادر Grounding التي استخدمها بحث Google داخل Gemini:
 {grounded_source_text}
@@ -344,10 +344,10 @@ Facebook قبل المراجعة:
 {facebook_post}
 
 تعليقات Facebook قبل المراجعة:
-{json.dumps(facebook_comments, ensure_ascii=False)}
+{json.dumps(bounded_facebook_comments, ensure_ascii=False)}
 
 تعليقات LinkedIn قبل المراجعة:
-{json.dumps(linkedin_comments, ensure_ascii=False)}
+{json.dumps(bounded_linkedin_comments, ensure_ascii=False)}
 
 نفّذ المراجعة على مرحلتين داخلية:
 أولًا: افحص الادعاءات القانونية بما يتناسب مع وضع المراجعة الحالي، وصحح الصياغة أو عمّمها إذا كانت التفاصيل الدقيقة غير متحققة.
