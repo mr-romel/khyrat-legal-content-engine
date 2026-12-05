@@ -1,0 +1,25 @@
+{
+  "topic": "بطاقات الدفع الإلكتروني — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, slightly angled view of a sunlit home office desk. A printed bank‑statement page lies flat on the wood surface, its numbers and account details intentionally blurred. Next to it is a loose sheet of an emailed payment confirmation, also blurred, and a smartphone turned face‑up showing a payment‑app screen with the interface obscured. A right hand, fingertips resting on a black ball‑point pen, is marking check‑boxes on the statement, clearly indicating the person is reviewing and cross‑referencing transaction records. Soft natural light streams in from a window on the left, casting gentle highlights and subtle shadows across the papers and device. The camera is positioned at eye‑level, focusing on the\nLEGAL TOPIC: بطاقات الدفع الإلكتروني — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: استخدام بطاقات الدفع الإلكتروني في المعاملات التجارية أو الشخصية أصبح جزءاً لا يتجزأ من يومنا، لكن التعامل بها دون وعي بالضوابط القانونية قد يح\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 83d271666abd",
+  "prompt_sha256": "dd5decc36f3e72f0fdf7fa9a88be0b01033150ce6230a544e70df95ccafdc866",
+  "image_sha256": "53e20593769e66fb96a8e44690981abf8550c08266c739c9b923095adf24f5d1",
+  "image_path": "generated/20261204-2200-R004.jpg",
+  "visual_description": "A close‑up, slightly angled view of a sunlit home office desk. A printed bank‑statement page lies flat on the wood surface, its numbers and account details intentionally blurred. Next to it is a loose sheet of an emailed payment confirmation, also blurred, and a smartphone turned face‑up showing a payment‑app screen with the interface obscured. A right hand, fingertips resting on a black ball‑point pen, is marking check‑boxes on the statement, clearly indicating the person is reviewing and cross‑referencing transaction records. Soft natural light streams in from a window on the left, casting gentle highlights and subtle shadows across the papers and device. The camera is positioned at eye‑level, focusing on the documents, phone, and pen while the background (a blurred bookshelf and a potted plant) falls out of focus, creating a clean, professional composition.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Minor generated text 'Bank Sateent' is visible at the top of the document. Per instructions, since this text is minimal and does not distract from the professional quality or damage the message, it is acceptable as a minor artifact.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "53e20593769e66fb96a8e44690981abf8550c08266c739c9b923095adf24f5d1"
+}
