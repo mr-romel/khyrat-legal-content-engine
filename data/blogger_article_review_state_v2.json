@@ -3,29 +3,14 @@
   "reviewed_ids": [],
   "failed_ids": [
     {
-      "id": "8820635756509649109",
-      "title": "قطع ميعاد دعوى الإلغاء أمام القضاء الإداري: 3 شروط أساسية",
+      "id": "5236121885399180645",
+      "title": "بصمات الأصابع دليل قانوني: خطوات عملية قبل أي إجراء",
       "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
     },
     {
-      "id": "3552009727303914385",
-      "title": "حقيقة تطبيق التفويضات الضريبية العقارية الجديدة في مصر",
-      "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
-    },
-    {
-      "id": "73231762870769515",
-      "title": "انتهاك حرمة الحياة الخاصة الإلكتروني: الضوابط والعقوبة في مصر",
-      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون 175 لسنة 2018 | إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: المادة 25 | إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: المادة 26"
-    },
-    {
-      "id": "1783090742829355658",
-      "title": "انتهاك حرمة الحياة الخاصة في القانون المصري: ضوابط النشر والعقوبة",
-      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)"
-    },
-    {
-      "id": "3324205893162501643",
-      "title": "امتناع الإدارة في القانون المصري: شروط الطعن والقرارات السلبية",
-      "error": "Unterminated string starting at: line 1 column 2952 (char 2951)"
+      "id": "6415047073009740864",
+      "title": "جريمة التحرش في القانون المصري: أركانها وحالات تشديد العقوبة",
+      "error": "All configured text AI providers failed or could not support this request. Gemini: ClientError (429) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)"
     }
   ],
   "last_batch_success_count": 0
