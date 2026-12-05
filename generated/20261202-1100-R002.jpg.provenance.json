@@ -1,0 +1,26 @@
+{
+  "topic": "بصمات الأصابع كدليل — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a modern corporate conference room. A smart‑casual businessperson sits at a light‑wood conference table, their hands holding a clear, sealed evidence bag that contains a glossy fingerprint card— the ridge pattern is visible through the bag. The bag rests beside an open laptop with a blank screen, a plain white coffee mug, and a small stack of unmarked paper sheets. Soft natural light streams from a large window on the right, casting gentle highlights on the bag and the tabletop while creating subtle shadows behind the chair. The background shows a blurred office wall with a simple abstract painting, keeping focus on the evidence bag and the person’s attentive posture.\nLEGAL TOPIC: بصمات الأصابع كدليل — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تخيل إنك صاحب شركة ولقيت بصمات أصابع مجهولة على مكتبك أو في مكان حساس بالمنشأة، أول رد فعل طبيعي هو القلق، لكن من الناحية القانونية، وجود البصمة في حد ذاته لا يع\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 975d8ba9b90e",
+  "prompt_sha256": "8f8d496ea4870bd6c16ca6e1d12fb0001c796880888c8ec74b621b782f548ac9",
+  "image_sha256": "39e7ee475d18852cbb8c93e9343bee5e30fb64a476f7948782bc243652e80278",
+  "image_path": "generated/20261202-1100-R002.jpg",
+  "visual_description": "A mid‑shot, eye‑level view of a modern corporate conference room. A smart‑casual businessperson sits at a light‑wood conference table, their hands holding a clear, sealed evidence bag that contains a glossy fingerprint card— the ridge pattern is visible through the bag. The bag rests beside an open laptop with a blank screen, a plain white coffee mug, and a small stack of unmarked paper sheets. Soft natural light streams from a large window on the right, casting gentle highlights on the bag and the tabletop while creating subtle shadows behind the chair. The background shows a blurred office wall with a simple abstract painting, keeping focus on the evidence bag and the person’s attentive posture.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 3,
+  "qa_relevance_score": 5,
+  "qa_issues": [
+    "Anatomy defect: The person lacks a head.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "39e7ee475d18852cbb8c93e9343bee5e30fb64a476f7948782bc243652e80278"
+}
