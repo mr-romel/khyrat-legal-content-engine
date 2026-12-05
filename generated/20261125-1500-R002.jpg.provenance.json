@@ -1,0 +1,24 @@
+{
+  "topic": "بطاقات الدفع الإلكتروني — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, eye‑level view of a modern home office. A young adult sits at a wooden desk, their right hand poised over a laptop keyboard while the left hand holds a sleek, silver payment card. The laptop screen is angled toward the viewer, showing an open email composition window addressed to a bank (no visible text or logos). Next to the laptop lies a printed bank statement with several rows of highlighted entries (the numbers and text are blurred). A smartphone rests on the desk, its screen displaying a notification badge indicating an incoming message. Sunlight streams through a nearby window, casting soft, natural light across the scene and creating gentle shadows that emphasize the card, the statement, a\nLEGAL TOPIC: بطاقات الدفع الإلكتروني — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بطاقات الدفع الإلكتروني أصبحت جزءاً أساسياً من تعاملاتنا اليومية، لكن التعامل معها يتطلب حذراً قانونياً قبل أي إجراء، خاصة عند اكتشاف عمليات غير \nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 96bb5a5aff38",
+  "prompt_sha256": "362b0c22379707ff484686bae3270849426cbb00ff05c635a6bec96dc789260e",
+  "image_sha256": "28be585a5ffe552a9c0f06820e0c6c14d8adb0f3f21c57dd1da5423175c79d6e",
+  "image_path": "generated/20261125-1500-R002.jpg",
+  "visual_description": "A medium‑shot, eye‑level view of a modern home office. A young adult sits at a wooden desk, their right hand poised over a laptop keyboard while the left hand holds a sleek, silver payment card. The laptop screen is angled toward the viewer, showing an open email composition window addressed to a bank (no visible text or logos). Next to the laptop lies a printed bank statement with several rows of highlighted entries (the numbers and text are blurred). A smartphone rests on the desk, its screen displaying a notification badge indicating an incoming message. Sunlight streams through a nearby window, casting soft, natural light across the scene and creating gentle shadows that emphasize the card, the statement, and the focused posture of the person as they type the notification to the bank. The composition centers on the desk surface, with the laptop and card in the foreground and the statement and phone slightly offset to the right, conveying the act of promptly reporting an unauthorized card transaction.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "28be585a5ffe552a9c0f06820e0c6c14d8adb0f3f21c57dd1da5423175c79d6e"
+}
