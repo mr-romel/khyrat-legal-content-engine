@@ -1,0 +1,37 @@
+{
+  "topic": "تسبيب القرار الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A middle‑aged individual sits at a modest kitchen table, sunlight streaming through a nearby window and casting a warm, even glow over the scene. The person’s hands hold a plain, official‑looking sheet of paper with a faint embossed seal; the document is spread open on the table. Beside it lies an open, thick legal reference book with its pages fanned out, and a bright yellow highlighter rests on the top edge. The individual is using a simple magnifying glass to scrutinize a paragraph on the decision letter, while the other hand points to a corresponding passage in the law book, indicating a comparison of the stated reason with the legal provision. A steaming coffee mug sits to the side, adding a casual, everyd\nLEGAL TOPIC: تسبيب القرار الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: القرار الإداري مش مجرد ورقة بتطلع من جهة حكومية، ده إجراء له أثر قانوني لازم يكون مبني على أسباب حقيقية ومستندة للقانون، ولو القرار ص\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: f65c167fa783",
+  "prompt_sha256": "3e69be56453f48eb27afc8e9d86fd5ae07128e8cc4dc4ce1b19651cd84c46302",
+  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
+  "image_path": "generated/20261126-1700-R003.jpg",
+  "visual_description": "A middle‑aged individual sits at a modest kitchen table, sunlight streaming through a nearby window and casting a warm, even glow over the scene. The person’s hands hold a plain, official‑looking sheet of paper with a faint embossed seal; the document is spread open on the table. Beside it lies an open, thick legal reference book with its pages fanned out, and a bright yellow highlighter rests on the top edge. The individual is using a simple magnifying glass to scrutinize a paragraph on the decision letter, while the other hand points to a corresponding passage in the law book, indicating a comparison of the stated reason with the legal provision. A steaming coffee mug sits to the side, adding a casual, everyday atmosphere. The camera is positioned at eye level, framing the table and the focused interaction between the person, the decision document, and the legal text, with the background kitchen elements softly blurred. The lighting is natural and diffused, emphasizing the textures of paper, book pages, and the reflective surface of the magnifying glass.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
+    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
+    "source_url": "https://pixabay.com/get/g903a61711cc1438404955ddfb8869e4386c3dbc9967986d9fb7738f9f9f9c8c12e74966b9b8c166934ddfea3e05dc876a23b39b6b2b481014c444bfb81959ac1_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "LUNEMax",
+    "attribution_required": "false",
+    "search_query": "government office paperwork documents document book",
+    "image_id": "7091494"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 2,
+  "qa_relevance_score": 2,
+  "qa_issues": [
+    "Irrelevant topic (Pricing/Business instead of Legal/Administrative decisions)",
+    "Prominent legible English text that is contextually inappropriate for the legal topic.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be"
+}
