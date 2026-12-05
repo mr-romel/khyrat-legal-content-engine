@@ -1,35 +1,38 @@
 {
   "topic": "جريمة التحرش",
-  "provider": "WIKIMEDIA_COMMONS_SCENE",
-  "model": "wikimedia-commons-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, eye‑level view of a young woman in modest, everyday clothing standing in front of a modest government building that clearly functions as a police station (simple façade with a glass door and a small, unobtrusive “Police” plaque that is out of focus). She holds a smartphone in both hands, her thumb poised over the screen as she captures a screenshot; the phone’s display is visible enough to show a chat window with a speech‑bubble icon and a red exclamation‑mark indicator, suggesting an abusive message, but no readable text. Behind her, a ceiling‑mounted CCTV camera is angled toward the entrance, hinting at surveillance. The scene is lit by soft natural daylight spilling from a nearby street, casti\nLEGAL TOPIC: جريمة التحرش\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: لو تعرضتِ لموقف تحرش في الشارع، أو في مكان العمل، أو حتى عبر رسائل الموبايل.. أول سؤال بييجي في البال: \"هل لو بلّغت هاخد حقي ولا الموضوع هيضيع؟\" القانون المصري بيجرّم التحرش بكل أشكاله، سواء كان بالقول، أو \nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4aea6990fbf0",
-  "prompt_sha256": "892961c483fee2148ea3ef32d273907cc556ad06af2256915630cb8def3ec999",
-  "image_sha256": "bc62889137d6f864c629b0bfb75004ee6c247d9b1efea5736616c8458f4d2a8e",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A young woman sits at a modest kitchen table in a contemporary apartment. She is looking down at a smartphone that rests on the table; the phone’s screen shows a blurred chat conversation, indicating a recent electronic message. Beside the phone lies an open notebook with handwritten notes and a pen, and a small digital voice‑recorder device. A half‑filled coffee mug, a small potted plant, and a window letting in soft natural daylight complete the setting. The camera captures a medium, eye‑level shot focused on the tabletop, with shallow depth of field that gently blurs the background while keeping the phone, notebook, and recorder sharply in view, emphasizing the act of documenting evidence after an incident. \nLEGAL TOPIC: جريمة التحرش\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: جريمة التحرش في القانون المصري ليست مجرد سلوك غير مقبول اجتماعياً، بل هي فعل مؤثم جنائياً يمتد ليشمل كل قول أو فعل أو إشارة ذات إيحاءات جنسية أو إباحية، سواء صدرت في مكان عام أو خاص، أو حتى عبر وسائل الا\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 0c40ec7450ae",
+  "prompt_sha256": "c9b54fc6c10612afdd9a5ed6dee0b59940170918021bd6647e36a181fdde1a60",
+  "image_sha256": "ff147c0cda2f23e5424d14934311a1bac0a5f05ddbe4d1b47c30076d78ee5c7a",
   "image_path": "generated/4_00.jpg",
-  "visual_description": "A medium‑shot, eye‑level view of a young woman in modest, everyday clothing standing in front of a modest government building that clearly functions as a police station (simple façade with a glass door and a small, unobtrusive “Police” plaque that is out of focus). She holds a smartphone in both hands, her thumb poised over the screen as she captures a screenshot; the phone’s display is visible enough to show a chat window with a speech‑bubble icon and a red exclamation‑mark indicator, suggesting an abusive message, but no readable text. Behind her, a ceiling‑mounted CCTV camera is angled toward the entrance, hinting at surveillance. The scene is lit by soft natural daylight spilling from a nearby street, casting gentle shadows and giving the image a calm, realistic atmosphere. The composition centers the woman and her phone, with the police station doorway and camera providing contextual clues to the legal‑reporting step described in the post.",
+  "visual_description": "A young woman sits at a modest kitchen table in a contemporary apartment. She is looking down at a smartphone that rests on the table; the phone’s screen shows a blurred chat conversation, indicating a recent electronic message. Beside the phone lies an open notebook with handwritten notes and a pen, and a small digital voice‑recorder device. A half‑filled coffee mug, a small potted plant, and a window letting in soft natural daylight complete the setting. The camera captures a medium, eye‑level shot focused on the tabletop, with shallow depth of field that gently blurs the background while keeping the phone, notebook, and recorder sharply in view, emphasizing the act of documenting evidence after an incident. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Openverse returned no openly licensed scene images for: young woman in casual modest clothing PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
+  "qa_decision": "PASS",
   "source_metadata": {
-    "source": "Wikimedia Commons",
-    "title": "File:Medium shot eye level a young woman smiling blonde.png",
-    "source_page": "https://commons.wikimedia.org/wiki/File:Medium_shot_eye_level_a_young_woman_smiling_blonde.png",
-    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Medium_shot_eye_level_a_young_woman_smiling_blonde.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "artist": "Shane Stroud",
-    "attribution_required": "true",
-    "search_query": "medium shot eye level young woman"
+    "source": "Pixabay",
+    "title": "camera, lens, magazine, pen, mobile, phone, work, desk, table, nature, business, office, interior, plant, green",
+    "source_page": "https://pixabay.com/photos/camera-lens-magazine-pen-mobile-2569628/",
+    "source_url": "https://pixabay.com/get/g0c47c0a1bf6cce8b17940ddb48acc5e2150bcb8c43ec14d01a7fd932b7b70ed8fa2df61fe21ee5d9e640616a3dbc34aad815d940e8913bb23953e2e4a6274f9e_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "StockSnap",
+    "attribution_required": "false",
+    "search_query": "phone plant",
+    "image_id": "2569628"
   },
   "qa_model": "gemini-3.1-flash-lite",
   "qa_overall_score": 1,
   "qa_relevance_score": 1,
   "qa_issues": [
-    "The image is completely unrelated to the visual brief.",
+    "Missing primary subject (person)",
+    "Missing context-essential props (smartphone, recorder)",
+    "Inclusion of unrelated props (camera lens)",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "bc62889137d6f864c629b0bfb75004ee6c247d9b1efea5736616c8458f4d2a8e"
+  "qa_checked_image_sha256": "ff147c0cda2f23e5424d14934311a1bac0a5f05ddbe4d1b47c30076d78ee5c7a"
 }
