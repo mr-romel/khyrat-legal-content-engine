@@ -1,25 +1,24 @@
 {
   "topic": "تسبيب القرار الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: Over‑the‑shoulder view of a civilian sitting at a modest kitchen table, holding a thick, official‑looking government letter. The person’s right hand steadies a clear magnifying glass over a highlighted paragraph in the letter, emphasizing close scrutiny of the stated reasons. To the left of the letter lies an open, well‑worn legal code book with a bookmarked page, suggesting reference to the applicable law. A simple ceramic coffee mug and a small stack of loose papers sit nearby, adding a everyday, informal setting. The scene is lit by soft natural daylight streaming from a nearby window, casting gentle shadows and creating a shallow depth of field that keeps the magnified text and the open law book as the visu\nLEGAL TOPIC: تسبيب القرار الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: القرار الإداري مش مجرد ورقة بتطلع من جهة حكومية، ده إجراء قانوني له أركان، وأهم ركن فيهم هو التسبيب، يعني الإدارة لازم توضح الأسباب الواقعية والقا\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: a6cc45a46f15",
-  "prompt_sha256": "f4053e1bb7108d2eadd4ee170a978f77ac60c314957ac34e70c8e20e1e260d97",
-  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑day office scene shows a thoughtful adult sitting at a wooden desk. The person, dressed in casual business attire, leans slightly forward, using a bright yellow highlighter to mark a short paragraph on an official‑looking sheet of paper. Next to the highlighted decision form lies an open folder containing several printed reports and a stamped receipt, all partially visible. A simple desk lamp casts soft, even light across the workspace, while natural daylight streams through a nearby window, creating gentle shadows on the desk surface. The camera is positioned at eye level, angled over the right shoulder of the sitter, framing the highlighted decision document, the supporting folder, and the hand holding \nLEGAL TOPIC: تسبيب القرار الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تسبيب القرار الإداري مش مجرد إجراء شكلي أو ورقة بتتمضي، ده الركن اللي بيحمي القرار من الإلغاء أمام القضاء الإداري، ولما الإدارة بتصدر قرار من غير تسب\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 283213c3e8b8",
+  "prompt_sha256": "ca64e1171ef0c431ba66c3ff95e3b42f0cfa3320cbbbab26fed8e32ab7fa444d",
+  "image_sha256": "9db1e3402cd57c042a9c77a7189c2a3f33cb24dbbd9bb8f82da9408eec446a53",
   "image_path": "generated/20261205-1400-R005.jpg",
-  "visual_description": "Over‑the‑shoulder view of a civilian sitting at a modest kitchen table, holding a thick, official‑looking government letter. The person’s right hand steadies a clear magnifying glass over a highlighted paragraph in the letter, emphasizing close scrutiny of the stated reasons. To the left of the letter lies an open, well‑worn legal code book with a bookmarked page, suggesting reference to the applicable law. A simple ceramic coffee mug and a small stack of loose papers sit nearby, adding a everyday, informal setting. The scene is lit by soft natural daylight streaming from a nearby window, casting gentle shadows and creating a shallow depth of field that keeps the magnified text and the open law book as the visual focal points. The composition centers on the act of examining the decision’s justification, visually conveying the need to verify real facts, logical cause‑effect, and legal basis.",
+  "visual_description": "A mid‑day office scene shows a thoughtful adult sitting at a wooden desk. The person, dressed in casual business attire, leans slightly forward, using a bright yellow highlighter to mark a short paragraph on an official‑looking sheet of paper. Next to the highlighted decision form lies an open folder containing several printed reports and a stamped receipt, all partially visible. A simple desk lamp casts soft, even light across the workspace, while natural daylight streams through a nearby window, creating gentle shadows on the desk surface. The camera is positioned at eye level, angled over the right shoulder of the sitter, framing the highlighted decision document, the supporting folder, and the hand holding the highlighter as the central focus of the composition. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
-    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
-    "source_url": "https://pixabay.com/get/gb22ebf21fff369f97ec27d83ebb0c8ed32e9a20af7fcb000ef0bc578b98956bdc0ee9841c430d8b080a0b5a48bc312f09fa44a5ca525940c266355c5a81cf03f_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "LUNEMax",
-    "attribution_required": "false",
-    "search_query": "government office paperwork documents book law",
-    "image_id": "7091494"
-  }
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 5,
+  "qa_relevance_score": 5,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "9db1e3402cd57c042a9c77a7189c2a3f33cb24dbbd9bb8f82da9408eec446a53"
 }
