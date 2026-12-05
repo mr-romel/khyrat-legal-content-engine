@@ -1,0 +1,24 @@
+{
+  "topic": "بطلان الاستجواب — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A side‑angle view of a wooden desk in a modest home office, illuminated by soft morning light spilling from a window on the left, casting gentle shadows across the surface. In the foreground a human hand lifts the flap of a plain white envelope, revealing a crisp legal‑style notice (no legible text) tucked inside. To the right of the envelope sits a small leather‑bound notebook with a gold clasp, suggesting a lawyer’s notes, and a silver ballpoint pen lies\nLEGAL TOPIC: بطلان الاستجواب — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في التحقيقات الجنائية مش مجرد سؤال وجواب، ده إجراء جوهري بيترتب عليه مراكز قانونية خطيرة، وأي خلل في ضماناته بيخلي الإجراء باطل بطلان مطلق، يعني كأن الاستجواب ما حصلش أصلاً، وده بيأثر بشكل مباشر على قيمة الاعترافات أو الأقوال اللي صدرت فيه قبل ما تبدأ أي إجراء أو تحضر تحقيق، راجع القائمة دي عشان تتأكد من سلامة الموقف: 1️⃣ هل تم إخطارك أو إخطار محاميك بموعد التحقيق بشكل صحيح؟ غياب الإخطا\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 320bc4c794f6",
+  "prompt_sha256": "f4d113f2cfddd8abdf32f77a91ea1260084709256d756198c11489f095663065",
+  "image_sha256": "d5f37725c243682adf0e804f4c75a99b35ba756aca817744b6402647d7b27776",
+  "image_path": "generated/20261129-1400-R006.jpg",
+  "visual_description": "A side‑angle view of a wooden desk in a modest home office, illuminated by soft morning light spilling from a window on the left, casting gentle shadows across the surface. In the foreground a human hand lifts the flap of a plain white envelope, revealing a crisp legal‑style notice (no legible text) tucked inside. To the right of the envelope sits a small leather‑bound notebook with a gold clasp, suggesting a lawyer’s notes, and a silver ballpoint pen lies",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "d5f37725c243682adf0e804f4c75a99b35ba756aca817744b6402647d7b27776"
+}
