@@ -1,37 +1,20 @@
 {
   "topic": "انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet government office meeting room bathed in soft natural light from a large window. In the foreground, a middle‑aged civil servant in a plain dress shirt stands beside a simple wooden table, his hands clasped and his expression attentive but uneasy. Across the table, a senior manager in a dark blazer leans slightly forward, holding an open manila folder with a red tab; the folder’s pages are fanned out, suggesting a personnel file and a termination notice (no text visible). Beside the folder rests a small stack of additional documents and a closed leather‑bound notebook. The table holds a single coffee mug and a modest desk lamp casting a gentle glow. The camera is positioned at eye level, centered on the \nLEGAL TOPIC: انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية توقعها السلطة المختصة، بل هو إجراء قانوني دقيق يخضع لرقابة قضائية صارمة، وأي خطأ في الإجر\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: a68ed84d71b4",
-  "prompt_sha256": "b25d33e41e10bf403b6e5406efb8ffc4ffa86fa224dd78308dce04bf58f7ff24",
-  "image_sha256": "cdbf575d957e6133dede2bcbc219029b3f89e98d2cc31f25e112a39eba951f3c",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet government office bathed in soft natural light from a nearby window. The view is eye‑level, centered on a tidy wooden desk. Opened in the middle of the desk is a manila file folder spilling several printed pages; a clear magnifying glass hovers over one page, emphasizing a close inspection of the facts behind a decision. To the left of the folder lies a separate sheet with three short lines, each marked by a green check‑mark, representing a completed procedural checklist. To the right, a metal ruler rests against another page, symbolizing the measurement of proportionality between the alleged violation and the sanction. A simple white coffee mug and a modest desk lamp add everyday context. The lighting \nLEGAL TOPIC: انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد إجراء إداري روتيني، بل هو تصرف قانوني دقيق يخضع لرقابة قضائية صارمة، وأي خطأ في الإجراءات أو في تكييف السبب\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 82d77f8b265f",
+  "prompt_sha256": "8faa54a558e7de9fa1342bf29262eda4feb6b7244b6aeb2445f7dbaaca028133",
+  "image_sha256": "2e29ffb355f95bafb9c7e52ba13ab1127cad33f91f99a6785925da38b81dde3a",
   "image_path": "generated/20261123-1600-R023.jpg",
-  "visual_description": "A quiet government office meeting room bathed in soft natural light from a large window. In the foreground, a middle‑aged civil servant in a plain dress shirt stands beside a simple wooden table, his hands clasped and his expression attentive but uneasy. Across the table, a senior manager in a dark blazer leans slightly forward, holding an open manila folder with a red tab; the folder’s pages are fanned out, suggesting a personnel file and a termination notice (no text visible). Beside the folder rests a small stack of additional documents and a closed leather‑bound notebook. The table holds a single coffee mug and a modest desk lamp casting a gentle glow. The camera is positioned at eye level, centered on the two figures, with the manager’s perspective slightly over his shoulder, emphasizing the procedural moment of the employee hearing his case. The overall composition is clean, focused on the interaction and the tangible paperwork that represents the legal decision.",
+  "visual_description": "A quiet government office bathed in soft natural light from a nearby window. The view is eye‑level, centered on a tidy wooden desk. Opened in the middle of the desk is a manila file folder spilling several printed pages; a clear magnifying glass hovers over one page, emphasizing a close inspection of the facts behind a decision. To the left of the folder lies a separate sheet with three short lines, each marked by a green check‑mark, representing a completed procedural checklist. To the right, a metal ruler rests against another page, symbolizing the measurement of proportionality between the alleged violation and the sanction. A simple white coffee mug and a modest desk lamp add everyday context. The lighting creates gentle shadows that highlight the documents and the inspection tools, conveying a careful, methodical review of an employee termination file. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Subject mismatch | Missing key elements defined in the brief | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. | Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
   "qa_decision": "PASS",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "the shade, folder, grid, office, drop, classify, filing, archive, paper, sort by, stack, desk, background, office work, notes, metal, white, beautiful wallpaper, light, workplace, business, iphone wallpaper",
-    "source_page": "https://pixabay.com/photos/the-shade-folder-grid-office-drop-3426794/",
-    "source_url": "https://pixabay.com/get/gc39a6b27385cf7a998a186e268bd38316e1465e1d28bd85cd1699f05c72fbd560d9216bdce77a1c66d619189eb9880b1206433b4c510ff90c21af567a9fcbe25_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "mayenco",
-    "attribution_required": "false",
-    "search_query": "government office folder file documents desk",
-    "image_id": "3426794"
-  },
+  "source_metadata": {},
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
-  "qa_issues": [
-    "Subject mismatch",
-    "Missing key elements defined in the brief",
-    "Composition advisory below 55.",
-    "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
-  ],
-  "qa_checked_image_sha256": "cdbf575d957e6133dede2bcbc219029b3f89e98d2cc31f25e112a39eba951f3c"
+  "qa_overall_score": 92,
+  "qa_relevance_score": 95,
+  "qa_issues": [],
+  "qa_checked_image_sha256": "2e29ffb355f95bafb9c7e52ba13ab1127cad33f91f99a6785925da38b81dde3a"
 }
