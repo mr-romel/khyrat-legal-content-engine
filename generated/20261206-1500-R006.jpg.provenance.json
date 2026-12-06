@@ -1,34 +1,27 @@
 {
   "topic": "بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet office scene: a middle‑aged person sits at a modest wooden desk, holding a single government‑style form. The paper’s top half is filled with printed text, but the signature line at the bottom is empty. The person’s right hand hovers a black ballpoint pen just above the blank line, fingers slightly curled, conveying hesitation. Beside the form lies a steaming coffee mug and a small stack of plain sheets. The desk is lit by soft natural light streaming from a window on the left, creating gentle shadows across the surface. The camera is positioned at eye level, angled slightly to the right so the viewer sees the document clearly, the hovering pen, and the thoughtful expression on the person’s face, with a \nLEGAL TOPIC: بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بطلان الإجراء في القانون المصري مش مجرد كلمة بتتقال في المذكرات، ده نتيجة طبيعية لإغفال ركن جوهري أو مخالفة إجراء نص عليه القانون لضمان صحة التصرف، والخطأ ال\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: efd75093a614",
-  "prompt_sha256": "4374f532b59f628bd44af16cdadd327662a9fdf255e21dc70b45e4298b5d213b",
-  "image_sha256": "7f00b34d71572f4e03d053c2b0cc8ceff94266ec0b65318970f2831010b5a6d0",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s office worker sits at a wooden desk in a modest, naturally lit office. The person, dressed in business‑casual attire, leans slightly forward, holding a pen and examining a stack of official‑looking papers. One sheet in the front of the stack has a bright red rubber stamp with a large “X” pressed into its corner, indicating a procedural flaw. To the right of the desk, a wall‑mounted monthly calendar shows the current month with a date circled in red that has already passed, hinting at a missed deadline. A small desk lamp casts soft, even light across the documents, while a window behind the worker lets in gentle daylight, creating a calm but focused atmosphere. The camera is positioned at eye level, sl\nLEGAL TOPIC: بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بطلان الإجراء في العمل القانوني مش مجرد كلمة بنسمعها في المحاكم، ده نتيجة طبيعية لخطأ في ترتيب الخطوات أو إغفال لضمانة جوهرية نص عليها القانون، والخطأ هنا مش\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1d4e8403fa9e",
+  "prompt_sha256": "dfdd3910a0a553c93d6405a4efd3ad09e8696ac19b52152f26f2f3d2b8c5ea71",
+  "image_sha256": "e8f1bd18e9609dd2a4d2af6febaf5b021b3399dcfd781005f72510203dd5e2b6",
   "image_path": "generated/20261206-1500-R006.jpg",
-  "visual_description": "A quiet office scene: a middle‑aged person sits at a modest wooden desk, holding a single government‑style form. The paper’s top half is filled with printed text, but the signature line at the bottom is empty. The person’s right hand hovers a black ballpoint pen just above the blank line, fingers slightly curled, conveying hesitation. Beside the form lies a steaming coffee mug and a small stack of plain sheets. The desk is lit by soft natural light streaming from a window on the left, creating gentle shadows across the surface. The camera is positioned at eye level, angled slightly to the right so the viewer sees the document clearly, the hovering pen, and the thoughtful expression on the person’s face, with a shallow depth of field that keeps the empty signature line sharply in focus.",
+  "visual_description": "A mid‑30s office worker sits at a wooden desk in a modest, naturally lit office. The person, dressed in business‑casual attire, leans slightly forward, holding a pen and examining a stack of official‑looking papers. One sheet in the front of the stack has a bright red rubber stamp with a large “X” pressed into its corner, indicating a procedural flaw. To the right of the desk, a wall‑mounted monthly calendar shows the current month with a date circled in red that has already passed, hinting at a missed deadline. A small desk lamp casts soft, even light across the documents, while a window behind the worker lets in gentle daylight, creating a calm but focused atmosphere. The camera is positioned at eye level, slightly angled to capture the worker’s focused expression, the stamped paper, the calendar, and the orderly arrangement of the paperwork in a single, clean composition. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Create a substantially different photographic scene with different subject, camera position, objects, and background. Do not reproduce any earlier post image. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
   "qa_decision": "PASS",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "seniors, desk, adults, person, male, man, one, people, mature, caucasian, portrait, office, working, hands, business, sitting, only, hairs, confidence, indoors, books, notepad, gray, pen",
-    "source_page": "https://pixabay.com/photos/seniors-desk-adults-person-male-4844441/",
-    "source_url": "https://pixabay.com/get/gd79fbb919ad606c292593d086f363b5a03774e77ab67e8f4166c0837ffec7d473e4e80777f647f0122d969aa4458576fd91b2ff560b853f118180b3c4c569240_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "ds_30",
-    "attribution_required": "false",
-    "search_query": "office desk government document",
-    "image_id": "4844441"
-  },
+  "source_metadata": {},
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 9,
-  "qa_relevance_score": 9,
+  "qa_overall_score": 5,
+  "qa_relevance_score": 5,
   "qa_issues": [
+    "Prominent, nonsensical, and distracting generated text in the calendars (20122).",
+    "The scene does not effectively capture the 'checklist' concept mentioned in the brief, relying instead on generic legal tropes.",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "7f00b34d71572f4e03d053c2b0cc8ceff94266ec0b65318970f2831010b5a6d0"
+  "qa_checked_image_sha256": "e8f1bd18e9609dd2a4d2af6febaf5b021b3399dcfd781005f72510203dd5e2b6"
 }
