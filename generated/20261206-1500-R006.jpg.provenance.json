@@ -1,0 +1,34 @@
+{
+  "topic": "بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet office scene: a middle‑aged person sits at a modest wooden desk, holding a single government‑style form. The paper’s top half is filled with printed text, but the signature line at the bottom is empty. The person’s right hand hovers a black ballpoint pen just above the blank line, fingers slightly curled, conveying hesitation. Beside the form lies a steaming coffee mug and a small stack of plain sheets. The desk is lit by soft natural light streaming from a window on the left, creating gentle shadows across the surface. The camera is positioned at eye level, angled slightly to the right so the viewer sees the document clearly, the hovering pen, and the thoughtful expression on the person’s face, with a \nLEGAL TOPIC: بطلان الإجراء — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بطلان الإجراء في القانون المصري مش مجرد كلمة بتتقال في المذكرات، ده نتيجة طبيعية لإغفال ركن جوهري أو مخالفة إجراء نص عليه القانون لضمان صحة التصرف، والخطأ ال\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: efd75093a614",
+  "prompt_sha256": "4374f532b59f628bd44af16cdadd327662a9fdf255e21dc70b45e4298b5d213b",
+  "image_sha256": "7f00b34d71572f4e03d053c2b0cc8ceff94266ec0b65318970f2831010b5a6d0",
+  "image_path": "generated/20261206-1500-R006.jpg",
+  "visual_description": "A quiet office scene: a middle‑aged person sits at a modest wooden desk, holding a single government‑style form. The paper’s top half is filled with printed text, but the signature line at the bottom is empty. The person’s right hand hovers a black ballpoint pen just above the blank line, fingers slightly curled, conveying hesitation. Beside the form lies a steaming coffee mug and a small stack of plain sheets. The desk is lit by soft natural light streaming from a window on the left, creating gentle shadows across the surface. The camera is positioned at eye level, angled slightly to the right so the viewer sees the document clearly, the hovering pen, and the thoughtful expression on the person’s face, with a shallow depth of field that keeps the empty signature line sharply in focus.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "seniors, desk, adults, person, male, man, one, people, mature, caucasian, portrait, office, working, hands, business, sitting, only, hairs, confidence, indoors, books, notepad, gray, pen",
+    "source_page": "https://pixabay.com/photos/seniors-desk-adults-person-male-4844441/",
+    "source_url": "https://pixabay.com/get/gd79fbb919ad606c292593d086f363b5a03774e77ab67e8f4166c0837ffec7d473e4e80777f647f0122d969aa4458576fd91b2ff560b853f118180b3c4c569240_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "ds_30",
+    "attribution_required": "false",
+    "search_query": "office desk government document",
+    "image_id": "4844441"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "7f00b34d71572f4e03d053c2b0cc8ceff94266ec0b65318970f2831010b5a6d0"
+}
