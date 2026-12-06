@@ -1,0 +1,24 @@
+{
+  "topic": "تسبيب القرار الإداري",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A person preserving a digital transaction record on a phone, screen blurred.\nLEGAL TOPIC: تسبيب القرار الإداري\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تسبيب القرار الإداري مش مجرد إجراء شكلي أو ورقة بتتمضي، ده الركن اللي بيحمي القرار من الإلغاء أمام القضاء الإداري، ولما الإدارة بتصدر قرار من غير تسبيب كافٍ أو بتبني قرارها على أسباب غير حقيقية، هي بتفتح باب الطعن على مصراعيه، قبل ما تعتمد أي قرار إداري يخص نشاطك أو يمس مركزك القانوني، راجع 3 علامات تحذيرية: أولاً، هل السبب المذكور في القرار واقعي وملموس؟ القضاء الإداري بيفحص صحة الوقائع اللي استندت إليها الإدارة، فل\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE TYPOGRAPHY BAN: do not render letters, words, numbers, pseudo-writing, gibberish, watermarks, signage, captions, UI te\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 366b4a8ba3bd",
+  "prompt_sha256": "133bdba308f89d19023315720909408d37805bb3a5f45e6e2abfa4415677214c",
+  "image_sha256": "f02c7fc480d6c1a7c2aaff5893085ce88483c4b1140aa378c5889c62243e15eb",
+  "image_path": "generated/reels/row_28/20261205-1400-R005/run_47699598226/scenes/ai_scene_04.jpg",
+  "visual_description": "A person preserving a digital transaction record on a phone, screen blurred.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "f02c7fc480d6c1a7c2aaff5893085ce88483c4b1140aa378c5889c62243e15eb"
+}
