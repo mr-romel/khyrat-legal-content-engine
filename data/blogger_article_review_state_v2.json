@@ -3,29 +3,9 @@
   "reviewed_ids": [],
   "failed_ids": [
     {
-      "id": "7284740314754229241",
-      "title": "أركان جريمة التحرش في القانون المصري وكيفية إثباتها",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry."
-    },
-    {
-      "id": "5325818239642913451",
-      "title": "اختراق بطاقة الدفع الإلكتروني في مصر: كيف تحمي موقفك القانوني؟",
-      "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
-    },
-    {
-      "id": "9071154134108667630",
-      "title": "تسبيب القرار الإداري في القانون المصري: 3 علامات تبطل القرار",
-      "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
-    },
-    {
-      "id": "26541602879398032",
-      "title": "أركان جريمة التحرش في القانون المصري وطرق إثباتها",
-      "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
-    },
-    {
-      "id": "7010120128649578194",
-      "title": "حجية بصمات الأصابع في الإثبات الجنائي المصري وشروط صحتها",
-      "error": "Openverse returned no openly licensed scene images for: contemporary this specific situation"
+      "id": "9164629367518477700",
+      "title": "بطلان الاستجواب في مصر: دليل عملي لتفادي الأخطاء قبل البدء",
+      "error": "All configured text AI providers failed or could not support this request. Gemini: ClientError (429) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)"
     }
   ],
   "last_batch_success_count": 0
