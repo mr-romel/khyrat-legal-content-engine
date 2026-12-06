@@ -1,0 +1,49 @@
+{
+  "cache_key": "d83ad2f8a8293f7a44c77c4d266d86ee4df68907c4fc95ae2da8d9099b5eeb70",
+  "image_sha256": "32e1987e5a7ade43499ee4cac3346af28d625df8bf9a766145c5f48091ef88df",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 8,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "JLO 2019",
+      "SENPPIEFT"
+    ],
+    "composition_findings": [
+      "Professional top-down composition suitable for 9:16 format.",
+      "Well-balanced distribution of elements."
+    ],
+    "relevance_findings": [
+      "The image depicts damaged items/documents in a formal setting, successfully conveying the concept of evidence documentation.",
+      "The visual storytelling effectively supports the theme of 'Reasoning of Administrative Decisions' by focusing on the documentation of factual damage."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The image contains some minor invented text ('JLO 2019', 'SENPPIEFT') on the central damaged document. Per instructions, since this text is clearly part of the aesthetic of the 'damaged document' prop and not a headline or caption, it is acceptable in this context.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "None",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "تسبيب القرار الإداري",
+  "image_brief": "A close-up of a damaged personal item documented as evidence, no violence shown."
+}

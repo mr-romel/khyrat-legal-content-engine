@@ -1,0 +1,41 @@
+{
+  "cache_key": "1093b745fdc2ff2d508c871ffa49a7de16ad568e4b63664d99da325c78c3b57c",
+  "image_sha256": "d986146c5223a4c931728b3900000f9e11273c6fbba1f869e0e1cf9d2f22dc57",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 10,
+    "text_detected": true,
+    "detected_text": [
+      "EVIDENCE"
+    ],
+    "composition_findings": [],
+    "relevance_findings": [],
+    "reference_findings": [],
+    "issues": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "تسبيب القرار الإداري",
+  "image_brief": "A secured evidence bag and incident paperwork on a modern desk."
+}
