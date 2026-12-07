@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from backfill_blogger_search_descriptions import build_search_description, _existing_row_seo_fields
+from backfill_blogger_search_descriptions import build_search_description, _existing_row_seo_fields, needs_search_description_repair
 
 
 def test_prefers_article_answer_section_and_limits_length():
@@ -32,3 +32,20 @@ def test_existing_legacy_row_is_normalized_for_seo_worker_selection():
     assert fields["Blogger URL"] == "https://example.com/legal-post"
     assert fields["Blogger SEO Status"] == "PENDING"
     assert len(fields["Blogger Meta Description"]) <= 150
+
+
+
+def test_detects_blank_and_generic_sitewide_search_descriptions():
+    fallback = "محتوى قانوني عام ثابت للمدونة"
+    assert needs_search_description_repair({"url": "https://example.com/a", "searchDescription": ""}, fallback)
+    assert needs_search_description_repair({"url": "https://example.com/a", "searchDescription": fallback}, fallback)
+    assert not needs_search_description_repair(
+        {"url": "https://example.com/a", "searchDescription": "وصف فريد يشرح موضوع المقال للقارئ بوضوح."},
+        fallback,
+    )
+
+
+def test_public_audit_can_flag_theme_fallback_even_when_api_has_a_description():
+    fallback = "محتوى قانوني عام ثابت للمدونة"
+    post = {"url": "https://example.com/a", "searchDescription": "وصف فريد للمقال"}
+    assert needs_search_description_repair(post, fallback, {"https://example.com/a"})
