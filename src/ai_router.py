@@ -232,7 +232,7 @@ class RoutedClient:
         return result
 
     def generate(self, prompt: str, *, model: str, config: Any = None) -> str:
-        global _GEMINI_QUOTA_EXHAUSTED
+        global _GEMINI_QUOTA_EXHAUSTED, _GEMINI_TEMPORARILY_UNAVAILABLE, _UNAVAILABLE_ALTERNATES
         failures: list[str] = []
         providers = []
         configured_alternates = []
