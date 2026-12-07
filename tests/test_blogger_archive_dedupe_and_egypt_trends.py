@@ -40,8 +40,9 @@ def test_blogger_archive_dedupe_preserves_same_title_with_different_article_body
 
     deleted = dedupe_blogger_topics(service, "blog", [])
 
-    assert deleted == 1
-    assert service.resource.deleted == ["new"]
+    # Same title with a different article body is not proof of duplication.
+    assert deleted == 0
+    assert service.resource.deleted == []
 
 
 def test_blogger_archive_detects_reused_live_hero_image_urls():
