@@ -1,3 +1,1 @@
-
-
-Retry contextual internal-link repair after fixing the CI test import path. Update only posts whose related section lacks an internal link; preserve all existing valid same-blog links and backups. Trigger: 2026-11-17T18:29:00+02:00
+Apply safe, jurisdiction-matched contextual internal links to published Blogger posts only. Preserve full pre-change post backup; maximum two links per post; do not change titles, article body, or publish new content. Trigger: 2026-12-07T19:32:00+02:00
