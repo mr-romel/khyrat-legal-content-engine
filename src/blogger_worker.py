@@ -376,7 +376,10 @@ def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
         body_text = key(body_text)
         match_key = ""
         if title:
-            match_key = "title:" + title
+            # A repeated title alone is not sufficient proof that two legal
+            # articles are duplicates. Require the same normalized body opening
+            # as well; otherwise preserve both posts for editorial review.
+            match_key = "title:" + title + "|body:" + body_text[:500]
         elif len(body_text) >= 240:
             match_key = "body:" + body_text[:500]
         if not match_key:
