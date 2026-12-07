@@ -19,10 +19,10 @@ Counts below are title matches in the 150-post feed, not unique search-demand es
 | Priority | Cluster | Feed title matches | Candidate existing pillar |
 |---|---|---:|---|
 | P0 | الامتناع الإداري والقرار السلبي والطعن أمام مجلس الدولة | 37 | [متى يكون امتناع الإدارة قراراً سلبياً يجوز الطعن عليه في مصر؟](https://askmahmoudkhyrat.blogspot.com/2026/11/3_01935112125.html) |
-| P0 | انتهاك حرمة الحياة الخاصة والخصوصية الرقمية والنشر | 33 | [عقوبة انتهاك حرمة الحياة الخاصة بمصر: ضوابط النشر الرقمي](https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_153.html) |
-| P0 | بطلان الاستجواب وضمانات التحقيق الجنائي | 20 | [بطلان الاستجواب في القانون المصري: 4 ضوابط تحمي صحة التحقيق](https://askmahmoudkhyrat.blogspot.com/2026/12/4_01014058155.html) |
-| P1 | حجية بصمات الأصابع في الإثبات الجنائي | 16 | [حجية بصمات الأصابع في الإثبات الجنائي: ضوابط قبول الدليل](https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_470.html) |
-| P1 | إنهاء خدمة الموظف العام والطعن على القرار | 10 | [بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب أمام القضاء الإداري](https://askmahmoudkhyrat.blogspot.com/2026/12/3_0486444327.html) |
+| P0 | انتهاك حرمة الحياة الخاصة والخصوصية الرقمية والنشر | 35 | [عقوبة انتهاك حرمة الحياة الخاصة بمصر: ضوابط النشر الرقمي](https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_153.html) |
+| P0 | بطلان الاستجواب وضمانات التحقيق الجنائي | 21 | [بطلان الاستجواب في القانون المصري: 4 ضوابط تحمي صحة التحقيق](https://askmahmoudkhyrat.blogspot.com/2026/12/4_01014058155.html) |
+| P1 | حجية بصمات الأصابع في الإثبات الجنائي | 17 | [حجية بصمات الأصابع في الإثبات الجنائي: ضوابط قبول الدليل](https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_470.html) |
+| P1 | إنهاء خدمة الموظف العام والطعن على القرار | 11 | [بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب أمام القضاء الإداري](https://askmahmoudkhyrat.blogspot.com/2026/12/3_0486444327.html) |
 | P1 | جريمة التحرش: الأركان والإثبات وتشديد العقوبة | 10 | [جريمة التحرش في القانون المصري: أركانها وحالات تشديد العقوبة](https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_218.html) |
 | P2 | المسؤولية القانونية عن نشر المحتوى والصور والبيانات | Cross-cluster | Build as a sub-hub under privacy only after deduplicating the 33-post privacy cluster |
 | P2 | جرائم بطاقات الدفع الإلكتروني | 1 | Strengthen the existing article; no evidence for a separate cluster page yet |
@@ -44,9 +44,9 @@ Counts below are title matches in the 150-post feed, not unique search-demand es
 
 The largest observed overlaps are:
 - 37 titles on administrative inaction / negative administrative decisions.
-- 33 titles on privacy / online publication.
-- 20 titles on interrogation invalidity.
-- 16 titles on fingerprint evidence.
+- 35 titles on privacy / online publication.
+- 21 titles on interrogation invalidity.
+- 17 titles on fingerprint evidence.
 
 Before publishing more angles in these clusters, the content planner should check the canonical cluster and existing URLs. A new angle is justified only when it addresses a materially different question, audience, procedural stage, or evidence issue.
 
@@ -58,3 +58,20 @@ Before publishing more angles in these clusters, the content planner should chec
 - All Egyptian legal citations, statutory amendments, deadlines, and case-law propositions require source verification before publication.
 - Keep live theme changes separate from content/API changes; retain a restorable backup.
 - Report results with changed URL counts, before/after meta values, HTTP verification, and Search Console measurements where available.
+
+
+## Exact-title duplicate check
+
+A normalized exact-title comparison across all 150 public-feed posts found **0 exact duplicate titles** in the feed snapshot. This does not rule out near-duplicate intent, duplicate content under different titles, repeated imagery, or duplicates among older archive URLs outside the feed sample. Therefore no live post should be deleted solely because its title resembles another title.
+
+## Updated title-match counts
+
+A stricter phrase-based scan of the same 150-post feed returned:
+- Administrative inaction / negative decisions: 37.
+- Privacy / private-life violations: 35.
+- Interrogation: 21.
+- Fingerprint evidence: 17.
+- Public employee termination: 11.
+- Harassment: 10.
+
+These are overlapping title matches, not a mutually exclusive partition of posts or a measure of search demand.
