@@ -1,6 +1,14 @@
 from __future__ import annotations
 
 import ai_router
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def reset_ai_router_circuits(monkeypatch):
+    monkeypatch.setattr(ai_router, "_GEMINI_QUOTA_EXHAUSTED", False)
+    monkeypatch.setattr(ai_router, "_GEMINI_TEMPORARILY_UNAVAILABLE", False)
+    monkeypatch.setattr(ai_router, "_UNAVAILABLE_ALTERNATES", set())
 
 
 class _Response:
