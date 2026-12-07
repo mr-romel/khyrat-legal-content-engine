@@ -75,14 +75,21 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     audit_dir = Path("artifacts/seo-audit")
     initial_audit = run_public_audit(str(audit_dir))
-    missing_urls = {
+    # Blogger's theme fallback can make every article appear to have a description
+    # even when no per-post Search Description is set. Treat the known generic
+    # site-wide fallback as missing, then inspect Blogger's actual post resource.
+    site_fallback = (
+        "محتوى قانوني عملي للشركات وأصحاب الأعمال والإدارة والموارد البشرية حول العقود والعمل "
+        "والشركات والمنازعات والإجراءات القانونية في مصر."
+    )
+    audited_urls_needing_repair = {
         _url_key(item.get("url", ""))
         for item in initial_audit.get("article_pages", [])
-        if item.get("url") and not str(item.get("meta_description", "")).strip()
+        if item.get("url") and (
+            not str(item.get("meta_description", "")).strip()
+            or _plain_text(str(item.get("meta_description", ""))).casefold() == site_fallback.casefold()
+        )
     }
-    if not missing_urls:
-        print("Public audit found no missing Search descriptions in the audited article set.")
-        return 0
 
     config = load_blogger_config()
     sheet_service = create_service(config["service_account_info"])
@@ -115,10 +122,24 @@ def main() -> int:
     targets = []
     for post in posts:
         key = _url_key(post.get("url", ""))
-        if key not in missing_urls:
+        # Blogger API exposes the post-level searchDescription independently
+        # from the theme's homepage description. Blank or generic values need
+        # a grounded, article-specific snippet derived from the post body.
+        api_description = _plain_text(str(post.get("searchDescription", "") or ""))
+        needs_repair = (
+            not api_description
+            or api_description.casefold() == site_fallback.casefold()
+            or key in audited_urls_needing_repair
+        )
+        if not needs_repair:
             continue
         matched_row = row_by_url.get(key)
-        if matched_row and str(matched_row[1].get("Blogger SEO Status", "")).strip().upper() == "VERIFIED":
+        existing_row_description = (
+            _plain_text(str(matched_row[1].get("Blogger Meta Description", "") or ""))
+            if matched_row else ""
+        )
+        verified = matched_row and str(matched_row[1].get("Blogger SEO Status", "")).strip().upper() == "VERIFIED"
+        if verified and existing_row_description and existing_row_description.casefold() != site_fallback.casefold():
             print(f"Search description backfill skipped: editor-verified post={post.get('id', '')}")
             continue
         targets.append(post)
@@ -127,7 +148,7 @@ def main() -> int:
     backup = []
     report = {
         "run_id": stamp, "blog_url": blog_url, "live_posts": len(posts),
-        "audited_missing_descriptions": len(missing_urls), "matched_posts": len(targets),
+        "audited_missing_descriptions": len(audited_urls_needing_repair), "matched_posts": len(targets),
         "apply_mode": apply, "updated": [], "skipped": [], "errors": [],
         "method": "Google Sheet staging + existing blogger_seo_worker UI editor + public-page verification",
     }
@@ -254,7 +275,7 @@ def main() -> int:
         (out / "latest-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(json.dumps({
-        "run_id": stamp, "live_posts": len(posts), "audited_missing_descriptions": len(missing_urls),
+        "run_id": stamp, "live_posts": len(posts), "audited_missing_descriptions": len(audited_urls_needing_repair),
         "matched_posts": len(targets), "apply_mode": apply, "updated_count": report["updated_count"],
         "skipped_count": report["skipped_count"], "error_count": report["error_count"],
         "verified_count": report.get("verified_count", 0),
