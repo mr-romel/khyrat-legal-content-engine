@@ -78,6 +78,39 @@ def _existing_row_seo_fields(row: dict, post_id: str, url: str, title: str, desc
     }
 
 
+
+def _assert_blogger_editor_authenticated(blog_id_value: str) -> None:
+    """Fail before staging any rows if the saved Blogger editor session is signed out."""
+    from playwright.sync_api import sync_playwright
+    from blogger_seo_worker import _storage_state
+
+    state = _storage_state()
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(storage_state=state, locale="en-GB")
+            try:
+                page = context.new_page()
+                page.goto(
+                    f"https://www.blogger.com/blog/posts/{blog_id_value}?hl=ar",
+                    wait_until="domcontentloaded",
+                    timeout=30000,
+                )
+                page.wait_for_timeout(1000)
+                body = page.locator("body").inner_text(timeout=3000)
+                if "accounts.google.com" in page.url or "signin" in page.url.lower() or (
+                    "Choose an account" in body and "Signed out" in body
+                ):
+                    raise RuntimeError(
+                        "Blogger editor session is signed out. Refresh BLOGGER_UI_STORAGE_STATE_B64 "
+                        "from an authenticated Blogger session before running the live search-description backfill."
+                    )
+            finally:
+                context.close()
+        finally:
+            browser.close()
+
+
 def main() -> int:
     apply = os.getenv("BLOGGER_SEARCH_DESCRIPTION_APPLY", "false").strip().lower() in {"1", "true", "yes"}
     limit = max(1, min(500, int(os.getenv("BLOGGER_SEARCH_DESCRIPTION_LIMIT", "500"))))
@@ -118,6 +151,8 @@ def main() -> int:
 
     blogger_service = service()
     resolved_blog_id = blog_id(blogger_service, blog_url)
+    if apply:
+        _assert_blogger_editor_authenticated(resolved_blog_id)
     posts = []
     token = None
     while True:
