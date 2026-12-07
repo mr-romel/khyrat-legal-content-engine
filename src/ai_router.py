@@ -18,6 +18,8 @@ from google.genai import types
 
 
 _GEMINI_QUOTA_EXHAUSTED = False
+_GEMINI_TEMPORARILY_UNAVAILABLE = False
+_UNAVAILABLE_ALTERNATES: set[str] = set()
 
 
 def has_any_provider_key() -> bool:
@@ -113,7 +115,7 @@ class RoutedClient:
             raise RuntimeError("GEMINI_API_KEY is not configured.")
         client = genai.Client(
             api_key=self.api_key,
-            http_options=types.HttpOptions(timeout=90_000),
+            http_options=types.HttpOptions(timeout=45_000),
         )
         response = client.models.generate_content(
             model=model,
@@ -209,7 +211,7 @@ class RoutedClient:
             headers["HTTP-Referer"] = "https://github.com/mr-romel/khyrat-legal-content-engine"
             headers["X-Title"] = "Khyrat Legal Content Engine"
         try:
-            response = requests.post(endpoint, headers=headers, json=payload, timeout=90)
+            response = requests.post(endpoint, headers=headers, json=payload, timeout=35)
         except requests.RequestException:
             raise
         if response.status_code >= 400:
@@ -240,13 +242,13 @@ class RoutedClient:
                 "openrouter": "OPENROUTER_API_KEY",
                 "meta": "MODEL_API_KEY",
             }[provider]
-            if os.getenv(key_name, "").strip():
+            if os.getenv(key_name, "").strip() and provider not in _UNAVAILABLE_ALTERNATES:
                 configured_alternates.append(
                     (provider, lambda p=provider: self._generate_openai_compatible(p, prompt, model, config))
                 )
 
         gemini = []
-        if self.api_key and not _GEMINI_QUOTA_EXHAUSTED:
+        if self.api_key and not _GEMINI_QUOTA_EXHAUSTED and not _GEMINI_TEMPORARILY_UNAVAILABLE:
             gemini.append(("Gemini", lambda: self._generate_gemini(prompt, model, config)))
 
         if self.task in self.AUXILIARY_TASKS:
@@ -270,10 +272,14 @@ class RoutedClient:
                 if name == "Gemini" and _is_quota(exc):
                     _GEMINI_QUOTA_EXHAUSTED = True
                     print("Gemini quota/rate limit detected; switching to configured alternate AI providers for this worker run.")
+                elif name == "Gemini" and status in {408, 500, 502, 503, 504}:
+                    _GEMINI_TEMPORARILY_UNAVAILABLE = True
+                    print(f"Gemini temporarily unavailable (HTTP {status}); it is disabled for the remainder of this worker run.")
                 elif name == "Gemini":
                     print(f"Gemini request failed ({status or 'no HTTP status'}); trying configured alternate providers.")
                 else:
-                    print(f"AI provider {name} unavailable; trying the next configured provider.")
+                    _UNAVAILABLE_ALTERNATES.add(name.casefold())
+                    print(f"AI provider {name} unavailable; it is disabled for the remainder of this worker run.")
 
         raise RuntimeError(
             "All configured text AI providers failed or could not support this request. "
