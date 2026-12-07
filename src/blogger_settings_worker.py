@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from blogger_ui_publisher import _storage_state_path, BloggerUIPublishError, _blog_id_from_url
+from blogger_ui_publisher import _storage_state_path, BloggerUIPublishError, _blog_id_from_url, _blog_id_from_public_feed
 
 TITLE = "اسأل محمود | محمود خيرت رجب - محامٍ ومستشار قانوني في مصر"
 DESCRIPTION = (
@@ -151,7 +151,13 @@ def main():
                             if bid:
                                 break
                     if not bid:
-                        raise BloggerUIPublishError("Could not resolve the authenticated Blogger blog ID.")
+                        # Blogger may land on its generic dashboard rather than a
+                        # blog-specific URL. Resolve the ID from the configured feed.
+                        bid = _blog_id_from_public_feed(os.getenv("BLOGGER_URL", ""))
+                    if not bid:
+                        raise BloggerUIPublishError(
+                            "Could not resolve the Blogger blog ID from the dashboard or public feed."
+                        )
 
                     page.goto(f"https://draft.blogger.com/blog/settings/{bid}", wait_until="domcontentloaded", timeout=60000)
                     page.get_by_text("Title", exact=True).wait_for(state="visible", timeout=20000)
