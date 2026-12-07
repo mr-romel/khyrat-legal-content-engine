@@ -37,3 +37,7 @@ generated/.tmp/
 # Remotion runtime artifacts
 remotion/node_modules/
 remotion/public/render-assets/
+
+# Local authenticated Blogger browser session (never commit cookies/tokens)
+generated/blogger/browser-state.json
+generated/blogger/browser-state.b64
