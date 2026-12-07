@@ -1,1 +1,1 @@
-Retry the missing-search-description backfill using authenticated Blogger editor read-after-write verification. Public CAPTCHA must be recorded as unavailable, not as an update failure. Skip any post already marked VERIFIED in Blogger editor. Trigger: 2026-11-17T18:00:00+02:00
+Repair missing and generic duplicate per-article Blogger Search Descriptions using article-grounded opening answers; back up existing sheet values and verify saved descriptions in Blogger editor. Limit: 500. Trigger: 2026-12-07T19:30:00+02:00
