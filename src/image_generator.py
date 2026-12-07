@@ -775,8 +775,12 @@ def create_legal_image(
         )
     if provider_preference == "auto" and is_image_provider_blocked("cloudflare"):
         # The auto path must not retry Cloudflare or its shared FLUX/Klein quota.
+        # Prefer a second generative provider before switching to stock imagery;
+        # stock search is a last resort and may not contain a matching legal scene.
         if not is_image_provider_blocked("gemini"):
             provider_preference = "gemini"
+        elif not is_image_provider_blocked("pollinations"):
+            provider_preference = "pollinations"
         else:
             provider_preference = "openverse"
         print(f"Cloudflare daily quota circuit is open; auto mode bypasses Cloudflare and starts with {provider_preference}.")
