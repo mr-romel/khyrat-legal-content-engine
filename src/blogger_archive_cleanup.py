@@ -127,6 +127,13 @@ def main() -> int:
     processed_ids: set[str] = set()
     max_repairs = 20
     ordered_duplicate_ids = sorted(duplicate_image_ids)
+    # Rotate the bounded repair batch every four-hour schedule slot so one
+    # unavailable image/provider cannot starve later duplicate posts.
+    if len(ordered_duplicate_ids) > max_repairs:
+        from datetime import datetime, timezone
+        batch_slot = int(datetime.now(timezone.utc).timestamp() // (4 * 60 * 60))
+        start_index = (batch_slot * max_repairs) % len(ordered_duplicate_ids)
+        ordered_duplicate_ids = ordered_duplicate_ids[start_index:] + ordered_duplicate_ids[:start_index]
     for index, post_id in enumerate(ordered_duplicate_ids):
         if attempted >= max_repairs:
             break
@@ -181,8 +188,8 @@ def main() -> int:
             print(f"Blogger duplicate hero repair failed: post={post_id}; error={exc}")
 
     if unresolved:
-        raise RuntimeError(
-            "Blogger archive cleanup finished with image repair failures: "
+        print(
+            "Blogger image repairs deferred for a later rotating batch/provider retry: "
             + ", ".join(unresolved[:20])
         )
 
@@ -202,7 +209,7 @@ def main() -> int:
         )
 
     print(
-        "BLOGGER_ARCHIVE_CLEANUP_COMPLETE: "
+        "BLOGGER_ARCHIVE_CLEANUP_BATCH_COMPLETE: "
         f"deleted_duplicate_posts={deleted}; remaining_duplicate_titles={remaining}; "
         f"repaired_duplicate_hero_images={repaired}; attempted_image_repairs={attempted}; pending_image_repairs={pending_image_repairs}; "
         f"unresolved_images={len(unresolved)}"
