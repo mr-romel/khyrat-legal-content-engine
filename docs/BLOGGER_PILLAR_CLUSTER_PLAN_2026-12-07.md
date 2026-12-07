@@ -99,3 +99,10 @@ Before this page is promoted to the pillar:
 
 Primary text: https://escc.gov.eg/assets/docs/law-175-2018.pdf
 Official law index: https://www.escc.gov.eg/laws.html
+
+
+### Proposed safer answer-first wording for lawyer approval
+
+> قد يشكل نشر معلومات أو أخبار أو صور عن شخص عبر الإنترنت جريمة وفق المادة 25 من قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018 متى كان النشر ينتهك خصوصيته وتم دون رضاه؛ لذلك لا يصح اعتبار كل نشر لصورة أو معلومة دون موافقة جريمة تلقائيًا من غير فحص طبيعة المحتوى ومدى مساسه بالخصوصية وسياق نشره. وتختلف المادة 26 عن ذلك، إذ تتطلب تعمد استخدام برنامج أو تقنية معلوماتية لمعالجة معطيات شخصية للغير وربطها بمحتوى منافٍ للآداب العامة أو إظهارها بطريقة من شأنها المساس باعتباره أو شرفه.
+
+This is a proposed editorial correction, not a live Blogger edit. Verify the complete article, applicable paragraphs, penalties, and any related legislation before publishing the revised wording.
