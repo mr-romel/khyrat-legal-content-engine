@@ -52,6 +52,17 @@ def _url_key(value: str) -> str:
     return str(value or "").split("#", 1)[0].split("?", 1)[0].rstrip("/").casefold()
 
 
+def needs_search_description_repair(post: dict, site_fallback: str, audited_urls: set[str] | None = None) -> bool:
+    """Detect blank/generic post-level descriptions and public fallback mismatches."""
+    api_description = _plain_text(str(post.get("searchDescription", "") or ""))
+    key = _url_key(post.get("url", ""))
+    return (
+        not api_description
+        or api_description.casefold() == _plain_text(site_fallback).casefold()
+        or key in (audited_urls or set())
+    )
+
+
 def _existing_row_seo_fields(row: dict, post_id: str, url: str, title: str, description: str, notes: str) -> dict:
     """Normalize an existing live Blogger row so the SEO worker can select it."""
     return {
@@ -125,13 +136,7 @@ def main() -> int:
         # Blogger API exposes the post-level searchDescription independently
         # from the theme's homepage description. Blank or generic values need
         # a grounded, article-specific snippet derived from the post body.
-        api_description = _plain_text(str(post.get("searchDescription", "") or ""))
-        needs_repair = (
-            not api_description
-            or api_description.casefold() == site_fallback.casefold()
-            or key in audited_urls_needing_repair
-        )
-        if not needs_repair:
+        if not needs_search_description_repair(post, site_fallback, audited_urls_needing_repair):
             continue
         matched_row = row_by_url.get(key)
         existing_row_description = (
@@ -162,6 +167,8 @@ def main() -> int:
             None,
         )
         existing_description = str(row_match[1].get("Blogger Meta Description", "") or "").strip() if row_match else ""
+        if _plain_text(existing_description).casefold() == site_fallback.casefold():
+            existing_description = ""
         description = existing_description or build_search_description(str(post.get("content", "") or ""), title)
         if len(description) < 70:
             report["skipped"].append({"id": post_id, "title": title, "url": url, "reason": "insufficient grounded text"})
