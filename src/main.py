@@ -223,8 +223,16 @@ def _is_blogger_only_trend_row(row: dict[str, str]) -> bool:
 
 def _is_due(row: dict[str, str], current) -> bool:
     # Social posts are sourced only from ordinary Google Sheets editorial rows.
-    # Trend discovery is a separate Blogger-only publication lane.
-    if _is_blogger_only_trend_row(row):
+    # Fail closed on trend markers found in any imported sheet field as well as
+    # the canonical metadata columns; this protects rows with shifted headers.
+    row_fingerprint = " ".join(str(value or "") for value in row.values()).upper()
+    if (
+        _is_blogger_only_trend_row(row)
+        or "EGTREND-" in row_fingerprint
+        or "EGYPT_TREND_AUTO_DISCOVERY" in row_fingerprint
+        or "BLOGGER_ONLY_TREND" in row_fingerprint
+        or "TREND_BLOGGER_ONLY" in row_fingerprint
+    ):
         return False
     # New READY content always has priority. Failed rows are handled by the
     # separate cooldown/round-robin recovery lane below, never repeatedly
@@ -248,7 +256,14 @@ def _image_qa_attempt_count(row: dict[str, str]) -> int:
 
 
 def _failed_retry(row: dict[str, str], current) -> bool:
-    if _is_blogger_only_trend_row(row):
+    row_fingerprint = " ".join(str(value or "") for value in row.values()).upper()
+    if (
+        _is_blogger_only_trend_row(row)
+        or "EGTREND-" in row_fingerprint
+        or "EGYPT_TREND_AUTO_DISCOVERY" in row_fingerprint
+        or "BLOGGER_ONLY_TREND" in row_fingerprint
+        or "TREND_BLOGGER_ONLY" in row_fingerprint
+    ):
         return False
     if _linkedin_token_blocked(row):
         return False
