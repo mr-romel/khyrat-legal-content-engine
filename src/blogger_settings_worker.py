@@ -198,6 +198,17 @@ def main():
                         try:
                             page.goto(f"{host}/blog/settings/{bid}", wait_until="domcontentloaded", timeout=60000)
                             page.wait_for_timeout(2500)
+                            if "accounts.google.com" in page.url or "signin" in page.url.lower():
+                                raise BloggerUIPublishError(
+                                    "Blogger browser session expired: Google shows the account chooser/sign-in page. "
+                                    "Refresh BLOGGER_UI_STORAGE_STATE_B64 from an authenticated Blogger session; no settings were changed."
+                                )
+                            body_text = page.locator("body").inner_text(timeout=3000)
+                            if "Choose an account" in body_text and "Signed out" in body_text:
+                                raise BloggerUIPublishError(
+                                    "Blogger browser session expired: the saved Google account is signed out. "
+                                    "Refresh BLOGGER_UI_STORAGE_STATE_B64 from an authenticated Blogger session; no settings were changed."
+                                )
                             _setting_row(page, "Title")
                             _setting_row(page, "Description")
                             settings_url = page.url
