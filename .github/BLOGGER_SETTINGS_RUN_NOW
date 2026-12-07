@@ -1,1 +1,1 @@
-Unify Blogger's public brand identity to the verified name and service description in src/blogger_settings_worker.py; change only Title and Description, then read both back in Blogger to verify. Trigger: 2026-12-07T19:35:00+02:00
+Retry Blogger identity update with public-feed blog ID fallback after generic dashboard routing. Change only Title and Description; read both back to verify. Trigger: 2026-12-07T20:00:00+02:00
