@@ -17,6 +17,17 @@ def _title_key(value: str) -> str:
     return re.sub(r"[^\w\s]", " ", text).strip()
 
 
+
+def _article_plain_text(content_html: str) -> str:
+    """Decode Blogger-escaped markup before stripping tags so schema wrappers never leak into image prompts."""
+    decoded = html.unescape(str(content_html or ""))
+    decoded = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", decoded, flags=re.I | re.S)
+    decoded = re.sub(r"<!--[\s\S]*?-->", " ", decoded)
+    decoded = re.sub(r"<[^>]+>", " ", decoded)
+    decoded = re.sub(r"\s+", " ", decoded)
+    return decoded.strip()
+
+
 def _list_all_posts(service, bid: str) -> list[dict]:
     posts = []
     token = None
@@ -134,8 +145,7 @@ def main() -> int:
                 continue
             topic = str(post_record.get("title", "") or "").strip()
             content_html = str(post_record.get("content", "") or "")
-            content_text = html.unescape(re.sub(r"<[^>]+>", " ", content_html))
-            content_text = re.sub(r"\s+", " ", content_text).strip()
+            content_text = _article_plain_text(content_html)
             row_number = 900000 + index
             row = {
                 "ID": f"legacy-archive-{post_id}",
