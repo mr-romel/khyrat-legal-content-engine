@@ -50,11 +50,46 @@ def _editor_value(el):
             return el.get_attribute("value") or ""
 
 
+
+def _setting_row(page, label: str):
+    patterns = {
+        "Title": r"^(Title|Blog title|العنوان)$",
+        "Description": r"^(Description|Blog description|الوصف)$",
+    }
+    pattern = re.compile(patterns.get(label, rf"^{re.escape(label)}$"), re.I)
+    for locator in (page.get_by_text(pattern), page.get_by_role("button", name=pattern)):
+        try:
+            visible = []
+            for i in range(min(locator.count(), 8)):
+                item = locator.nth(i)
+                if item.is_visible():
+                    visible.append(item)
+            if len(visible) == 1:
+                return visible[0]
+        except Exception:
+            continue
+    raise BloggerUIPublishError(f"Could not uniquely locate Blogger setting row '{label}'.")
+
+
+def _capture_settings_debug(page, reason: str):
+    debug_dir = Path("artifacts/blogger-settings-debug")
+    debug_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        body = page.locator("body").inner_text(timeout=3000)
+    except Exception as exc:
+        body = f"TEXT_ERROR: {exc}"
+    (debug_dir / "page-text.txt").write_text(
+        f"URL: {page.url}\nREASON: {reason}\n\n{body[:12000]}", encoding="utf-8"
+    )
+    try:
+        page.screenshot(path=str(debug_dir / "settings-page.png"), full_page=True)
+    except Exception:
+        pass
+
+
 def _edit_setting(page, label: str, value: str):
     # Blogger Settings renders Basic > Title/Description as clickable setting rows.
-    row = page.get_by_text(label, exact=True)
-    if row.count() != 1:
-        raise BloggerUIPublishError(f"Expected one '{label}' setting row; found {row.count()}.")
+    row = _setting_row(page, label)
     row.click()
     page.wait_for_timeout(500)
 
@@ -93,9 +128,7 @@ def _edit_setting(page, label: str, value: str):
 
 
 def _verify_setting(page, label: str, expected: str):
-    row = page.get_by_text(label, exact=True)
-    if row.count() != 1:
-        raise BloggerUIPublishError(f"Could not find the '{label}' row during verification.")
+    row = _setting_row(page, label)
     row.click()
     page.wait_for_timeout(400)
     editors = _visible_editors(page)
@@ -159,15 +192,31 @@ def main():
                             "Could not resolve the Blogger blog ID from the dashboard or public feed."
                         )
 
-                    page.goto(f"https://draft.blogger.com/blog/settings/{bid}", wait_until="domcontentloaded", timeout=60000)
-                    page.get_by_text("Title", exact=True).wait_for(state="visible", timeout=20000)
-                    page.get_by_text("Description", exact=True).wait_for(state="visible", timeout=20000)
+                    settings_url = ""
+                    last_error = None
+                    for host in ("https://www.blogger.com", "https://draft.blogger.com"):
+                        try:
+                            page.goto(f"{host}/blog/settings/{bid}", wait_until="domcontentloaded", timeout=60000)
+                            page.wait_for_timeout(2500)
+                            _setting_row(page, "Title")
+                            _setting_row(page, "Description")
+                            settings_url = page.url
+                            break
+                        except Exception as exc:
+                            last_error = exc
+                    if not settings_url:
+                        _capture_settings_debug(page, str(last_error))
+                        raise BloggerUIPublishError(
+                            f"Blogger settings rows were not found on either editor host; final URL={page.url}; "
+                            f"details={str(last_error)[:500]}"
+                        )
 
                     _edit_setting(page, "Title", TITLE)
                     _edit_setting(page, "Description", DESCRIPTION)
 
-                    page.reload(wait_until="domcontentloaded")
-                    page.get_by_text("Title", exact=True).wait_for(state="visible", timeout=20000)
+                    page.goto(settings_url, wait_until="domcontentloaded", timeout=60000)
+                    page.wait_for_timeout(1500)
+                    _setting_row(page, "Title")
                     _verify_setting(page, "Title", TITLE)
                     _verify_setting(page, "Description", DESCRIPTION)
 
