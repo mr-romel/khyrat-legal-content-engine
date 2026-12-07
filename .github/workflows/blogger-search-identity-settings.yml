@@ -35,3 +35,11 @@ jobs:
           BLOGGER_URL: ${{ secrets.BLOGGER_URL || 'https://askmahmoudkhyrat.blogspot.com/' }}
           BLOGGER_UI_STORAGE_STATE_B64: ${{ secrets.BLOGGER_UI_STORAGE_STATE_B64 }}
         run: PYTHONPATH=src python src/blogger_settings_worker.py
+      - name: Preserve Blogger settings diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-settings-debug
+          path: artifacts/blogger-settings-debug/
+          if-no-files-found: ignore
+          retention-days: 30
