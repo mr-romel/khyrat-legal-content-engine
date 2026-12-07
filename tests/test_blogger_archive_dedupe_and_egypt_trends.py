@@ -31,7 +31,7 @@ class _Service:
         return self.resource
 
 
-def test_blogger_archive_dedupe_deletes_exact_repeated_titles_even_with_different_images():
+def test_blogger_archive_dedupe_preserves_same_title_with_different_article_body():
     service = _Service([
         {"id": "old", "title": "حقوق العامل في الأجر", "content": '<img src="https://img.test/a.jpg"> نص قديم', "published": "2026-11-01T10:00:00Z"},
         {"id": "new", "title": "حقوق العامل في الأجر", "content": '<img src="https://img.test/b.jpg"> نص جديد', "published": "2026-12-01T10:00:00Z"},
