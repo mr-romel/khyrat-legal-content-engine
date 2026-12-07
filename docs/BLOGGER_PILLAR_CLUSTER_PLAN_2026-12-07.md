@@ -75,3 +75,11 @@ A stricter phrase-based scan of the same 150-post feed returned:
 - Harassment: 10.
 
 These are overlapping title matches, not a mutually exclusive partition of posts or a measure of search demand.
+
+
+## Search Console baseline (last 30 days, connector snapshot 2026-12-07)
+
+- The connected Search Console property returned one Search Analytics row in the last-30-day request: query `أسباب حفظ المحضر الإداري`, one impression, zero clicks, average position 75, country Egypt, desktop, date 2026-11-07.
+- The same date-range request returned the submitted sitemap `/sitemap.xml` with 317 submitted URLs, zero errors, zero warnings, last downloaded 2026-12-05.
+- The connector plan limits accessible history to the last 30 days. A 90-day request was rejected by that plan limit; no older data is inferred here.
+- This is a sparse connector response, not proof that the site had exactly one impression across every possible Search Console report or search surface. Recheck after the next 28-day window and compare like-for-like.
