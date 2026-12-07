@@ -83,3 +83,19 @@ These are overlapping title matches, not a mutually exclusive partition of posts
 - The same date-range request returned the submitted sitemap `/sitemap.xml` with 317 submitted URLs, zero errors, zero warnings, last downloaded 2026-12-05.
 - The connector plan limits accessible history to the last 30 days. A 90-day request was rejected by that plan limit; no older data is inferred here.
 - This is a sparse connector response, not proof that the site had exactly one impression across every possible Search Console report or search surface. Recheck after the next 28-day window and compare like-for-like.
+
+
+## Mandatory legal-review flag — privacy pillar candidate
+
+Candidate page: [عقوبة انتهاك الخصوصية الإلكترونية في القانون المصري: الدليل العملي قبل النشر](https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_821.html)
+
+The current opening overstates the statutory test by describing publication of any personal photo/news/data online without explicit consent as automatically constituting a completed crime. Article 25 of Law 175/2018 specifically addresses, among other listed acts, publication of information/news/photos that **violate a person's privacy without consent**; the privacy-violation element must not be omitted. Article 26 is a separate, narrower offence requiring deliberate use of an information program/technology to process another person's personal data for linking it to content contrary to public morals or displaying it in a way that may affect reputation or honour. Do not collapse Article 25 and Article 26 into a general rule about any non-consensual publication.
+
+Before this page is promoted to the pillar:
+1. Rewrite the answer-first opening to state the elements and distinguish Articles 25 and 26.
+2. Check the exact penalty ranges against the Official Gazette text and identify which statutory paragraph applies to each factual pattern.
+3. Avoid claiming that consent alone resolves every privacy question; evaluate the nature of the information, the privacy interest, publication context, and any other applicable law.
+4. Cite the Official Gazette PDF and verify whether later amendments or related statutes affect the specific claim.
+
+Primary text: https://escc.gov.eg/assets/docs/law-175-2018.pdf
+Official law index: https://www.escc.gov.eg/laws.html
