@@ -1,0 +1,25 @@
+{
+  "topic": "بطلان الاستجواب — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a person sitting at a modern home office desk. The subject, dressed in casual business attire, reaches with their right hand to open a plain white envelope sealed with a red wax stamp; the envelope’s flap is slightly lifted, revealing only the edge of a thick paper inside. Beside the envelope lies an open legal‑style notebook with a pen resting on the page, a closed laptop, and a steaming coffee mug. A window to the left lets in soft natural daylight that casts gentle highlights on the desk surface while the background shows a blurred bookshelf and a potted plant, keeping the focus on the envelope and the person’s cautious gesture. No text, numbers, or logos are visible.\nLEGAL TOPIC: بطلان الاستجواب — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تخيل إنك في مكتبك، وفجأة تلاقي استدعاء رسمي للتحقيق في واقعة تخص شغلك، وبدون تفكير بتبدأ ترد وتجاوب على كل الأسئلة اللي بتتوجه ليك، هنا بيحصل الخطأ ال\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 980c124794b2",
+  "prompt_sha256": "6ab0d0f2bf5e400d4794499f28dbd0fab8aa3d0d576c3d8fe20cedfc013130ca",
+  "image_sha256": "02e81b9220e8afaa8760452d639d7ed602770779d58d38ff6a139f83eee2a972",
+  "image_path": "generated/20261208-1100-R008.jpg",
+  "visual_description": "A mid‑shot, eye‑level view of a person sitting at a modern home office desk. The subject, dressed in casual business attire, reaches with their right hand to open a plain white envelope sealed with a red wax stamp; the envelope’s flap is slightly lifted, revealing only the edge of a thick paper inside. Beside the envelope lies an open legal‑style notebook with a pen resting on the page, a closed laptop, and a steaming coffee mug. A window to the left lets in soft natural daylight that casts gentle highlights on the desk surface while the background shows a blurred bookshelf and a potted plant, keeping the focus on the envelope and the person’s cautious gesture. No text, numbers, or logos are visible.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "real estate agent, businesswoman, phone call, office, laptop, smile, professional, desk, customer service, business, notebook, coffee cup, keys, property sale, houseplant, talking on phone",
+    "source_page": "https://pixabay.com/photos/real-estate-agent-businesswoman-10579154/",
+    "source_url": "https://pixabay.com/get/g3a7b7762271cc3246062dcb99f48bf13495f74eafa7c390f45166ddfddff6533b4d2f550a17d2384cc2c2475b808f41eb36682c652337622c5a4f0dc80bdd37e_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "realtor-go",
+    "attribution_required": "false",
+    "search_query": "office desk business plant",
+    "image_id": "10579154"
+  }
+}
