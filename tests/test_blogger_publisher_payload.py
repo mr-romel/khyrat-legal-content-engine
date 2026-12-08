@@ -116,3 +116,26 @@ def test_normalize_blogger_labels_caps_at_four_by_default():
         ["قانون مصر", "قانون العمل", "الفصل التعسفي", "التعويضات", "إجراءات التقاضي"]
     )
     assert labels == ["قانون مصر", "قانون العمل", "الفصل التعسفي", "التعويضات"]
+
+
+def test_answer_first_precedes_author_social_byline():
+    from blogger_publisher import build_article_html
+
+    article = {
+        "title": "اختبار ترتيب الإجابة",
+        "meta_description": "وصف قانوني موجز يوضح المسألة والإجابة العملية للقارئ",
+        "lead": "هذه هي الإجابة القانونية المختصرة التي يجب أن تظهر أولًا.",
+        "sections": [{"heading": "التفاصيل", "body": "تفاصيل قانونية."}],
+        "faq": [],
+        "keywords": ["قانون مصر"],
+    }
+    rendered = build_article_html(
+        title=article["title"],
+        topic="قانون مصر",
+        post="",
+        image_url="",
+        legal_sources="",
+        related=[],
+        article=article,
+    )
+    assert rendered.index('class="answer-first"') < rendered.index('class="article-byline"')
