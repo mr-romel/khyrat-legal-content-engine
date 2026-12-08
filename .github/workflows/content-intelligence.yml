@@ -2,6 +2,12 @@ name: Khyrat Content Intelligence
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/content_intelligence_engine.py"
+      - "scripts/run_content_intelligence.py"
+      - ".github/workflows/content-intelligence.yml"
   schedule:
     - cron: "20 2 * * *"
 
