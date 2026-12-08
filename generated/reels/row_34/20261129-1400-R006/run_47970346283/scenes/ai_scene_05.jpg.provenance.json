@@ -1,0 +1,24 @@
+{
+  "topic": "الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قضية جنائية الاستجواب ليس مجرد سؤال وجواب، بل هو إجراء يهدف إلى مواجهة المتهم بالأدلة القائمة ضده، ويج",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modern building entrance with a security camera, documentary realism.\nLEGAL TOPIC: الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قض\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قضية جنائية الاستجواب ليس مجرد سؤال وجواب، بل هو إجراء يهدف إلى مواجهة المتهم بالأدلة القائمة ضده، ويجب أن يتم في ظروف تضمن حرية المتهم في الإدلاء بأقواله دون إكراه أو ضغط قبل اتخاذ أي خطوة في هذا الملف، تأكد من مراجعة هذه النقاط: أولاً: هل تم الاستجواب بمعرفة سلطة التحقيق المختصة \nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly framed. ABSOLUTE T\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 93fbdb3251d7",
+  "prompt_sha256": "5286f7f9f3870032be3ca658006ae3596c69ed7ee523872fed30f446be4dd438",
+  "image_sha256": "06f57e115b8ab68509a10345a56174930677d9e45866be9ac9e0ccefa512d721",
+  "image_path": "generated/reels/row_34/20261129-1400-R006/run_47970346283/scenes/ai_scene_05.jpg",
+  "visual_description": "A modern building entrance with a security camera, documentary realism.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 10,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "06f57e115b8ab68509a10345a56174930677d9e45866be9ac9e0ccefa512d721"
+}
