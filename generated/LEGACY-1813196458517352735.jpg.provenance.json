@@ -1,0 +1,24 @@
+{
+  "topic": "بطلان الاستجواب: دليل عملي للمتهم قبل بدء أي إجراء",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, slightly elevated view of a modest, sparsely furnished room with plain walls. At a rectangular wooden table sit two people: a man in his thirties, casually dressed, looking attentive, and a woman in a professional blazer, her hand resting on a folder, clearly acting as his lawyer. Across from them stands a third figure in a plain‑colored shirt wearing a visible identification badge; he holds a small digital voice recorder in one hand and a notebook in the other, writing notes. A simple wall clock shows the time, and a soft, natural light streams from a window behind the lawyer, casting gentle shadows that highlight the three participants. The composition centers on the interaction, emphasizing th\nLEGAL TOPIC: بطلان الاستجواب: دليل عملي للمتهم قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون الجنائي المصري ليس مجرد دردشة أو سؤال وجواب، ده إجراء جوهري بيترتب عليه مصير القضية بالكامل، وأي خلل في الضمانات اللي القانون رسمها بيخلي الا\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 8f2d2bed9ce4",
+  "prompt_sha256": "8d725da299e6d90a5867a3fb198d076f7df90d91257e6368d8fcf97fbd210b71",
+  "image_sha256": "9b6d5c704da771a79d3befc40a04ab158748dd7b17dbb3d32810d4f46f3fae21",
+  "image_path": "generated/LEGACY-1813196458517352735.jpg",
+  "visual_description": "A medium‑shot, slightly elevated view of a modest, sparsely furnished room with plain walls. At a rectangular wooden table sit two people: a man in his thirties, casually dressed, looking attentive, and a woman in a professional blazer, her hand resting on a folder, clearly acting as his lawyer. Across from them stands a third figure in a plain‑colored shirt wearing a visible identification badge; he holds a small digital voice recorder in one hand and a notebook in the other, writing notes. A simple wall clock shows the time, and a soft, natural light streams from a window behind the lawyer, casting gentle shadows that highlight the three participants. The composition centers on the interaction, emphasizing the presence of the lawyer beside the suspect while the investigator documents the questioning. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "9b6d5c704da771a79d3befc40a04ab158748dd7b17dbb3d32810d4f46f3fae21"
+}
