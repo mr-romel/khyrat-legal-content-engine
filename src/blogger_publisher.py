@@ -33,7 +33,7 @@ def build_blogger_post_payload(title: str, content: str, labels: list[str]) -> d
     }
 
 
-def normalize_blogger_labels(values: list[Any], *, max_total_bytes: int = 180, max_labels: int = 8) -> list[str]:
+def normalize_blogger_labels(values: list[Any], *, max_total_bytes: int = 180, max_labels: int = 4) -> list[str]:
     """Return unique Blogger labels within a conservative UTF-8 byte budget."""
     labels: list[str] = []
     seen: set[str] = set()
