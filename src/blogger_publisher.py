@@ -473,7 +473,10 @@ def build_article_html(title: str, topic: str, post: str, image_url: str, legal_
         f'<meta itemprop="dateModified" content="{published_at}">'
         f'{image_meta}{keyword_meta}{publisher_meta}'
     )
-    return f'<article class="khyrat-legal-article" itemscope itemtype="https://schema.org/BlogPosting">{provenance_meta}<meta itemprop="headline" content="{html.escape(title, quote=True)}"><meta itemprop="description" content="{html.escape(meta_description or lead[:180], quote=True)}">{img}{byline}<section class="answer-first"><h2>الإجابة المختصرة</h2>{_paragraph_html(lead)}</section>{sections_html}{faq_html}{sources_html}{related_html}{_footer(topic)}</article>'
+    # Put the answer before author/social links so both readers and crawlers
+    # encounter the legal answer immediately after the lead image.
+    answer_first = f'<section class="answer-first"><h2>الإجابة المختصرة</h2>{_paragraph_html(lead)}</section>'
+    return f'<article class="khyrat-legal-article" itemscope itemtype="https://schema.org/BlogPosting">{provenance_meta}<meta itemprop="headline" content="{html.escape(title, quote=True)}"><meta itemprop="description" content="{html.escape(meta_description or lead[:180], quote=True)}">{img}{answer_first}{byline}{sections_html}{faq_html}{sources_html}{related_html}{_footer(topic)}</article>'
 
 def _fallback_article(topic: str, post: str, legal_sources: str) -> dict[str, Any]:
     """Independent Blogger article; spreadsheet title/angle labels never become article copy."""
