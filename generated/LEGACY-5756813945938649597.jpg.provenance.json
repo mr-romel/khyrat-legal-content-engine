@@ -1,0 +1,37 @@
+{
+  "topic": "أسباب إبطال قرار إنهاء خدمة الموظف العام بمصر: 3 ضوابط قانونية",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot of a civil‑service employee sitting at a contemporary office desk. The person, dressed in neutral business attire, is holding a formal‑looking paper in one hand while a clear magnifying glass hovers over the top portion of the document, emphasizing close scrutiny. Beside the paper lies an open thick legal reference book with its pages fanned, suggesting consultation of statutes. A sleek laptop, a coffee mug, and a small potted plant complete the desk, conveying an everyday workplace. The camera is positioned slightly above eye level, looking down at a three‑quarter angle to capture both the employee’s focused expression and the documents. Soft natural light streams in from a window on the left, casti\nLEGAL TOPIC: أسباب إبطال قرار إنهاء خدمة الموظف العام بمصر: 3 ضوابط قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء قانوني يخضع لرقابة القضاء الإداري الذي يمحص مشروعيته بدقة، فإذا شابه عيب جوهري، صار عرضة ل\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: e16465543784",
+  "prompt_sha256": "072f2746d6451236e02462c44b72d5db6717b050a73f278c4cda26e1510346e6",
+  "image_sha256": "9a4f026bb8eb516013d472305e56164ccd15d94be280731c8773b90b031354c1",
+  "image_path": "generated/LEGACY-5756813945938649597.jpg",
+  "visual_description": "A mid‑shot of a civil‑service employee sitting at a contemporary office desk. The person, dressed in neutral business attire, is holding a formal‑looking paper in one hand while a clear magnifying glass hovers over the top portion of the document, emphasizing close scrutiny. Beside the paper lies an open thick legal reference book with its pages fanned, suggesting consultation of statutes. A sleek laptop, a coffee mug, and a small potted plant complete the desk, conveying an everyday workplace. The camera is positioned slightly above eye level, looking down at a three‑quarter angle to capture both the employee’s focused expression and the documents. Soft natural light streams in from a window on the left, casting gentle shadows and highlighting the magnifying glass and the open book, while the rest of the office remains in calm, diffused illumination. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Wikimedia Commons returned no scene matches for: quiet government office bathed in soft PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "business, professional, office, workplace, corporate, woman, entrepreneur, manager, employee, laptop, documents, coffee, modern office, confident, workspace, office environment, portrait of woman, smiling, motivation",
+    "source_page": "https://pixabay.com/photos/business-professional-office-10096664/",
+    "source_url": "https://pixabay.com/get/g7b6e9ea8aed725209b1f411cb26b523b48afef170c7b7e5c3be2b3fd0351b4adf2f2aad43c2887f742bdfc8866bb013649bc86824e5216c9ee2df328abf9c080_1280.png",
+    "license": "Pixabay Content License",
+    "artist": "ipsglobal",
+    "attribution_required": "false",
+    "search_query": "employee office desk business document book",
+    "image_id": "10096664"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 3,
+  "qa_relevance_score": 3,
+  "qa_issues": [
+    "Missing core visual elements requested in the brief",
+    "Generic office scene that does not convey the legal theme",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "9a4f026bb8eb516013d472305e56164ccd15d94be280731c8773b90b031354c1"
+}
