@@ -37,6 +37,10 @@ def _storage_state() -> dict:
 def _clean(value: str) -> str:
     return " ".join(str(value or "").split()).strip()
 
+def _is_google_login_url(url: str) -> bool:
+    """Return True when Blogger redirected the editor to Google's sign-in flow."""
+    return "accounts.google.com" in str(url or "").casefold()
+
 
 def _safe_description(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
@@ -403,6 +407,22 @@ def main() -> int:
         browser = playwright.chromium.launch(headless=True)
         context = browser.new_context(storage_state=storage, locale="ar-EG")
         page = context.new_page()
+        # Validate the saved session once before touching queue status fields.
+        # Expired sessions must defer the batch, not mark every candidate FAILED.
+        preflight_url = BLOGGER_EDIT_URL.format(
+            blog_id=resolved_blog_id,
+            post_id=_clean(candidates[0][1].get("Blogger Post ID", "")),
+        )
+        page.goto(preflight_url, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(700)
+        if _is_google_login_url(page.url):
+            print(
+                "BLOGGER_SEO_DEFERRED_AUTH_REQUIRED: Blogger UI session is expired; "
+                "no sheet rows were changed. Refresh BLOGGER_UI_STORAGE_STATE_B64."
+            )
+            context.close()
+            browser.close()
+            return 0
         for row_number, row in candidates:
             if process_row(page, resolved_blog_id, row_number, row, service, config["sheet_id"], sheet_name):
                 success += 1
