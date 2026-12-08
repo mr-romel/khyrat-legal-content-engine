@@ -13,7 +13,9 @@ B64_PATH = OUTPUT_DIR / "browser-state.b64"
 def main() -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
+        # Use the locally installed, branded Google Chrome instead of Playwright's bundled Chromium.
+        # Google may reject sign-in attempts from automation-oriented Chromium builds.
+        browser = playwright.chromium.launch(channel="chrome", headless=False)
         try:
             context = browser.new_context(locale="en-GB", viewport={"width": 1440, "height": 1000})
             page = context.new_page()
