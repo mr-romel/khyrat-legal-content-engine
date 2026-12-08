@@ -1,0 +1,36 @@
+{
+  "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, sparsely furnished interrogation room with a plain wooden table. At the table sit three people: a nervous‑looking man in casual clothing, a calm lawyer in a blazer handing him a small booklet, and an investigator in a plain shirt holding a clipboard and writing notes. Behind them on the wall hangs a large analog clock clearly showing the time, indicating the documented moment of the questioning. The room is lit by a single overhead fluorescent light that casts soft, even illumination, creating gentle shadows on the faces and the table surface. The camera is positioned at eye level, slightly off‑center to the right, framing the three figures in the foreground and the clock prominently in the background\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: محضر التحقيق مش مجرد ورقة بتثبت أقوال، ده هو الأساس اللي بتبني عليه النيابة أو جهة التحقيق قناعتها، وأي خلل في إجراءات الاستجواب ممكن يخلي المحضر كله مهدد بال\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 36fc984e7c08",
+  "prompt_sha256": "79a777b13f0740c711c07f2afaded84300d78207ff2173194d395cd725c6b503",
+  "image_sha256": "c94e8dd345b55ff2c897a6d6ea4814e385c665f84a127e223029da796872c6a6",
+  "image_path": "generated/LEGACY-1537433412857144846.jpg",
+  "visual_description": "A modest, sparsely furnished interrogation room with a plain wooden table. At the table sit three people: a nervous‑looking man in casual clothing, a calm lawyer in a blazer handing him a small booklet, and an investigator in a plain shirt holding a clipboard and writing notes. Behind them on the wall hangs a large analog clock clearly showing the time, indicating the documented moment of the questioning. The room is lit by a single overhead fluorescent light that casts soft, even illumination, creating gentle shadows on the faces and the table surface. The camera is positioned at eye level, slightly off‑center to the right, framing the three figures in the foreground and the clock prominently in the background, with the table extending toward the viewer.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "clipboard, blank, empty, show, business, paper, isolated, white, design, office, sheet, template, message, space, mockup, stationery, mock, clip, mock-up, branding, brand, identity, portfolio, board, information, clipboard, clipboard, clipboard, clipboard, clipboard",
+    "source_page": "https://pixabay.com/photos/clipboard-blank-empty-show-3150730/",
+    "source_url": "https://pixabay.com/get/ga24800f0fa607f1e1cc63ffa5b56c553c1d3a3c671ed53d1a6a90e4be1261c7885fdbb4a6cc1502683dec73324ef86e85d4f8287b8fc567d7963383dec6e162a_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "BRRT",
+    "attribution_required": "false",
+    "search_query": "clipboard",
+    "image_id": "3150730"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "The model ignored the entire visual brief, providing a simple object instead of the described scene.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "c94e8dd345b55ff2c897a6d6ea4814e385c665f84a127e223029da796872c6a6"
+}
