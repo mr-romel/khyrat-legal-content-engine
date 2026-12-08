@@ -85,6 +85,19 @@ def build_strategy(service, spreadsheet_id: str) -> dict[str, object]:
                 "زاوية جديدة", "استخرج Follow-up من أفضل الموضوعات بدل إعادة المنشور نفسه",
                 json.dumps({"top_topics": top_topics}, ensure_ascii=False))
 
+    # Never present an empty intelligence dashboard when performance data has not
+    # been connected yet. These are explicitly operational baselines, not measured winners.
+    if not metrics:
+        add("HIGH", "FACEBOOK", "الجمهور العام", "خط أساس تشغيلي",
+            "سؤال قانوني من موقف يومي", "انشر سؤالًا عمليًا واحدًا مع إجابة موجزة ومصدر قانوني، ثم سجّل الوصول والتعليقات والمشاركات بعد 24 و72 ساعة",
+            "لا توجد صفوف ContentMetrics حتى الآن؛ توصية تشغيلية غير مبنية على أداء سابق")
+        add("HIGH", "LINKEDIN", "صاحب شركة / مدير", "خط أساس تشغيلي",
+            "مخاطر قرار إداري أو تعاقدي", "انشر تحليلًا مهنيًا قصيرًا يوضح المخاطر والخطوة الوقائية، ثم سجّل الانطباعات والتعليقات والنقرات بعد 24 و72 ساعة",
+            "لا توجد صفوف ContentMetrics حتى الآن؛ توصية تشغيلية غير مبنية على أداء سابق")
+        add("MEDIUM", "BOTH", "الجمهور الأساسي", "قياس الأداء",
+            "تأسيس خط أساس", "اجمع مؤشرات كل منشور بمعرّف المنصة بعد 24 و72 ساعة، ولا تصنّف موضوعًا كفائز قبل توافر عينة قابلة للمقارنة",
+            "لا توجد صفوف ContentMetrics حتى الآن؛ يلزم ربط القياس قبل ادعاء وجود محتوى فائز")
+
     # Always maintain explicit persona rows so the generator can consume them.
     persona_rows = [
         ["صاحب شركة", "FACEBOOK", "حل المشكلة قبل تحولها إلى نزاع", "شركة، عقد، مدير، شريك", "خطأ شائع أو موقف واقعي", "مشاركة أو سؤال عام", _now()],
