@@ -3,9 +3,29 @@
   "reviewed_ids": [],
   "failed_ids": [
     {
-      "id": "9164629367518477700",
-      "title": "بطلان الاستجواب في مصر: دليل عملي لتفادي الأخطاء قبل البدء",
-      "error": "All configured text AI providers failed or could not support this request. Gemini: ClientError (429) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)"
+      "id": "6049801703343349946",
+      "title": "بطلان الاستجواب في التحقيق الجنائي: الشروط والضوابط القانونية",
+      "error": "POLLINATIONS_API_KEY is missing; add it as a GitHub Actions secret."
+    },
+    {
+      "id": "7221114866399483543",
+      "title": "انتهاء خدمة الموظف العام: 3 أسباب تسبب بطلان القرار قضائياً",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry."
+    },
+    {
+      "id": "8808369649786418988",
+      "title": "إنهاء خدمة الموظف العام في مصر: 3 علامات تحذيرية قبل اتخاذ القرار",
+      "error": "POLLINATIONS_API_KEY is missing; add it as a GitHub Actions secret."
+    },
+    {
+      "id": "7022151738989555029",
+      "title": "قرارات وزارة الإسكان بشأن التراث والمشروعات: الأثر القانوني بمصر",
+      "error": "All configured text AI providers failed or could not support this request. openrouter: RuntimeError (no HTTP status)"
+    },
+    {
+      "id": "467418693542214452",
+      "title": "بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة التحقيق",
+      "error": "All configured text AI providers failed or could not support this request. "
     }
   ],
   "last_batch_success_count": 0
