@@ -107,3 +107,12 @@ URL: https://untrusted.example/fake-law
     )
     assert 'href="https://elpai.idsc.gov.eg/GeneralSearch/LegalDatabases?tab=legislation" target="_blank" rel="noopener noreferrer"' in content
     assert "untrusted.example" not in content
+
+
+def test_normalize_blogger_labels_caps_at_four_by_default():
+    from blogger_publisher import normalize_blogger_labels
+
+    labels = normalize_blogger_labels(
+        ["قانون مصر", "قانون العمل", "الفصل التعسفي", "التعويضات", "إجراءات التقاضي"]
+    )
+    assert labels == ["قانون مصر", "قانون العمل", "الفصل التعسفي", "التعويضات"]
