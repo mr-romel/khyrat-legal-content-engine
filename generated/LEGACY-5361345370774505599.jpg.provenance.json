@@ -2,24 +2,35 @@
   "topic": "بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, eye‑level view of a modest interrogation room. A plain metal table sits in the center, illuminated by soft, natural‑light‑filtered ceiling lamps that create a calm, neutral atmosphere. At the left side of the table, a uniformed police officer in a crisp shirt leans forward, extending a thin white sheet of paper toward a seated suspect—a middle‑aged man in a simple shirt—who looks attentively at the document. Across the table, a civilian‑clothed lawyer in a modest blazer rests a folded notebook on the surface, his hand poised near it, indicating readiness to advise. Behind the officer, a wall‑mounted analog clock shows the exact time, and a small calendar on the opposite wall displays the current \nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون المصري ليس مجرد أسئلة وأجوبة، بل هو إجراء جوهري محاط بضمانات قانونية صارمة، وأي إخلال بهذه الضمانات قد يؤدي إلى بطلان الاستجواب وما يترتب علي\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 5bc4eb58a6aa",
-  "prompt_sha256": "5e250c8904c515eb682cb9b7bc60f15450a39939d68d72d260ad0d85c7012a20",
-  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, eye‑level view of a modest interrogation room bathed in soft natural light from a frosted window. At a simple wooden table sits a nervous‑looking man in plain civilian clothes. To his right, a professional‑looking woman in a blazer—his appointed lawyer—leans slightly forward, her hand resting reassuringly on his forearm. Across the table, a uniformed police officer in a dark shirt holds out a neatly typed paper (the official interrogation record) toward the man, who is reaching to place his pen on the document, indicating he is about to sign. The table also holds a closed notebook, a coffee mug, and a small transparent recorder. The background shows a plain wall with a framed, unmarked clock whos\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون المصري ليس مجرد أسئلة وأجوبة، بل هو إجراء جوهري محاط بضمانات قانونية صارمة تهدف لحماية المتهم من أي ضغوط أو إجراءات باطلة، وأي إخلال به\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 25f4e15503a4",
+  "prompt_sha256": "72f9b9f3edb5d8bc547965b1150cef7fecc0dc9b705778fc73c46741a22e8ee7",
+  "image_sha256": "f865fdce3c89f5087930b1928e3c335893ef9dc082a6b0b584ae65018d2bd88d",
   "image_path": "generated/LEGACY-5361345370774505599.jpg",
-  "visual_description": "A medium‑shot, eye‑level view of a modest interrogation room. A plain metal table sits in the center, illuminated by soft, natural‑light‑filtered ceiling lamps that create a calm, neutral atmosphere. At the left side of the table, a uniformed police officer in a crisp shirt leans forward, extending a thin white sheet of paper toward a seated suspect—a middle‑aged man in a simple shirt—who looks attentively at the document. Across the table, a civilian‑clothed lawyer in a modest blazer rests a folded notebook on the surface, his hand poised near it, indicating readiness to advise. Behind the officer, a wall‑mounted analog clock shows the exact time, and a small calendar on the opposite wall displays the current month, both clearly visible. An open official logbook lies on the table, pages fanned, with a pen placed on top, suggesting precise recording of the date, time, and location. The composition centers on the exchange of the paper, highlighting the act of informing the suspect of his right to counsel while the surrounding elements (clock, calendar, logbook) subtly convey meticulous documentation. The lighting is even, with no harsh shadows, emphasizing a professional and procedurally correct setting.",
+  "visual_description": "A medium‑shot, eye‑level view of a modest interrogation room bathed in soft natural light from a frosted window. At a simple wooden table sits a nervous‑looking man in plain civilian clothes. To his right, a professional‑looking woman in a blazer—his appointed lawyer—leans slightly forward, her hand resting reassuringly on his forearm. Across the table, a uniformed police officer in a dark shirt holds out a neatly typed paper (the official interrogation record) toward the man, who is reaching to place his pen on the document, indicating he is about to sign. The table also holds a closed notebook, a coffee mug, and a small transparent recorder. The background shows a plain wall with a framed, unmarked clock whose hands are blurred, emphasizing the passage of time without displaying numbers. The composition centers on the interaction between the suspect, his lawyer, and the officer, highlighting the moment the suspect is being informed of his right to counsel and the formal documentation of the questioning. The lighting is even, with gentle shadows that keep the scene clear and realistic.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
-    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
-    "source_url": "https://pixabay.com/get/g565467e579629742050bbc1ec4615037d9ab14380186dabe0215411d109c5a7b099e5ed9d6fd4079cf6f861fe6da9d2809525a91581b84ce368ed0a6d3772a77_1280.jpg",
+    "title": "passport, united states, documentation, travel, document, identification, immigration, id, citizenship, international, identity, official, trip, american, america, emigration, destination, traveler, tourist, visa, customs, identify, immigration, immigration, immigration, immigration, immigration, citizenship, citizenship, visa",
+    "source_page": "https://pixabay.com/photos/passport-united-states-documentation-315266/",
+    "source_url": "https://pixabay.com/get/ged157f8400e756b2d2cd2adbf03ba7b868a558fc01c3274c8b748fc68c83816c420d61ceceaeca1d68cc09531f73edf649eb1bf97ac8f5cfcb1d8e1bc81ff87e_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "LUNEMax",
+    "artist": "PublicDomainPictures",
     "attribution_required": "false",
-    "search_query": "office paperwork documents",
-    "image_id": "7091494"
-  }
+    "search_query": "document",
+    "image_id": "315266"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "Topic mismatch: The generated image is of passports, not an interrogation room.",
+    "Major deviation from visual brief: None of the characters or the scene described in the brief are present.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "f865fdce3c89f5087930b1928e3c335893ef9dc082a6b0b584ae65018d2bd88d"
 }
