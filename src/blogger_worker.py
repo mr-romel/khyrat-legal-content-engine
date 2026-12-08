@@ -960,11 +960,13 @@ def main() -> int:
                 article = _fallback_article(topic, post, legal_sources)
                 title = str(article.get("title") or topic).strip()[:110]
                 content = build_article_html(title, topic, post, blogger_image_url, legal_sources, [], article=article)
+            # Keep labels topical and compact: one broad jurisdiction label plus
+            # at most three article-specific terms. Brand identity belongs in the author box,
+            # not in every label collection.
             labels = normalize_blogger_labels([
                 "قانون مصر",
-                "اسأل محمود",
                 *[str(x).strip() for x in article.get("keywords", []) if str(x).strip()],
-            ])
+            ], max_labels=4)
             print(f"Blogger labels normalized: count={len(labels)} combined_chars={len(', '.join(labels))}")
             # Idempotency guard: a previous retry may already have published this
             # title even if the Sheet/artifact commit failed. Never create another
