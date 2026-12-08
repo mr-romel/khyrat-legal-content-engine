@@ -1,0 +1,26 @@
+{
+  "topic": "كيف تتحقق من صحة الاستجواب في القضايا الجنائية؟ دليل عملي للمتهمين",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, dim‑lit interrogation room with a plain wooden desk near a frosted window. On the desk lies an open, thick police file folder showing a printed page of an investigation report – the page is filled with rows of printed lines, a boxed area for date and time, and a signature line, all without readable text. A red ballpoint pen rests across the page, its tip touching the signature line as if about to mark it. Next to the file, a leather briefcase with a subtle metal clasp and a pair of glasses lie side by side, suggesting a lawyer’s presence. A small handheld voice recorder and a brass police badge sit in the foreground. Soft natural light streams from the window, casting gentle shadows that highlight the\nLEGAL TOPIC: كيف تتحقق من صحة الاستجواب في القضايا الجنائية؟ دليل عملي للمتهمين\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القضايا الجنائية ليس مجرد دردشة أو أسئلة وأجوبة، ده إجراء جوهري بيتبني عليه مصير القضية بالكامل، وأي خلل في ضماناته بيخلي الدليل المستمد \nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4ef5ae421b6d",
+  "prompt_sha256": "2c671acd92b8953873d3031f1040553ffb12798186650e12be1d88f8fa21e750",
+  "image_sha256": "07f66a36aeebeea6bc1e56c89e5b62dd1b6b7320c78e13a6f22a7f03ef549603",
+  "image_path": "generated/LEGACY-1312808776244391444.jpg",
+  "visual_description": "A modest, dim‑lit interrogation room with a plain wooden desk near a frosted window. On the desk lies an open, thick police file folder showing a printed page of an investigation report – the page is filled with rows of printed lines, a boxed area for date and time, and a signature line, all without readable text. A red ballpoint pen rests across the page, its tip touching the signature line as if about to mark it. Next to the file, a leather briefcase with a subtle metal clasp and a pair of glasses lie side by side, suggesting a lawyer’s presence. A small handheld voice recorder and a brass police badge sit in the foreground. Soft natural light streams from the window, casting gentle shadows that highlight the document and pen. The camera is positioned at a 45‑degree elevated angle, focusing sharply on the open report and the pen while the background elements fade slightly, emphasizing the procedural details of a proper interrogation. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 8,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "The word 'POLICE' is clearly generated text on the document. The instructions explicitly state that any visible generated text (other than the permitted brand overlay) is a defect.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "07f66a36aeebeea6bc1e56c89e5b62dd1b6b7320c78e13a6f22a7f03ef549603"
+}
