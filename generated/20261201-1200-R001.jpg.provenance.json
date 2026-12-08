@@ -1,24 +1,36 @@
 {
   "topic": "انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
-  "provider": "POLLINATIONS_IMAGE_GENERATION",
-  "model": "black-forest-labs/flux.1-schnell",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A gender‑neutral office employee in their mid‑30s sits at a modest kitchen table early in the morning. Sunlight streams through a nearby window, casting soft, natural light across the scene. The person is holding an official‑looking envelope sealed with a red wax stamp; the envelope is partially opened, revealing a single sheet of paper with a header and a blurred signature line—no legible text is visible. The employee’s expression is one of shock and disbelief as they stare at the document. On the table lie a steaming coffee mug, a digital alarm clock displaying 07:00, and a torn‑off calendar page showing today’s date. The camera is positioned at eye level, slightly off‑center, framing a medium shot that captu\nLEGAL TOPIC: انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تخيل موظف عام بيصحى الصبح يلاقي قرار بإنهاء خدمته، والسبب المكتوب في القرار هو عدم الكفاءة أو الغياب، لكن الحقيقة إن الموظف ده كا\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 6944df177f8c",
-  "prompt_sha256": "19b28017cb493438a525e58b12b7c62d898971f9bf1c0bc38bc906e5aa713814",
-  "image_sha256": "0a198767c916cfb605b2169025e75e64cdf1122ed063b6c98b8295d23cc1436c",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A contemporary corporate meeting room, eye‑level medium shot. A middle‑aged HR manager stands beside a sleek glass conference table, holding an open manila folder that displays several printed performance reports and an investigation summary, the pages fanned out. A large red rubber stamp with a bold white “X” is pressed onto the top page, leaving a clear imprint. Across the table, a young employee sits, hands raised as if being given a chance to speak. Soft, diffused daylight streams through a frosted window, casting gentle shadows across the documents and highlighting the stamped report as the focal point.\nLEGAL TOPIC: انتهاء خدمة الموظف العام — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تخيل إنك مدير إدارة أو صاحب عمل، وقررت إنهاء خدمة موظف بسبب تقصيره في الشغل، لكن بعد شهور لقيت حكم قضائي بإلغاء قرارك وإلزامه بالعودة للعمل مع صرف مستحقاته كاملة، ده كابوس إداري بيحصل لما القرار يفتقر للأساس القانوني السليم، مش مجرد رغبة في التغيير، \nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 0239ae38ce21",
+  "prompt_sha256": "231be3388480ced3741a3c82c6c8687a8a1ac5d0b867ceb9c14b14d5b1a830bf",
+  "image_sha256": "cc50765a349b29ce38ad0b32341bbf8e26f53c117488f595e948841761479d2d",
   "image_path": "generated/20261201-1200-R001.jpg",
-  "visual_description": "A gender‑neutral office employee in their mid‑30s sits at a modest kitchen table early in the morning. Sunlight streams through a nearby window, casting soft, natural light across the scene. The person is holding an official‑looking envelope sealed with a red wax stamp; the envelope is partially opened, revealing a single sheet of paper with a header and a blurred signature line—no legible text is visible. The employee’s expression is one of shock and disbelief as they stare at the document. On the table lie a steaming coffee mug, a digital alarm clock displaying 07:00, and a torn‑off calendar page showing today’s date. The camera is positioned at eye level, slightly off‑center, framing a medium shot that captures the upper body of the employee, the opened envelope, and the surrounding items, with a shallow depth of field that keeps the letter sharply in focus while the background remains gently softened. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_RETRY_BUDGET_EXHAUSTED: the scene brief requires correction before another automatic generation. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A contemporary corporate meeting room, eye‑level medium shot. A middle‑aged HR manager stands beside a sleek glass conference table, holding an open manila folder that displays several printed performance reports and an investigation summary, the pages fanned out. A large red rubber stamp with a bold white “X” is pressed onto the top page, leaving a clear imprint. Across the table, a young employee sits, hands raised as if being given a chance to speak. Soft, diffused daylight streams through a frosted window, casting gentle shadows across the documents and highlighting the stamped report as the focal point.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
   "qa_decision": "PASS",
-  "source_metadata": {},
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "assistant, business, career, employee, female, folder, girl, glasses, isolated, occupation, office, people, person, portrait, secretary, woman, work, young, career, employee, employee, employee, employee, employee, folder, secretary",
+    "source_page": "https://pixabay.com/photos/assistant-business-career-employee-18993/",
+    "source_url": "https://pixabay.com/get/g922d12d0ce3a16941048f07d0079fe0404ababda1ef8beb0cb44e176b0205c9710c59557a99de673e88e56fc2b508ada_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "folder employee documents",
+    "image_id": "18993"
+  },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 5,
-  "qa_relevance_score": 5,
+  "qa_overall_score": 2,
+  "qa_relevance_score": 2,
   "qa_issues": [
+    "The generated output completely ignored the detailed environmental setting of the visual brief.",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "0a198767c916cfb605b2169025e75e64cdf1122ed063b6c98b8295d23cc1436c"
+  "qa_checked_image_sha256": "cc50765a349b29ce38ad0b32341bbf8e26f53c117488f595e948841761479d2d"
 }
