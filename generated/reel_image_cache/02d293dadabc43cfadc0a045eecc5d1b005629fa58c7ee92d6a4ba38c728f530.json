@@ -1,0 +1,48 @@
+{
+  "cache_key": "02d293dadabc43cfadc0a045eecc5d1b005629fa58c7ee92d6a4ba38c728f530",
+  "image_sha256": "f5f341086630341d08098874671f5d79e8455132b93a4a7a8620cc6cf962f53f",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 9,
+    "relevance_score": 9,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "FF"
+    ],
+    "composition_findings": [
+      "Excellent composition, well-framed for a 9:16 portrait format.",
+      "The focal subject is sharp and clear."
+    ],
+    "relevance_findings": [
+      "The image perfectly captures the essence of an evidence-documented personal item as requested.",
+      "The setting provides appropriate legal context without being distracting."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The image contains a small logo-like graphic ('FF') on the evidence bag, which is technically 'generated text' but represents a brand or stamp on an evidence bag and is not distracting nor does it constitute readable legal text.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "None",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قضية جنائية الاستجواب ليس مجرد سؤال وجواب، بل هو إجراء يهدف إلى مواجهة المتهم بالأدلة القائمة ضده، ويج",
+  "image_brief": "A close-up of a damaged personal item documented as evidence, no violence shown."
+}

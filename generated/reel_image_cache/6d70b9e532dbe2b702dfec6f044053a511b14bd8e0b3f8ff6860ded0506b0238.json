@@ -1,0 +1,48 @@
+{
+  "cache_key": "6d70b9e532dbe2b702dfec6f044053a511b14bd8e0b3f8ff6860ded0506b0238",
+  "image_sha256": "f85ca5b1fe072a240e79bd9105e3e6a3edd7efd479c87255ff4bbf7c1b280139",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 10,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "The image is composed well for a 9:16 vertical format.",
+      "The subject is clearly focused on the device.",
+      "The framing is professional and clean."
+    ],
+    "relevance_findings": [
+      "The scene accurately depicts a person interacting with digital evidence on a phone, aligning with the visual brief regarding preserving digital transaction records in a legal context.",
+      "The context effectively supports the topic of evidence in legal proceedings."
+    ],
+    "reference_findings": [
+      "No issues identified."
+    ],
+    "issues": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قضية جنائية الاستجواب ليس مجرد سؤال وجواب، بل هو إجراء يهدف إلى مواجهة المتهم بالأدلة القائمة ضده، ويج",
+  "image_brief": "A person preserving a digital transaction record on a phone, screen blurred."
+}

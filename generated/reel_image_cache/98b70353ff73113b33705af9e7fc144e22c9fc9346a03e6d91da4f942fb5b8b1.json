@@ -1,0 +1,45 @@
+{
+  "cache_key": "98b70353ff73113b33705af9e7fc144e22c9fc9346a03e6d91da4f942fb5b8b1",
+  "image_sha256": "90f5f9cedd74c650050d738905a746afa65180e8cec62629ef8a9912bb4440cd",
+  "provider": "pollinations",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 10,
+    "reference_score": 100,
+    "overall_score": 10,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "Professional, clean composition well-suited for a 9:16 portrait reel format.",
+      "The focal point (the secured bag and documentation) is centered and clearly presented."
+    ],
+    "relevance_findings": [
+      "The image directly aligns with the visual brief of a secured evidence bag and legal paperwork.",
+      "The scene effectively captures the atmosphere of a formal legal setting, relevant to the topic of interrogation protocols and evidence handling."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "الاستجواب في القانون المصري إجراء جوهري له ضوابط صارمة، وأي خروج عنها قد يؤدي لبطلان الدليل المستمد منه، وهو ما يمثل نقطة تحول في مسار أي قضية جنائية الاستجواب ليس مجرد سؤال وجواب، بل هو إجراء يهدف إلى مواجهة المتهم بالأدلة القائمة ضده، ويج",
+  "image_brief": "A secured evidence bag and incident paperwork on a modern desk."
+}
