@@ -33,3 +33,9 @@ def test_public_meta_is_used_as_secondary_confirmation(monkeypatch):
 
     monkeypatch.setattr(blogger_seo_worker.requests, "get", lambda *args, **kwargs: Response())
     assert blogger_seo_worker._read_public_meta_http("https://example.blogspot.com/post") == "وصف قانوني صحيح"
+
+
+def test_google_login_redirect_is_detected_without_touching_sheet_rows():
+    assert blogger_seo_worker._is_google_login_url("https://accounts.google.com/ServiceLogin")
+    assert blogger_seo_worker._is_google_login_url("HTTPS://ACCOUNTS.GOOGLE.COM/signin")
+    assert not blogger_seo_worker._is_google_login_url("https://www.blogger.com/blog/posts/123")
