@@ -357,7 +357,7 @@ jobs:
       cancel-in-progress: false
     name: 3c. Blogger Site Identity + Pages
     needs: blogger_seo
-    if: ${{ needs.blogger_seo.result == 'success' }}
+    if: ${{ needs.blogger_seo.result == 'success' && github.event_name != 'schedule' }}
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -390,7 +390,7 @@ jobs:
       cancel-in-progress: false
     name: 3d. Blogger Brand Identity + Description
     needs: blogger_site_setup
-    if: ${{ needs.blogger_site_setup.result == 'success' }}
+    if: ${{ needs.blogger_site_setup.result == 'success' && github.event_name != 'schedule' }}
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
