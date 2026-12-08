@@ -1,9 +1,18 @@
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import re
+import tempfile
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import urlparse
 
-from blogger_publisher import blog_id, service as blogger_service
+import requests
+from PIL import Image
+
+from blogger_publisher import blog_id, service as blogger_service, upload_blogger_image
 from blogger_worker import dedupe_blogger_topics, duplicate_blogger_hero_image_post_ids, _repair_existing_blogger_post_image
 from config import load_blogger_config
 from sheets import create_service, ensure_headers, get_values, row_to_dict, update_row
@@ -49,6 +58,158 @@ def _duplicate_title_count(posts: list[dict]) -> int:
         if key:
             counts[key] = counts.get(key, 0) + 1
     return sum(max(0, count - 1) for count in counts.values())
+
+
+_GITHUB_RAW_IMG_RE = re.compile(
+    r"""<img\\b[^>]*?\\bsrc\\s*=\\s*(['"])(https://raw\\.githubusercontent\\.com/[^'"]+)\\1""",
+    re.IGNORECASE,
+)
+
+
+def _github_raw_image_urls(content: str) -> list[str]:
+    """Return only HTTPS raw.githubusercontent.com URLs used by image src attributes."""
+    urls = []
+    seen = set()
+    for match in _GITHUB_RAW_IMG_RE.finditer(str(content or "")):
+        url = match.group(2).strip()
+        if urlparse(url).hostname != "raw.githubusercontent.com" or url in seen:
+            continue
+        seen.add(url)
+        urls.append(url)
+    return urls
+
+
+def _download_github_image_to_file(url: str, directory: Path) -> Path:
+    response = requests.get(
+        url,
+        headers={"Accept": "image/*", "User-Agent": "KhyratLegalImageMigration/1.0"},
+        timeout=(10, 60),
+        allow_redirects=True,
+    )
+    response.raise_for_status()
+    if urlparse(str(response.url or url)).hostname != "raw.githubusercontent.com":
+        raise RuntimeError("GitHub image URL redirected outside raw.githubusercontent.com.")
+    content_type = str(response.headers.get("content-type", "")).split(";", 1)[0].strip().lower()
+    if not content_type.startswith("image/") or not response.content:
+        raise RuntimeError(f"GitHub source did not return image bytes (content-type={content_type or 'missing'}).")
+    if len(response.content) > 15 * 1024 * 1024:
+        raise RuntimeError("GitHub image exceeds the 15 MB migration limit.")
+
+    digest = hashlib.sha256(response.content).hexdigest()[:20]
+    image = Image.open(BytesIO(response.content))
+    image.load()
+    if image.width < 1 or image.height < 1 or image.width * image.height > 40_000_000:
+        raise RuntimeError("GitHub image dimensions are invalid or exceed the migration safety limit.")
+    fmt = str(image.format or "").upper()
+    if fmt == "JPEG":
+        suffix = ".jpg"
+        payload = response.content
+    elif fmt == "PNG":
+        suffix = ".png"
+        payload = response.content
+    else:
+        suffix = ".png"
+        buffer = BytesIO()
+        image.convert("RGBA").save(buffer, format="PNG", optimize=True)
+        payload = buffer.getvalue()
+
+    path = directory / f"github-{digest}{suffix}"
+    path.write_bytes(payload)
+    return path
+
+
+def migrate_github_raw_images(
+    posts: list[dict],
+    svc,
+    bid: str,
+    *,
+    limit: int = 10,
+    backup_dir: str = "artifacts/blogger-image-migration",
+) -> dict[str, int]:
+    """Rehost a rotating batch of GitHub Raw article images on Blogger, with backups and read-back checks."""
+    candidates = [
+        post for post in posts
+        if str(post.get("id", "")).strip() and _github_raw_image_urls(str(post.get("content", "") or ""))
+    ]
+    if not candidates:
+        return {"posts_scanned": len(posts), "posts_migrated": 0, "images_migrated": 0, "pending_posts": 0}
+
+    max_posts = max(1, int(limit))
+    ordered = sorted(candidates, key=lambda item: str(item.get("id", "")))
+    if len(ordered) > max_posts:
+        from datetime import datetime, timezone
+        slot = int(datetime.now(timezone.utc).timestamp() // (4 * 60 * 60))
+        start = (slot * max_posts) % len(ordered)
+        ordered = ordered[start:] + ordered[:start]
+    batch = ordered[:max_posts]
+    backup_root = Path(backup_dir)
+    backup_root.mkdir(parents=True, exist_ok=True)
+    upload_cache: dict[str, str] = {}
+    migrated_posts = 0
+    migrated_images = 0
+
+    with tempfile.TemporaryDirectory(prefix="khyrat-github-image-migration-") as temp:
+        temp_dir = Path(temp)
+        for post in batch:
+            post_id = str(post.get("id", "")).strip()
+            original = str(post.get("content", "") or "")
+            urls = _github_raw_image_urls(original)
+            replacements: dict[str, str] = {}
+            try:
+                for url in urls:
+                    if url in upload_cache:
+                        replacements[url] = upload_cache[url]
+                        continue
+                    local_path = _download_github_image_to_file(url, temp_dir)
+                    hosted_url = upload_blogger_image(str(local_path))
+                    if not hosted_url.startswith("https://"):
+                        raise RuntimeError("Blogger image upload did not return an HTTPS URL.")
+                    upload_cache[url] = hosted_url
+                    replacements[url] = hosted_url
+
+                updated = original
+                for old_url, new_url in replacements.items():
+                    updated = updated.replace(old_url, new_url)
+                if updated == original:
+                    continue
+
+                backup = {
+                    "post_id": post_id,
+                    "title": str(post.get("title", "") or ""),
+                    "url": str(post.get("url", "") or ""),
+                    "original_content": original,
+                    "replacement_map": replacements,
+                }
+                backup_path = backup_root / f"post-{post_id}.json"
+                backup_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2), encoding="utf-8")
+
+                svc.posts().patch(blogId=bid, postId=post_id, body={"content": updated}).execute()
+                verified = svc.posts().get(blogId=bid, postId=post_id).execute()
+                verified_content = str(verified.get("content", "") or "")
+                if any(new_url not in verified_content or old_url in verified_content for old_url, new_url in replacements.items()):
+                    raise RuntimeError("Blogger read-back did not confirm every image URL replacement.")
+                migrated_posts += 1
+                migrated_images += len(replacements)
+                print(
+                    f"Blogger GitHub image migration verified: post={post_id}; "
+                    f"images={len(replacements)}; backup={backup_path}"
+                )
+            except Exception as exc:
+                print(f"Blogger GitHub image migration deferred: post={post_id}; error={exc}")
+
+    pending = max(0, len(candidates) - migrated_posts)
+    print(
+        "BLOGGER_GITHUB_IMAGE_MIGRATION_BATCH_COMPLETE: "
+        f"posts_scanned={len(posts)}; candidate_posts={len(candidates)}; "
+        f"posts_migrated={migrated_posts}; images_migrated={migrated_images}; "
+        f"pending_candidate_posts={pending}; batch_limit={max_posts}"
+    )
+    return {
+        "posts_scanned": len(posts),
+        "posts_migrated": migrated_posts,
+        "images_migrated": migrated_images,
+        "pending_posts": pending,
+    }
 
 
 def main() -> int:
@@ -208,11 +369,23 @@ def main() -> int:
             f"next_batch_limit={max_repairs}."
         )
 
+    # Rehost original GitHub Raw images on Blogger in a separate bounded batch.
+    # This preserves the exact image while removing the external-host dependency.
+    fresh_posts = _list_all_posts(blogger, bid)
+    migration = migrate_github_raw_images(
+        fresh_posts,
+        blogger,
+        bid,
+        limit=10,
+        backup_dir="artifacts/blogger-image-migration",
+    )
+
     print(
         "BLOGGER_ARCHIVE_CLEANUP_BATCH_COMPLETE: "
         f"deleted_duplicate_posts={deleted}; remaining_duplicate_titles={remaining}; "
         f"repaired_duplicate_hero_images={repaired}; attempted_image_repairs={attempted}; pending_image_repairs={pending_image_repairs}; "
-        f"unresolved_images={len(unresolved)}"
+        f"unresolved_images={len(unresolved)}; github_image_posts_migrated={migration['posts_migrated']}; "
+        f"github_images_migrated={migration['images_migrated']}; github_image_posts_pending={migration['pending_posts']}"
     )
     return 0
 
