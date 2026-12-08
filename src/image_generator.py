@@ -773,17 +773,22 @@ def create_legal_image(
         raise ImageGenerationError(
             f"PROVIDER_DAILY_QUOTA_CIRCUIT_OPEN: {quota_provider} is blocked for the rest of the Cairo day; skipping the request."
         )
+    auto_cloudflare_quota_fallback = False
     if provider_preference == "auto" and is_image_provider_blocked("cloudflare"):
-        # The auto path must not retry Cloudflare or its shared FLUX/Klein quota.
-        # Prefer a second generative provider before switching to stock imagery;
-        # stock search is a last resort and may not contain a matching legal scene.
-        if not is_image_provider_blocked("gemini"):
+        # Do not select a provider whose credential is absent. In particular,
+        # Pollinations must never be chosen merely because its circuit is closed.
+        auto_cloudflare_quota_fallback = True
+        pollinations_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
+        if gemini_key and not is_image_provider_blocked("gemini"):
             provider_preference = "gemini"
-        elif not is_image_provider_blocked("pollinations"):
+        elif pollinations_key and not is_image_provider_blocked("pollinations"):
             provider_preference = "pollinations"
         else:
             provider_preference = "openverse"
-        print(f"Cloudflare daily quota circuit is open; auto mode bypasses Cloudflare and starts with {provider_preference}.")
+        print(
+            "Cloudflare daily quota circuit is open; auto mode bypasses Cloudflare "
+            f"and selects the first credential-ready fallback: {provider_preference}."
+        )
     cloudflare_model = (
         CLOUDFLARE_IMAGE_MODEL_KLEIN
         if provider_preference == "cloudflare_klein"
@@ -875,8 +880,26 @@ def create_legal_image(
                 time.sleep(delay)
 
     if provider_preference == "openverse":
-        image_bytes, source_metadata = _generate_with_openverse()
-        provider = "OPENVERSE_SCENE_STOCK"
+        try:
+            image_bytes, source_metadata = _generate_with_openverse()
+            provider = "OPENVERSE_SCENE_STOCK"
+        except Exception as openverse_error:
+            if not auto_cloudflare_quota_fallback:
+                raise
+            print(f"Openverse scene search found no acceptable match; trying Wikimedia Commons: {openverse_error}")
+            try:
+                image_bytes, source_metadata = _generate_with_wikimedia()
+                provider = "WIKIMEDIA_COMMONS_SCENE"
+            except Exception as wikimedia_error:
+                print(f"Wikimedia Commons scene search failed; trying Pixabay: {wikimedia_error}")
+                try:
+                    image_bytes = _generate_with_pixabay()
+                    provider = "PIXABAY_SCENE_STOCK"
+                except Exception as pixabay_error:
+                    raise ImageGenerationError(
+                        "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. "
+                        f"Openverse={openverse_error}; Wikimedia={wikimedia_error}; Pixabay={pixabay_error}"
+                    ) from pixabay_error
     elif provider_preference == "wikimedia":
         image_bytes, source_metadata = _generate_with_wikimedia()
         provider = "WIKIMEDIA_COMMONS_SCENE"
