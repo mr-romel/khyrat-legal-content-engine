@@ -61,7 +61,7 @@ def _duplicate_title_count(posts: list[dict]) -> int:
 
 
 _GITHUB_RAW_IMG_RE = re.compile(
-    r"""<img\\b[^>]*?\\bsrc\\s*=\\s*(['"])(https://raw\\.githubusercontent\\.com/[^'"]+)\\1""",
+    r"""<img\b[^>]*?\bsrc\s*=\s*(['"])(https://raw\.githubusercontent\.com/[^'"]+)\1""",
     re.IGNORECASE,
 )
 
