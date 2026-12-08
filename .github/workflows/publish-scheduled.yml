@@ -421,8 +421,8 @@ jobs:
           GOOGLE_SHEET_URL: ${{ secrets.GOOGLE_SHEET_URL }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           BLOGGER_UI_STORAGE_STATE_B64: ${{ secrets.BLOGGER_UI_STORAGE_STATE_B64 }}
-          BLOGGER_SITE_TITLE: "اسأل محمود - مستشار قانوني للشركات"
-          BLOGGER_SITE_DESCRIPTION: "محتوى قانوني عملي للشركات وأصحاب الأعمال والإدارة والموارد البشرية حول العقود والعمل والشركات والمنازعات والإجراءات القانونية في مصر."
+          BLOGGER_SITE_TITLE: "اسأل محمود | محمود خيرت رجب — محامٍ ومستشار قانوني في مصر"
+          BLOGGER_SITE_DESCRIPTION: "منصة اسأل محمود للمحتوى القانوني العملي في مصر، بإشراف محمود خيرت رجب، محامٍ ومستشار قانوني. شروحات موثقة في القانون المدني والجنائي والإداري والعمل والأسرة والشركات والعقود والإجراءات."
         run: PYTHONPATH=src python src/blogger_identity_worker.py
       - name: Upload Blogger UI diagnostics
         if: ${{ always() }}
