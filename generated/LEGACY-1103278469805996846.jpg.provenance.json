@@ -1,0 +1,24 @@
+{
+  "topic": "بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية",
+  "provider": "POLLINATIONS_IMAGE_GENERATION",
+  "model": "black-forest-labs/flux.1-schnell",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s civil servant sits at a modest office desk, holding an open multi‑page file. Spread on the desk is a single sheet of paper titled “Termination Decision”; the section where reasons should be written is blank, and a red ballpoint pen hovers just above the empty line, suggesting the lack of factual justification. Behind the employee, a wooden wall‑mounted filing cabinet is open, its drawers revealing several personnel folders with their tabs slightly ajar, hinting at missing supporting documents. The employee’s expression is thoughtful, hand poised to add notes. Soft, even overhead office lighting illuminates the scene. The camera is positioned at eye level, framing the desk and the document as the centr\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء قانوني دقيق يخضع لرقابة القضاء الإداري، وأي خلل في أركانه قد يؤدي إلى بطلانه بالكامل. في الممارسة ال\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: aa23b809b59d",
+  "prompt_sha256": "eea166187948f183d23c5ea00c6565466814e05164b0a7ea221db4ffb6e41279",
+  "image_sha256": "bf06e1576d09b06b6439089d02c34095063ff3e909acc77aac9f2363c121283e",
+  "image_path": "generated/LEGACY-1103278469805996846.jpg",
+  "visual_description": "A mid‑30s civil servant sits at a modest office desk, holding an open multi‑page file. Spread on the desk is a single sheet of paper titled “Termination Decision”; the section where reasons should be written is blank, and a red ballpoint pen hovers just above the empty line, suggesting the lack of factual justification. Behind the employee, a wooden wall‑mounted filing cabinet is open, its drawers revealing several personnel folders with their tabs slightly ajar, hinting at missing supporting documents. The employee’s expression is thoughtful, hand poised to add notes. Soft, even overhead office lighting illuminates the scene. The camera is positioned at eye level, framing the desk and the document as the central focus. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "bf06e1576d09b06b6439089d02c34095063ff3e909acc77aac9f2363c121283e"
+}
