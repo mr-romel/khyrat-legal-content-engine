@@ -438,3 +438,63 @@ def test_pixabay_selects_only_metadata_matched_image_and_records_provenance(monk
     assert len(calls) == 2
     assert calls[0][1]["params"]["q"] == provenance["source_metadata"]["search_query"]
     assert calls[1][0] == "https://images.example/office-documents.jpg"
+
+
+def test_auto_mode_skips_pollinations_without_key_and_uses_open_license_fallback(monkeypatch, tmp_path):
+    import json
+    import free_media
+
+    monkeypatch.setenv("KHYRAT_IMAGE_PROVIDER_STATE_PATH", str(tmp_path / "provider-state.json"))
+    monkeypatch.delenv("POLLINATIONS_API_KEY", raising=False)
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
+    monkeypatch.setattr(
+        image_generator,
+        "is_image_provider_blocked",
+        lambda provider: provider in {"cloudflare", "gemini"},
+    )
+
+    def no_openverse_match(terms, output_dir, per_term=5):
+        return []
+
+    monkeypatch.setattr(free_media, "fetch_openverse_images", no_openverse_match)
+
+    class WikimediaResponse(FakeResponse):
+        def json(self):
+            return {
+                "query": {"pages": {"123": {"title": "File:Water treatment plant.jpg", "imageinfo": [{
+                    "thumburl": "https://upload.wikimedia.org/example-thumb.jpg",
+                    "url": "https://upload.wikimedia.org/example-full.jpg",
+                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Water_treatment_plant.jpg",
+                    "extmetadata": {
+                        "LicenseShortName": {"value": "Public domain"},
+                        "LicenseUrl": {"value": "https://creativecommons.org/publicdomain/zero/1.0/"},
+                        "Artist": {"value": "Public domain"},
+                    },
+                }]}}}
+            }
+
+    class ImageResponse(FakeResponse):
+        content = _valid_image_bytes()
+        headers = {"content-type": "image/jpeg"}
+
+    def fake_get(url, **kwargs):
+        if "commons.wikimedia.org/w/api.php" in url:
+            return WikimediaResponse()
+        return ImageResponse()
+
+    monkeypatch.setattr(image_generator.requests, "get", fake_get)
+    monkeypatch.setattr(image_generator, "brand_published_image", lambda path: path)
+
+    output = tmp_path / "auto-fallback.jpg"
+    image_generator.create_legal_image(
+        topic="المرفق العام الاقتصادي",
+        image_brief="A modern municipal water treatment plant with tanks and pipes.",
+        visual_description="A modern municipal water treatment plant with tanks and pipes.",
+        post_context="The post explains a public water utility.",
+        output_path=str(output),
+        provider="auto",
+    )
+
+    provenance = json.loads((tmp_path / "auto-fallback.jpg.provenance.json").read_text(encoding="utf-8"))
+    assert provenance["provider"] == "WIKIMEDIA_COMMONS_SCENE"
+    assert provenance["source_metadata"]["license"] == "Public domain"
