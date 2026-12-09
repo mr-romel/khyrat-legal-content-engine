@@ -2,35 +2,24 @@
   "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, sparsely furnished interrogation room with a plain wooden table. At the table sit three people: a nervous‑looking man in casual clothing, a calm lawyer in a blazer handing him a small booklet, and an investigator in a plain shirt holding a clipboard and writing notes. Behind them on the wall hangs a large analog clock clearly showing the time, indicating the documented moment of the questioning. The room is lit by a single overhead fluorescent light that casts soft, even illumination, creating gentle shadows on the faces and the table surface. The camera is positioned at eye level, slightly off‑center to the right, framing the three figures in the foreground and the clock prominently in the background\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: محضر التحقيق مش مجرد ورقة بتثبت أقوال، ده هو الأساس اللي بتبني عليه النيابة أو جهة التحقيق قناعتها، وأي خلل في إجراءات الاستجواب ممكن يخلي المحضر كله مهدد بال\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 36fc984e7c08",
-  "prompt_sha256": "79a777b13f0740c711c07f2afaded84300d78207ff2173194d395cd725c6b503",
-  "image_sha256": "c94e8dd345b55ff2c897a6d6ea4814e385c665f84a127e223029da796872c6a6",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A medium‑shot, eye‑level view inside a modest police interrogation room. A simple metal folding table dominates the center. On the left side of the table sits a nervous‑looking man in a plain shirt, his hands resting on the tabletop. Directly opposite him, a uniformed police officer in a dark shirt leans forward, holding an open notebook in one hand and a closed file folder capped with a red wax seal in the other. Above the door on the wall hangs a minimalist analog clock – a plain white face with only hour and minute hands, no numerals – its hands positioned at roughly ten past ten, emphasizing precise timing. Soft daylight filters through partially drawn blinds on a small window, casting gentle diagonal shado\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: محضر الاستجواب هو العمود الفقري لأي قضية جنائية، وأي خلل في إجراءاته ممكن يقلب موازين القضية بالكامل ويؤدي لبطلان الدليل المستمد منه، فمش أي سؤال للمتهم في محضر ا\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 23d6ff901b76",
+  "prompt_sha256": "11abafaa228b493634a9bf38bcbedf46ec20b921251ff70c9b5f02366f212cc2",
+  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
   "image_path": "generated/LEGACY-1537433412857144846.jpg",
-  "visual_description": "A modest, sparsely furnished interrogation room with a plain wooden table. At the table sit three people: a nervous‑looking man in casual clothing, a calm lawyer in a blazer handing him a small booklet, and an investigator in a plain shirt holding a clipboard and writing notes. Behind them on the wall hangs a large analog clock clearly showing the time, indicating the documented moment of the questioning. The room is lit by a single overhead fluorescent light that casts soft, even illumination, creating gentle shadows on the faces and the table surface. The camera is positioned at eye level, slightly off‑center to the right, framing the three figures in the foreground and the clock prominently in the background, with the table extending toward the viewer.",
+  "visual_description": "A medium‑shot, eye‑level view inside a modest police interrogation room. A simple metal folding table dominates the center. On the left side of the table sits a nervous‑looking man in a plain shirt, his hands resting on the tabletop. Directly opposite him, a uniformed police officer in a dark shirt leans forward, holding an open notebook in one hand and a closed file folder capped with a red wax seal in the other. Above the door on the wall hangs a minimalist analog clock – a plain white face with only hour and minute hands, no numerals – its hands positioned at roughly ten past ten, emphasizing precise timing. Soft daylight filters through partially drawn blinds on a small window, casting gentle diagonal shadows across the floor. The room is illuminated by a single overhead fluorescent panel, providing a neutral, cool light that highlights the interaction while keeping the background uncluttered. The composition centers on the suspect and the officer, with the clock and sealed file clearly visible in the background to suggest careful documentation and procedural safeguards. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: The model ignored the entire visual brief, providing a simple object instead of the described scene. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. | Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
+  "qa_decision": "PENDING",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "clipboard, blank, empty, show, business, paper, isolated, white, design, office, sheet, template, message, space, mockup, stationery, mock, clip, mock-up, branding, brand, identity, portfolio, board, information, clipboard, clipboard, clipboard, clipboard, clipboard",
-    "source_page": "https://pixabay.com/photos/clipboard-blank-empty-show-3150730/",
-    "source_url": "https://pixabay.com/get/ga24800f0fa607f1e1cc63ffa5b56c553c1d3a3c671ed53d1a6a90e4be1261c7885fdbb4a6cc1502683dec73324ef86e85d4f8287b8fc567d7963383dec6e162a_1280.jpg",
+    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
+    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
+    "source_url": "https://pixabay.com/get/g4f90e1dc4cf247e0a751bfbbd60b3f80a472901215fbca4e1a3dadf4c50b8a498ca86ed167b3441ab70ed6de9040afc6aa955f0e7604a4679dc215bbe3260ce2_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "BRRT",
+    "artist": "LUNEMax",
     "attribution_required": "false",
-    "search_query": "clipboard",
-    "image_id": "3150730"
-  },
-  "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
-  "qa_issues": [
-    "The model ignored the entire visual brief, providing a simple object instead of the described scene.",
-    "Composition advisory below 55.",
-    "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
-  ],
-  "qa_checked_image_sha256": "c94e8dd345b55ff2c897a6d6ea4814e385c665f84a127e223029da796872c6a6"
+    "search_query": "office paperwork documents",
+    "image_id": "7091494"
+  }
 }
