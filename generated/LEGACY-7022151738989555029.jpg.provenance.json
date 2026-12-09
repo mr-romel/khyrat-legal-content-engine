@@ -1,0 +1,38 @@
+{
+  "topic": "قرارات وزارة الإسكان بشأن التراث والمشروعات: الأثر القانوني بمصر",
+  "provider": "WIKIMEDIA_COMMONS_SCENE",
+  "model": "wikimedia-commons-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑day street scene in a historic neighborhood. An older stone townhouse with a small metal plaque indicating “heritage building” sits on the left side of the frame. In front of the house, a middle‑aged professional in a modest business‑casual outfit stands beside a wooden bench, holding an open folder that reveals a few thick, cream‑colored papers topped with a red‑ink stamp (no legible text). The person is looking down at the papers while glancing toward the façade, as if checking the building’s legal status before any work. A tablet rests on the bench, its screen glowing faintly, showing a simplified map with a highlighted zone around the house (the map itself is abstract, without readable labels). The ca\nLEGAL TOPIC: قرارات وزارة الإسكان بشأن التراث والمشروعات: الأثر القانوني بمصر\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرارات وزارة الإسكان المتعلقة بالمشروعات ذات الطبيعة التراثية أو المناطق ذات الطابع الخاص بتفرض قيوداً محددة على أعمال البناء والترميم، ود\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: ab7cc49ffce9",
+  "prompt_sha256": "ae0acc0250f09d5ae237cbbe43edd858fc821d89a2e8ed039a1c63ae037d05b1",
+  "image_sha256": "03324c69440c11fdc540c289d6f315c5820ef8d97ac86093d210cd5187160f13",
+  "image_path": "generated/LEGACY-7022151738989555029.jpg",
+  "visual_description": "A mid‑day street scene in a historic neighborhood. An older stone townhouse with a small metal plaque indicating “heritage building” sits on the left side of the frame. In front of the house, a middle‑aged professional in a modest business‑casual outfit stands beside a wooden bench, holding an open folder that reveals a few thick, cream‑colored papers topped with a red‑ink stamp (no legible text). The person is looking down at the papers while glancing toward the façade, as if checking the building’s legal status before any work. A tablet rests on the bench, its screen glowing faintly, showing a simplified map with a highlighted zone around the house (the map itself is abstract, without readable labels). The camera is positioned at eye level, slightly angled to capture both the heritage plaque on the building and the person’s focused posture. Soft natural light from the side casts gentle shadows, highlighting the texture of the stone walls and the crisp edges of the documents. The composition is a single, clean shot that emphasizes the careful review of heritage‑related construction restrictions. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Wikimedia Commons",
+    "title": "File:Chestnut Street, Betts-Longworth Historic District, Cincinnati, OH (28226541278).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chestnut_Street,_Betts-Longworth_Historic_District,_Cincinnati,_OH_(28226541278).jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Chestnut_Street%2C_Betts-Longworth_Historic_District%2C_Cincinnati%2C_OH_%2828226541278%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "artist": "Warren LeMay from Cincinnati, OH, United States",
+    "attribution_required": "false",
+    "search_query": "mid day street in historic neighborhood"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 2,
+  "qa_issues": [
+    "Missing human subject",
+    "Missing all primary props",
+    "Scene does not match the described visual brief",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "03324c69440c11fdc540c289d6f315c5820ef8d97ac86093d210cd5187160f13"
+}
