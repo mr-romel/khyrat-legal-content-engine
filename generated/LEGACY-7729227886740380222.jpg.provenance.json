@@ -1,0 +1,35 @@
+{
+  "topic": "بطلان الاستجواب في مصر: قائمة تدقيق قبل أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, sparsely furnished interview room with plain walls and a single overhead fluorescent light casting even, neutral illumination. At a simple metal table sit three figures: on the left, a uniformed police officer (the authorized interrogator) reaches across the table to hand a blank sheet of paper to the person opposite him; in the center, a civilian suspect accepts the paper, his posture attentive but calm; on the right, a lawyer in a plain business suit stands beside the suspect, holding an open folder. Scattered on the table is a small notebook with a pen poised over a fresh entry and a clipboard with a visible but unreadable line of dated notes, representing the official record of time, place, and ci\nLEGAL TOPIC: بطلان الاستجواب في مصر: قائمة تدقيق قبل أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون المصري مش مجرد دردشة أو أسئلة بتتوجه للمتهم، ده إجراء جوهري بيحكمه القانون بضمانات دقيقة عشان يضمن سلامة الدليل اللي بيطلع منه، وأي خروج عن الض\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: dcf6a895074c",
+  "prompt_sha256": "35741ba16cad2c35bad9d24fc07b87a952f12d9104887508b6946b3314778c26",
+  "image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b",
+  "image_path": "generated/LEGACY-7729227886740380222.jpg",
+  "visual_description": "A modest, sparsely furnished interview room with plain walls and a single overhead fluorescent light casting even, neutral illumination. At a simple metal table sit three figures: on the left, a uniformed police officer (the authorized interrogator) reaches across the table to hand a blank sheet of paper to the person opposite him; in the center, a civilian suspect accepts the paper, his posture attentive but calm; on the right, a lawyer in a plain business suit stands beside the suspect, holding an open folder. Scattered on the table is a small notebook with a pen poised over a fresh entry and a clipboard with a visible but unreadable line of dated notes, representing the official record of time, place, and circumstances. The camera is positioned at eye‑level, slightly off‑center to capture all three participants and the paperwork in a single frame, with the soft, diffused light highlighting the textures of the paper and the faces without casting harsh shadows.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "REGENERATE",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "clerk, business, business woman, busy, corporate, expression, female, office, overwhelmed, overworked, paperwork, person, professional, stack, stress, tired, woman, work, worker, people, clerk, business woman, overwhelmed, overwhelmed, overworked, paperwork, paperwork, paperwork, paperwork, stress, stress, stress, tired, tired, tired, tired, tired, worker",
+    "source_page": "https://pixabay.com/photos/clerk-business-business-woman-busy-18915/",
+    "source_url": "https://pixabay.com/get/g48604bc7355bdacd83c9b20d85ea5c37d99cf56a06953da7bd46a36f541b0de756fe6e3adf5bce7b773d145bd7086a0a_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "interview business folder clipboard paperwork",
+    "image_id": "18915"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "The main subject and action are entirely unrelated to the provided visual brief.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b"
+}
