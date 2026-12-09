@@ -13,7 +13,7 @@ MAX_RESULTS=8
 MAX_SOURCE_CHARS=250000
 COURT=("cc.gov.eg","www.cc.gov.eg","sccourt.gov.eg","www.sccourt.gov.eg")
 ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
-OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
+OFFICIAL_GOVERNMENT=("gov.eg","aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
 OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg")
 SECONDARY_LAWS=("manshurat.org","www.manshurat.org","lawhub.info","www.lawhub.info")
 PUBLIC_SOCIAL=("facebook.com","fb.watch","instagram.com","linkedin.com","x.com","twitter.com","youtube.com","youtu.be","t.me","telegram.me")
@@ -548,7 +548,7 @@ def has_verified_legal_source(packet: str) -> bool:
     """
     text = str(packet or "").split("EXISTING SHEET LEGAL SOURCES:", 1)[0]
     blocks = re.split(r"(?m)^SOURCE\s+\d+\s*$", text)
-    allowed_types = {"current_legislation_source", "judgment_or_principle", "official_government_source", "secondary_legislation_reference", "public_social_context_source", "secondary_public_context_source"}
+    allowed_types = {"current_legislation_source", "judgment_or_principle", "official_government_source"}
     for block in blocks[1:]:
         match = re.search(r"(?m)^URL:\s*(https://\S+)", block)
         source_type = re.search(r"(?m)^Type:\s*(\S+)", block)
@@ -664,7 +664,7 @@ def research_legal_topic(topic, existing=""):
         title_match = re.search(r"(?m)^Title:\s*(.+)$", block)
         cached_url = url_match.group(1).rstrip(").,;") if url_match else ""
         cached_title = title_match.group(1).strip() if title_match else ""
-        if cached_url and _public_url_allowed(cached_url) and cached_url not in seen:
+        if cached_url and _allowed(cached_url) and cached_url not in seen:
             seen.add(cached_url)
             candidates.append({"url": cached_url, "title": cached_title or "Previously verified legal source — revalidation required"})
 
@@ -764,6 +764,25 @@ def research_legal_topic(topic, existing=""):
                 "قانون الخدمة المدنية رقم 81 لسنة 2016 — النص الكامل والمواد المنظمة للتعيين",
             ),
         ])
+    if any(term in normalized_for_seeds for term in ("التراث", "الاسكان", "الاسكان", "المشروعات")):
+        seed_urls.extend([
+            (
+                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/121408/WQ37_20260215_3552.pdf?isAllowed=y&sequence=2",
+                "الوقائع المصرية — قرار وزارة الإسكان رقم 59 لسنة 2026 بشأن قيد عقارات بسجلات التراث المعماري",
+            ),
+            (
+                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/100623/WQ133_20250618_8541.pdf?isAllowed=y&sequence=2",
+                "الوقائع المصرية — قرار وزارة الإسكان رقم 560 لسنة 2025 بشأن التراث المعماري",
+            ),
+            (
+                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/104793/WQ150_20250710_9651.pdf?isAllowed=y&sequence=2",
+                "الوقائع المصرية — قرار وزارة الإسكان رقم 518 لسنة 2025 بشأن التراث المعماري",
+            ),
+            (
+                "https://mhuc.gov.eg/",
+                "وزارة الإسكان والمرافق والمجتمعات العمرانية — الموقع الرسمي",
+            ),
+        ])
     if any(term in normalized_for_seeds for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
         seed_urls.extend([
             (
@@ -810,7 +829,7 @@ def research_legal_topic(topic, existing=""):
             url = str(item.get("url", "")).strip()
             if not url or url in seen:
                 continue
-            if not _public_url_allowed(url):
+            if not _allowed(url):
                 rejected_domain_count += 1
                 continue
             seen.add(url)
