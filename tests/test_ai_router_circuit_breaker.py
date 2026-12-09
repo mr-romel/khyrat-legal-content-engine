@@ -24,7 +24,7 @@ def test_transient_provider_failures_are_not_retried_repeatedly_in_same_worker(m
 
     def fail_alternate(provider, *args, **kwargs):
         calls.append(provider)
-        raise RuntimeError(f"{provider} unavailable")
+        raise RuntimeError(f"{provider} HTTP 503 unavailable")
 
     monkeypatch.setattr(router, "_generate_gemini", fail_gemini)
     monkeypatch.setattr(router, "_generate_openai_compatible", fail_alternate)
@@ -48,3 +48,31 @@ def test_transient_provider_failures_are_not_retried_repeatedly_in_same_worker(m
         raise AssertionError("Expected the unavailable circuits to remain open")
 
     assert calls == ["gemini", "groq", "openrouter", "meta"]
+
+def test_payload_too_large_does_not_disable_provider_for_later_tasks(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("MODEL_API_KEY", raising=False)
+    monkeypatch.setattr(ai_router, "_UNAVAILABLE_ALTERNATES", set())
+    router = ai_router.RoutedClient()
+    calls = []
+
+    def payload_sensitive(provider, prompt, model, config):
+        calls.append(provider)
+        if len(calls) == 1:
+            raise RuntimeError("groq HTTP 413: request entity too large")
+        return "smaller later task succeeded"
+
+    monkeypatch.setattr(router, "_generate_openai_compatible", payload_sensitive)
+    try:
+        router.generate("very large prompt", model="test-model")
+    except RuntimeError as exc:
+        assert "All configured text AI providers failed" in str(exc)
+    else:
+        raise AssertionError("The first oversized request should fail.")
+
+    assert "groq" not in ai_router._UNAVAILABLE_ALTERNATES
+    assert router.generate("short prompt", model="test-model") == "smaller later task succeeded"
+    assert calls == ["groq", "groq"]
+
