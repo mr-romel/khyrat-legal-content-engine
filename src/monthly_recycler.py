@@ -54,11 +54,12 @@ def _migrate_future_slots(service, spreadsheet_id, sheet_name, values, current, 
         entries.sort(key=lambda item: item[0])
         keeper_number, keeper = entries[0]
         old_time = keeper.get("ساعة النشر", "").strip()
-        if old_time != target_time:
-            notes = keeper.get("ملاحظات", "")
+        notes = keeper.get("ملاحظات", "")
+        month_marker = f"{RECYCLE_MARKER}:{publish_date[:7]}"
+        if old_time != target_time or month_marker not in notes:
             update_row(service, spreadsheet_id, sheet_name, keeper_number, {
                 "ساعة النشر": target_time,
-                "ملاحظات": f"{notes} | تم توحيد موعد النشر اليومي إلى {target_time} بتوقيت القاهرة.",
+                "ملاحظات": f"{notes} | {month_marker} | تم توحيد موعد النشر اليومي إلى {target_time} بتوقيت القاهرة.",
             })
             changed += 1
         for row_number, row in entries[1:]:
