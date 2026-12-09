@@ -556,7 +556,7 @@ def has_verified_legal_source(packet: str) -> bool:
         title = re.search(r"(?m)^Title:\s*\S", block)
         if (
             match and source_type and source_type.group(1) in allowed_types
-            and evidence and title and _public_url_allowed(match.group(1).rstrip(").,;"))
+            and evidence and title and _allowed(match.group(1).rstrip(").,;"))
         ):
             return True
     return False
