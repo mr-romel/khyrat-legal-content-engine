@@ -397,6 +397,7 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         ("انهاء خدم", ("public employee dismissal", "employment termination", "government office")),
         ("موظف عام", ("public employee", "civil service")),
         ("امتناع الادارة", ("administrative refusal", "government office")),
+        ("المرفق العام", ("public utility", "water treatment")),
         ("التراث", ("heritage building", "historic building preservation")),
         ("الاسكان", ("housing project", "urban planning")),
         ("عقد", ("contract agreement", "signed documents")),
@@ -723,7 +724,7 @@ def create_legal_image(
 
         from free_media import _meaningful_scene_tokens, _scene_metadata_matches_query
 
-        queries = list(dict.fromkeys([_stock_scene_search_query(topic, image_brief, visual_description, post_context), *_pixabay_scene_queries(topic, visual_description)]))
+        queries = list(dict.fromkeys([*_pixabay_scene_queries(topic, visual_description), _stock_scene_search_query(topic, image_brief, visual_description, post_context)]))
         selected_hit = None
         selected_query = ""
         for query in queries:
