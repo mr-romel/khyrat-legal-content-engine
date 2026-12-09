@@ -3,14 +3,44 @@
   "reviewed_ids": [],
   "failed_ids": [
     {
+      "id": "6984371391947571799",
+      "title": "بطلان الاستجواب في التحقيق الجنائي بمصر: 4 ضوابط لحماية المتهم",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: interrogation police interview criminal investigation evidence confession بطلان الاستجواب; Wikimedia=Wikimedia Commons returned no scene matches for: interrogation police interview criminal investigation evidence confession بطلان الاستجواب; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-09T11:44:30.174698+00:00",
+      "next_retry_at": "2026-12-09T17:44:30.174698+00:00"
+    },
+    {
+      "id": "3445574816889227517",
+      "title": "بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب أمام القضاء الإداري",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: public employee dismissal employment termination government office بطلان قرار انهاء خدمة الموظف; Wikimedia=Wikimedia Commons returned no scene matches for: public employee dismissal employment termination government office بطلان قرار انهاء خدمة الموظف; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-09T11:45:32.334439+00:00",
+      "next_retry_at": "2026-12-09T17:45:32.334439+00:00"
+    },
+    {
+      "id": "2295684371212676152",
+      "title": "بطلان الاستجواب في القانون المصري: الضوابط الإجرائية وأثر الإكراه على الاعتراف",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: interrogation police interview criminal investigation evidence confession بطلان الاستجواب; Wikimedia=Wikimedia Commons returned no scene matches for: interrogation police interview criminal investigation evidence confession بطلان الاستجواب; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-09T11:47:06.830632+00:00",
+      "next_retry_at": "2026-12-09T17:47:06.830632+00:00"
+    },
+    {
       "id": "4414362641579226449",
       "title": "3 ثغرات قانونية تبطل قرار انتهاء خدمة الموظف العام بمصر",
-      "error": "All configured text AI providers failed or could not support this request. openrouter: RuntimeError (no HTTP status)"
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: criminal investigation evidence public employee dismissal employment termination; Wikimedia=Wikimedia Commons returned no scene matches for: criminal investigation evidence public employee dismissal employment termination; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-09T11:48:21.088804+00:00",
+      "next_retry_at": "2026-12-09T17:48:21.088804+00:00"
     },
     {
       "id": "1430263310853639176",
       "title": "بطلان الاستجواب في القانون المصري: ضوابط صحة التحقيق الجنائي",
-      "error": "All configured text AI providers failed or could not support this request. "
+      "error": "All configured text AI providers failed or could not support this request. openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-09T11:51:16.453988+00:00",
+      "next_retry_at": "2026-12-09T17:51:16.453988+00:00"
     }
   ],
   "last_batch_success_count": 0,
