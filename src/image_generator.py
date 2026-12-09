@@ -386,6 +386,8 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
     normalized = combined.casefold().replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
     translations = []
     translation_map = (
+        ("ابتزاز", ("cyber extortion", "online blackmail", "threatening message", "smartphone")),
+        ("رسالة تهديد", ("threatening message", "smartphone")),
         ("استجواب", ("interrogation", "police interview")),
         ("تحقيق", ("criminal investigation", "evidence")),
         ("اعتراف", ("confession",)),
@@ -724,7 +726,7 @@ def create_legal_image(
 
         from free_media import _meaningful_scene_tokens, _scene_metadata_matches_query
 
-        queries = list(dict.fromkeys([*_pixabay_scene_queries(topic, visual_description), _stock_scene_search_query(topic, image_brief, visual_description, post_context)]))
+        queries = list(dict.fromkeys([_stock_scene_search_query(topic, image_brief, visual_description, post_context), *_pixabay_scene_queries(topic, visual_description)]))
         selected_hit = None
         selected_query = ""
         for query in queries:
