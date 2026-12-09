@@ -435,9 +435,9 @@ def test_pixabay_selects_only_metadata_matched_image_and_records_provenance(monk
     assert provenance["source_metadata"]["image_id"] == "22"
     assert provenance["source_metadata"]["source_page"] == "https://pixabay.com/photos/office-documents-22/"
     assert provenance["source_metadata"]["search_query"] == "government office paperwork documents desk folder"
-    assert len(calls) == 2
-    assert calls[0][1]["params"]["q"] == provenance["source_metadata"]["search_query"]
-    assert calls[1][0] == "https://images.example/office-documents.jpg"
+    assert len(calls) == 3
+    assert calls[1][1]["params"]["q"] == provenance["source_metadata"]["search_query"]
+    assert calls[2][0] == "https://images.example/office-documents.jpg"
 
 
 def test_auto_mode_skips_pollinations_without_key_and_uses_open_license_fallback(monkeypatch, tmp_path):
@@ -523,4 +523,16 @@ def test_stock_scene_search_query_translates_public_employee_termination_topic()
     )
     assert "public employee dismissal" in query
     assert "government office" in query
+
+def test_stock_scene_search_query_maps_cyber_extortion_to_specific_visual_terms():
+    query = image_generator._stock_scene_search_query(
+        "الابتزاز الإلكتروني",
+        "A close-up smartphone receiving a threatening private message.",
+        "Smartphone with a private threatening message; the screen content is blurred.",
+        "The post explains cyber extortion and preserving digital evidence.",
+    )
+    assert "cyber extortion" in query
+    assert "online blackmail" in query
+    assert "threatening message" in query
+    assert "smartphone" in query
 
