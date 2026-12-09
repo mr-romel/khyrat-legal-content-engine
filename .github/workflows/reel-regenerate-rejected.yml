@@ -147,7 +147,7 @@ jobs:
                       or last_error.startswith("REEL_STAGE image_pack_incomplete")
                       or last_error.startswith("REEL_STAGE topic_specific_scene_plan_incomplete")
                   )
-                  and retry_count < 4
+                  and retry_count < 5
               )
               # Topic mismatch is a source-integrity failure, not an image-provider outage.
               # It is retried only after the corrected classifier has been deployed.
