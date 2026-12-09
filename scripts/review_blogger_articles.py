@@ -104,7 +104,8 @@ def main() -> int:
         print("All live posts are marked reviewed.")
         return 0
 
-    from image_generator import create_legal_image
+    from image_generator import assert_image_not_duplicate, create_legal_image
+    from image_qa import qa_image, summarize_qa
     succeeded = 0
     failures = []
     for summary in pending[:max_posts]:
@@ -147,18 +148,34 @@ def main() -> int:
             image_key = hashlib.sha256((post_id + "|" + title + "|" + scene).encode("utf-8")).hexdigest()[:14]
             image_path = OUTPUT_DIR / f"{image_key}.jpg"
             image_path.parent.mkdir(parents=True, exist_ok=True)
+            image_brief = f"{title}. Create a realistic editorial photograph directly depicting this subject: {scene}"
+            visual_description = f"{title}. {scene}"
             create_legal_image(
                 topic=title,
-                image_brief="Unique article-specific editorial photograph. Scene: " + scene,
-                visual_description="A realistic contemporary scene showing this specific situation: " + scene,
+                image_brief=image_brief,
+                visual_description=visual_description,
                 post_context=(title + "\n" + str(article.get("lead", "")) + "\n" + scene)[:1800],
                 output_path=str(image_path),
                 api_key=api_key,
                 cloudflare_account_id=os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip(),
                 cloudflare_api_token=os.getenv("CLOUDFLARE_API_TOKEN", "").strip(),
             )
-            if not image_path.is_file() or image_path.stat().st_size < 1000:
-                raise RuntimeError("A distinct article image was not generated; refusing to update the live post.")
+            if not image_path.is_file() or image_path.stat().st_size < 10_000:
+                raise RuntimeError("A usable article-specific image was not generated; refusing to update the live post.")
+            # Reject exact or perceptually near-duplicate imagery across all
+            # previously reviewed Blogger articles before uploading anything.
+            image_hash = assert_image_not_duplicate(str(image_path), reference_dir=str(OUTPUT_DIR))
+            qa = qa_image(
+                api_key=api_key,
+                image_path=str(image_path),
+                topic=title,
+                image_brief=image_brief,
+                model=os.getenv("GEMINI_QA_MODEL") or model,
+                image_mode="BLOGGER_ARTICLE_REVIEW",
+            )
+            print("BLOGGER_ARTICLE_IMAGE_QA: " + summarize_qa(qa))
+            if str(qa.get("decision", "")).strip().upper() != "PASS":
+                raise RuntimeError("BLOGGER_ARTICLE_IMAGE_QA_REJECTED: " + summarize_qa(qa))
             image_url = upload_blogger_image(str(image_path))
             related = []
             # Keep existing links to avoid inventing URLs; the article builder adds standard internal navigation.
