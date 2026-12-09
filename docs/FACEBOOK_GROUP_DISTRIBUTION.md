@@ -11,7 +11,7 @@
 It does not log into Facebook, automate browser clicks, submit posts, scrape private group content, or bypass group rules. Meta deprecated the Groups API and `publish_to_groups` permission; automated group publishing is not a supported route. Final publication remains a human action inside each group.
 
 ## Configure the directory
-Fill the 100 numbered rows in `data/facebook_groups_directory.csv`:
+The first workflow run automatically creates a `FacebookGroups` tab in the existing Google spreadsheet and seeds 100 numbered slots. Maintain the directory there; `data/facebook_groups_directory.csv` is only a backup template. Fill the 100 rows in the `FacebookGroups` tab:
 - `group_name`, `group_url`: exact public group name and URL.
 - `area`: e.g. الجيزة، الهرم، فيصل، القاهرة.
 - `category`: choose `legal`, `local`, `business`, `employment`, or `general`.
@@ -27,7 +27,7 @@ Fill the 100 numbered rows in `data/facebook_groups_directory.csv`:
 Do not add groups that prohibit professional/legal educational content or self-promotion if the planned content would violate their rules. Avoid collecting group member names or personal details.
 
 ## Daily operation
-The scheduled workflow runs at 9:10 AM Cairo time and selects at most 8 groups. It creates:
+The scheduled workflow runs at 9:10 AM Cairo time, reads the `FacebookGroups` tab, and selects at most 8 groups. It creates:
 - `daily_queue.csv`: group URL, tailored copy, link decision, and posting checklist.
 - `daily_queue.md`: readable run summary.
 
