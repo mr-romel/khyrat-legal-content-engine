@@ -2,6 +2,12 @@ name: Facebook Group Distribution Queue
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/facebook_groups_directory.csv"
+      - "scripts/prepare_facebook_group_queue.py"
+      - ".github/workflows/facebook-group-distribution-queue.yml"
   schedule:
     - cron: "10 7 * * *"
       timezone: "Africa/Cairo"
