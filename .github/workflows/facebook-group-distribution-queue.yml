@@ -9,7 +9,7 @@ on:
       - "scripts/prepare_facebook_group_queue.py"
       - ".github/workflows/facebook-group-distribution-queue.yml"
   schedule:
-    - cron: "10 7 * * *"
+    - cron: "0 8 * * *"
       timezone: "Africa/Cairo"
 
 permissions:
