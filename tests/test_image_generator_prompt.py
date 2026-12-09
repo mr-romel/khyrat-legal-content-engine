@@ -498,3 +498,29 @@ def test_auto_mode_skips_pollinations_without_key_and_uses_open_license_fallback
     provenance = json.loads((tmp_path / "auto-fallback.jpg.provenance.json").read_text(encoding="utf-8"))
     assert provenance["provider"] == "WIKIMEDIA_COMMONS_SCENE"
     assert provenance["source_metadata"]["license"] == "Public domain"
+
+def test_stock_scene_search_query_uses_topic_terms_and_removes_generic_prompt_boilerplate():
+    query = image_generator._stock_scene_search_query(
+        "بطلان الاستجواب في القانون المصري",
+        "Unique article-specific editorial photograph. Scene: التحقيق والاعتراف",
+        "A realistic contemporary scene showing this specific situation: التحقيق والاعتراف",
+        "بطلان الاستجواب والتحقيق الجنائي والاعتراف",
+    )
+    assert "interrogation" in query
+    assert "police interview" in query
+    assert "confession" in query
+    assert "specific" not in query
+    assert "situation" not in query
+    assert "contemporary" not in query
+
+
+def test_stock_scene_search_query_translates_public_employee_termination_topic():
+    query = image_generator._stock_scene_search_query(
+        "أسباب إنهاء خدمة الموظف العام",
+        "A public employee reviewing an official notice.",
+        "A public employee reviewing an official notice at a government office.",
+        "قرار إنهاء الخدمة والموظف العام",
+    )
+    assert "public employee dismissal" in query
+    assert "government office" in query
+
