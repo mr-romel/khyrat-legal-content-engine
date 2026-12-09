@@ -537,3 +537,13 @@ def test_stock_scene_search_query_maps_cyber_extortion_to_specific_visual_terms(
     assert "smartphone" in query
     assert len(query) <= 95
 
+def test_stock_scene_query_does_not_misread_arabic_process_as_employment():
+    query = image_generator._stock_scene_search_query(
+        "الابتزاز الإلكتروني — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+        "A close-up smartphone receiving an anonymous blackmail threat.",
+        "A smartphone with a blurred anonymous threatening message.",
+        "الابتزاز الإلكتروني وحفظ الأدلة الرقمية قبل اتخاذ أي إجراء.",
+    )
+    assert "cyber extortion" in query
+    assert "workplace employment" not in query
+
