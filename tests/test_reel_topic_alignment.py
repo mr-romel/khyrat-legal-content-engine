@@ -162,3 +162,15 @@ def test_privacy_family_precedes_generic_criminal_wording():
 
     assert _visual_topic_family("جريمة انتهاك حرمة الحياة الخاصة") == "privacy_violation"
 
+def test_cyber_extortion_topic_uses_dedicated_blackmail_scene_family():
+    from reel_pipeline import _visual_topic_family, _visual_topic_content_aligned, post_visual_terms
+
+    topic = "الابتزاز الإلكتروني"
+    post = "عند التعرض لابتزاز إلكتروني، احتفظ بالرسائل والتهديدات الأصلية ولا تحذف الأدلة الرقمية."
+    assert _visual_topic_family(topic) == "cyber_extortion"
+    assert _visual_topic_content_aligned(topic, post)
+    scenes = post_visual_terms(post, topic)
+    assert len(scenes) == 8
+    assert len(set(scenes)) == 8
+    assert all(any(term in scene.lower() for term in ("blackmail", "extortion", "threatening", "anonymous")) for scene in scenes)
+
