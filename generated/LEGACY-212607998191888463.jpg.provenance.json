@@ -1,0 +1,25 @@
+{
+  "topic": "بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب أمام القضاء الإداري",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑day office scene in a modest government building: a neutral‑clothing civil servant sits at a wooden desk near a large window that casts soft natural light across the space. The employee’s hands are opening a sealed envelope; the envelope bears a glossy official seal but no visible text. From the envelope, a single sheet of plain paper is fanned out on the desk. The paper shows a formal header and a blank signature line where a name should appear, emphasizing the absence of an authorized sign‑off. The employee’s face is turned slightly toward the paper, eyebrows raised, conveying surprise and concern. The camera is positioned at eye level, angled just enough to capture both the employee’s expression and th\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب أمام القضاء الإداري\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام مش مجرد ورقة بتوصل للموظف، ده إجراء إداري بيخضع لرقابة صارمة من القضاء الإداري، وأي خلل في أركانه بيعرضه للإلغاء، قبل ما تت\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: e66b005eab8b",
+  "prompt_sha256": "4d09a0b1d3074d0c16090bc1ebb1118e1d42e34486806db7da9248927e46fa91",
+  "image_sha256": "9a4f026bb8eb516013d472305e56164ccd15d94be280731c8773b90b031354c1",
+  "image_path": "generated/LEGACY-212607998191888463.jpg",
+  "visual_description": "A mid‑day office scene in a modest government building: a neutral‑clothing civil servant sits at a wooden desk near a large window that casts soft natural light across the space. The employee’s hands are opening a sealed envelope; the envelope bears a glossy official seal but no visible text. From the envelope, a single sheet of plain paper is fanned out on the desk. The paper shows a formal header and a blank signature line where a name should appear, emphasizing the absence of an authorized sign‑off. The employee’s face is turned slightly toward the paper, eyebrows raised, conveying surprise and concern. The camera is positioned at eye level, angled just enough to capture both the employee’s expression and the document’s empty signature line in the foreground, with the office’s tidy shelves and a potted plant blurred softly in the background. The lighting is even, with gentle shadows that highlight the paper’s texture and the seal’s metallic sheen. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "business, professional, office, workplace, corporate, woman, entrepreneur, manager, employee, laptop, documents, coffee, modern office, confident, workspace, office environment, portrait of woman, smiling, motivation",
+    "source_page": "https://pixabay.com/photos/business-professional-office-10096664/",
+    "source_url": "https://pixabay.com/get/gb9e0ef73064310ea555bb4564ef016dcbc2998e61ad3b0a34be795ed900763bd23091ec35046d5f6033e130d8980c048513dcab1b8aa4a8c86dde4c21d1c84ff_1280.png",
+    "license": "Pixabay Content License",
+    "artist": "ipsglobal",
+    "attribution_required": "false",
+    "search_query": "office government desk employee document plant",
+    "image_id": "10096664"
+  }
+}
