@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from sheets import create_service, get_values, row_to_dict
+from sheets import _ensure_sheet, _execute_with_retry, create_service, get_values, row_to_dict
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "data" / "facebook_groups_directory.csv"
@@ -65,6 +65,13 @@ def build_group_copy(group: dict[str, str], base_text: str, source_url: str) -> 
     return "\n\n".join(part for part in parts if part)
 
 
+GROUP_HEADERS = [
+    "slot", "group_name", "group_url", "area", "category", "topic_tags",
+    "rules", "allow_external_links", "post_as", "priority", "min_gap_days",
+    "last_posted_at", "active", "notes",
+]
+
+
 def load_groups(path: Path = DIRECTORY) -> list[dict[str, str]]:
     if not path.exists():
         raise FileNotFoundError(f"Group directory not found: {path}")
@@ -72,12 +79,32 @@ def load_groups(path: Path = DIRECTORY) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def load_latest_published_copy() -> tuple[str, str]:
-    raw = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip() or os.getenv("GOOGLE_CREDENTIALS", "").strip()
-    spreadsheet_id = os.getenv("GOOGLE_SHEET_ID", "").strip()
-    if not raw or not spreadsheet_id:
-        raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID are required.")
-    service = create_service(json.loads(raw))
+def load_groups_from_sheet(service, spreadsheet_id: str) -> list[dict[str, str]]:
+    # The user maintains the 100-group directory in Google Sheets, not in source code.
+    _ensure_sheet(service, spreadsheet_id, "FacebookGroups", GROUP_HEADERS)
+    values = get_values(service, spreadsheet_id, "FacebookGroups!A1:N101")
+    if len(values) <= 1:
+        seed_rows = []
+        for index in range(1, 101):
+            seed_rows.append([
+                str(index).zfill(3), "", "", "", "", "", "",
+                "YES", "PROFILE", "5", "7", "", "NO", "",
+            ])
+        _execute_with_retry(
+            lambda: service.spreadsheets().values().update(
+                spreadsheetId=spreadsheet_id,
+                range="FacebookGroups!A2:N101",
+                valueInputOption="RAW",
+                body={"values": seed_rows},
+            ),
+            "seeding 100 Facebook group directory slots",
+        )
+        values = get_values(service, spreadsheet_id, "FacebookGroups!A1:N101")
+    headers = [str(value or "").strip() for value in values[0]]
+    return [row_to_dict(row, headers) for row in values[1:] if any(str(value or "").strip() for value in row)]
+
+
+def load_latest_published_copy(service, spreadsheet_id: str) -> tuple[str, str]:
     sheet_range = os.getenv("GOOGLE_SHEET_RANGE", "Content!A:CB")
     values = get_values(service, spreadsheet_id, sheet_range)
     if len(values) < 2:
@@ -142,8 +169,18 @@ def build_queue(groups: list[dict[str, str]], base_text: str, source_url: str, t
 
 def main() -> int:
     today = datetime.now(CAIRO).date()
-    groups = load_groups()
-    base_text, source_url = load_latest_published_copy()
+    raw = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip() or os.getenv("GOOGLE_CREDENTIALS", "").strip()
+    spreadsheet_id = os.getenv("GOOGLE_SHEET_ID", "").strip()
+    if not raw or not spreadsheet_id:
+        raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_JSON and GOOGLE_SHEET_ID are required.")
+    service = create_service(json.loads(raw))
+    try:
+        groups = load_groups_from_sheet(service, spreadsheet_id)
+        print("FACEBOOK_GROUP_DIRECTORY_SOURCE=Google Sheets tab FacebookGroups")
+    except Exception as exc:
+        print(f"FACEBOOK_GROUP_DIRECTORY_SHEET_UNAVAILABLE: {exc}; using repository CSV fallback.")
+        groups = load_groups()
+    base_text, source_url = load_latest_published_copy(service, spreadsheet_id)
     limit = max(1, min(12, int(os.getenv("FACEBOOK_GROUP_DAILY_LIMIT", "8"))))
     queue = build_queue(groups, base_text, source_url, today, limit)
     OUT.mkdir(parents=True, exist_ok=True)
