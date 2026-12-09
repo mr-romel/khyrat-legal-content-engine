@@ -34,52 +34,44 @@ def _target_slots(current: date) -> set[tuple[str, str]]:
 
 
 def _migrate_future_slots(service, spreadsheet_id, sheet_name, values, current, month_key):
-    marker = f"{RECYCLE_MARKER}:{month_key}"
+    """Move every unpublished future daily row to the single Cairo 22:00 slot."""
     grouped: dict[str, list[tuple[int, dict[str, str]]]] = {}
     for row_number, raw in enumerate(values[1:], start=2):
         row = row_to_dict(raw)
-        if marker not in row.get("ملاحظات", "") or is_published(row):
-            continue
         publish_date = row.get("تاريخ النشر", "").strip()
-        publish_time = row.get("ساعة النشر", "").strip()
-        if not publish_date or publish_date < current.isoformat() or not publish_time:
+        if not publish_date or publish_date < current.isoformat():
             continue
-        if row.get("الحالة", "").strip().upper() == "CANCELLED":
+        if is_published(row) or row.get("الحالة", "").strip().upper() == "CANCELLED":
             continue
         grouped.setdefault(publish_date, []).append((row_number, row))
 
+    target_time = daily_posting_times(current.year, current.month, current.day)[0]
     changed = 0
     for publish_date, entries in grouped.items():
-        year, month, day = (int(part) for part in publish_date.split("-"))
-        targets = list(daily_posting_times(year, month, day))
-        occupied = set()
-        kept_target = False
-        for row_number, row in entries:
-            old_time = row.get("ساعة النشر", "").strip()
-            if old_time in targets and not kept_target:
-                occupied.add(old_time)
-                kept_target = True
-                continue
-            missing = [time for time in targets if time not in occupied]
-            notes = row.get("ملاحظات", "")
-            if missing:
-                target_time = missing[0]
-                update_row(service, spreadsheet_id, sheet_name, row_number, {
-                    "ساعة النشر": target_time,
-                    "الحالة": "READY",
-                    "ملاحظات": f"{notes} | تم توحيد الموعد إلى {target_time} بتوقيت القاهرة وفق جدول منشور واحد يوميًا.",
-                })
-                occupied.add(target_time)
-            else:
-                update_row(service, spreadsheet_id, sheet_name, row_number, {
-                    "الحالة": "CANCELLED",
-                    "ملاحظات": f"{notes} | تم إلغاء slot زائد بعد اعتماد منشور واحد فقط لليوم {publish_date}.",
-                })
+        # The planner is intentionally one-post-per-day. Keep the earliest row
+        # for that date and cancel any additional unpublished rows to prevent
+        # multiple platforms posts firing together at the same daily slot.
+        entries.sort(key=lambda item: item[0])
+        keeper_number, keeper = entries[0]
+        old_time = keeper.get("ساعة النشر", "").strip()
+        if old_time != target_time:
+            notes = keeper.get("ملاحظات", "")
+            update_row(service, spreadsheet_id, sheet_name, keeper_number, {
+                "ساعة النشر": target_time,
+                "ملاحظات": f"{notes} | تم توحيد موعد النشر اليومي إلى {target_time} بتوقيت القاهرة.",
+            })
             changed += 1
-    if changed:
-        print(f"Monthly recycler: normalized {changed} future rows to one variable Cairo slot per day.")
-    return changed
+        for row_number, row in entries[1:]:
+            notes = row.get("ملاحظات", "")
+            update_row(service, spreadsheet_id, sheet_name, row_number, {
+                "الحالة": "CANCELLED",
+                "ملاحظات": f"{notes} | أُلغي الصف الزائد لتوحيد النشر في منشور واحد يوميًا.",
+            })
+            changed += 1
 
+    if changed:
+        print(f"Monthly recycler: normalized {changed} future rows to one daily {target_time} Cairo slot.")
+    return changed
 
 def _replace_remaining_current_month_slots(service, spreadsheet_id, sheet_name, values, current, current_key, topic_pool):
     historical_used = historically_used_topics(values, current_key)
@@ -236,10 +228,10 @@ def recycle_month_if_needed(*, service, spreadsheet_id: str, sheet_name: str, cu
     prepared = prepared_slots(values, current_key)
     missing_slots = sorted(expected_slots - prepared)
     if not missing_slots:
-        print(f"Monthly recycler: {current_key} has exactly one variable slot per day from 10:00 through 22:00 Cairo time.")
+        print(f"Monthly recycler: {current_key} uses one fixed daily slot at 22:00 Cairo time.")
         return migrated + replaced
 
-    print(f"Monthly recycler: creating {len(missing_slots)} missing variable slots for {current_key}.")
+    print(f"Monthly recycler: creating {len(missing_slots)} missing daily 22:00 Cairo slots for {current_key}.")
     used_topics = historically_used_topics(values, current_key)
     used_bases = historically_used_base_topics(values, current_key)
     category_counts = historically_used_categories(values, current_key)
@@ -289,7 +281,7 @@ def recycle_month_if_needed(*, service, spreadsheet_id: str, sheet_name: str, cu
         insert_row_at_top(service, spreadsheet_id, sheet_name, row)
         created += 1
 
-    print(f"Monthly recycler: created {created} missing rows using the daily one-slot variable schedule.")
+    print(f"Monthly recycler: created {created} missing rows using the fixed daily 22:00 Cairo schedule.")
     return migrated + replaced + created
 
 
