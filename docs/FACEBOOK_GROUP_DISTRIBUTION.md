@@ -27,7 +27,7 @@ The first workflow run automatically creates a `FacebookGroups` tab in the exist
 Do not add groups that prohibit professional/legal educational content or self-promotion if the planned content would violate their rules. Avoid collecting group member names or personal details.
 
 ## Daily operation
-The scheduled workflow runs at 9:10 AM Cairo time, reads the `FacebookGroups` tab, and selects at most 8 groups. It creates:
+The scheduled workflow runs at 10:00 AM Cairo time, reads the `FacebookGroups` tab, and selects at most 8 groups. It creates:
 - `daily_queue.csv`: group URL, tailored copy, link decision, and posting checklist.
 - `daily_queue.md`: readable run summary.
 
