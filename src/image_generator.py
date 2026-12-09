@@ -404,6 +404,8 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         ("التراث", ("heritage building", "historic building preservation")),
         ("الاسكان", ("housing project", "urban planning")),
         ("عقد", ("contract agreement", "signed documents")),
+        ("عمل", ("workplace employment",)),
+        ("وظيفة", ("public employment", "civil service")),
         ("تعويض", ("compensation", "damages")),
         ("تزوير", ("document forgery", "forensic document examination")),
     )
