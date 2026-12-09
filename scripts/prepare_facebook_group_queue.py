@@ -104,7 +104,7 @@ def load_groups_from_sheet(service, spreadsheet_id: str) -> list[dict[str, str]]
     return [row_to_dict(row, headers) for row in values[1:] if any(str(value or "").strip() for value in row)]
 
 
-def load_latest_published_copy(service, spreadsheet_id: str) -> tuple[str, str]:
+def load_latest_published_copy(service, spreadsheet_id: str) -> tuple[str, str, str]:
     sheet_range = os.getenv("GOOGLE_SHEET_RANGE", "Content!A:CB")
     values = get_values(service, spreadsheet_id, sheet_range)
     if len(values) < 2:
@@ -124,10 +124,11 @@ def load_latest_published_copy(service, spreadsheet_id: str) -> tuple[str, str]:
     url = str(selected.get("Blogger URL", "") or "").strip()
     if not text:
         raise RuntimeError("Latest published Facebook source copy is empty.")
-    return text, url
+    topic = str(selected.get("الموضوع", "") or selected.get("Blogger Search Title", "")).strip()
+    return text, url, topic
 
 
-def build_queue(groups: list[dict[str, str]], base_text: str, source_url: str, today: date, limit: int = 8) -> list[dict[str, str]]:
+def build_queue(groups: list[dict[str, str]], base_text: str, source_url: str, today: date, limit: int = 8, topic: str = "") -> list[dict[str, str]]:
     eligible = []
     for group in groups:
         if not yes(group.get("active", "")):
@@ -135,6 +136,14 @@ def build_queue(groups: list[dict[str, str]], base_text: str, source_url: str, t
         name = str(group.get("group_name", "")).strip()
         url = str(group.get("group_url", "")).strip()
         if not name or not url.startswith("https://www.facebook.com/groups/"):
+            continue
+        group_tags = [
+            tag.strip().casefold()
+            for tag in str(group.get("topic_tags", "")).split(",")
+            if tag.strip()
+        ]
+        topic_text = f"{topic} {base_text}".casefold()
+        if group_tags and not any(tag in topic_text for tag in group_tags):
             continue
         last_posted = parse_day(group.get("last_posted_at", ""))
         try:
@@ -157,6 +166,7 @@ def build_queue(groups: list[dict[str, str]], base_text: str, source_url: str, t
             "group_url": str(group.get("group_url", "")).strip(),
             "area": str(group.get("area", "")).strip(),
             "category": str(group.get("category", "")).strip(),
+            "topic_tags": str(group.get("topic_tags", "")).strip(),
             "post_as": str(group.get("post_as", "PROFILE")).strip().upper(),
             "source_url": source_url if allow_link else "",
             "post_text": build_group_copy(group, base_text, source_url if allow_link else ""),
@@ -180,13 +190,13 @@ def main() -> int:
     except Exception as exc:
         print(f"FACEBOOK_GROUP_DIRECTORY_SHEET_UNAVAILABLE: {exc}; using repository CSV fallback.")
         groups = load_groups()
-    base_text, source_url = load_latest_published_copy(service, spreadsheet_id)
+    base_text, source_url, topic = load_latest_published_copy(service, spreadsheet_id)
     limit = max(1, min(12, int(os.getenv("FACEBOOK_GROUP_DAILY_LIMIT", "8"))))
-    queue = build_queue(groups, base_text, source_url, today, limit)
+    queue = build_queue(groups, base_text, source_url, today, limit, topic=topic)
     OUT.mkdir(parents=True, exist_ok=True)
     csv_path = OUT / "daily_queue.csv"
     md_path = OUT / "daily_queue.md"
-    fields = ["group_name", "group_url", "area", "category", "post_as", "source_url", "post_text", "status", "rules_check", "last_posted_at"]
+    fields = ["group_name", "group_url", "area", "category", "topic_tags", "post_as", "source_url", "post_text", "status", "rules_check", "last_posted_at"]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
@@ -203,6 +213,7 @@ def main() -> int:
         lines += [
             f"## {index}. {item['group_name']}",
             f"- Area/category: {item['area']} / {item['category']}",
+            f"- Topic tags: {item['topic_tags'] or 'general'}",
             f"- Post as: {item['post_as']}",
             f"- Group: {item['group_url']}",
             f"- External link: {'included' if item['source_url'] else 'omitted by group settings'}",
