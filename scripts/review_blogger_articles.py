@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -90,6 +91,23 @@ def main() -> int:
     bid = blog_id(svc, os.getenv("BLOGGER_URL", DEFAULT_BLOG_URL).strip())
     state = load_state()
     reviewed = set(str(x) for x in state.get("reviewed_ids", []))
+    failed_records = [item for item in state.get("failed_ids", []) if isinstance(item, dict) and str(item.get("id", "")).strip()]
+    failed_by_id = {str(item["id"]): item for item in failed_records}
+    now_utc = datetime.now(timezone.utc)
+
+    def retry_is_due(record: dict) -> bool:
+        retry_at = str(record.get("next_retry_at", "")).strip()
+        if not retry_at:
+            return True
+        try:
+            parsed = datetime.fromisoformat(retry_at.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed <= now_utc
+        except ValueError:
+            return True
+
+    deferred_failed_ids = {post_id for post_id, record in failed_by_id.items() if not retry_is_due(record)}
     batch = svc.posts().list(blogId=bid, status="LIVE", fetchBodies=False, maxResults=500, orderBy="PUBLISHED").execute()
     posts = [p for p in (batch.get("items") or []) if str(p.get("id", "")) and str(p.get("title", "")).strip()]
     # Include additional pages; Blogger can return more than one page of live posts.
@@ -98,8 +116,14 @@ def main() -> int:
         batch = svc.posts().list(blogId=bid, status="LIVE", fetchBodies=False, maxResults=500, orderBy="PUBLISHED", pageToken=token).execute()
         posts.extend(p for p in (batch.get("items") or []) if str(p.get("id", "")) and str(p.get("title", "")).strip())
         token = batch.get("nextPageToken")
-    pending = [p for p in posts if str(p["id"]) not in reviewed]
-    print(f"Live posts={len(posts)}; already reviewed={len(reviewed)}; pending={len(pending)}; this batch limit={max_posts}")
+    pending = [
+        p for p in posts
+        if str(p["id"]) not in reviewed and str(p["id"]) not in deferred_failed_ids
+    ]
+    print(
+        f"Live posts={len(posts)}; already reviewed={len(reviewed)}; pending={len(pending)}; "
+        f"deferred_failed={len(deferred_failed_ids)}; this batch limit={max_posts}"
+    )
     if not pending:
         print("All live posts are marked reviewed.")
         return 0
@@ -108,8 +132,10 @@ def main() -> int:
     from image_qa import qa_image, summarize_qa
     succeeded = 0
     failures = []
+    processed_ids = set()
     for summary in pending[:max_posts]:
         post_id = str(summary["id"])
+        processed_ids.add(post_id)
         old_title = str(summary.get("title", "")).strip()
         try:
             current = svc.posts().get(blogId=bid, postId=post_id, fetchBody=True).execute()
@@ -209,13 +235,34 @@ def main() -> int:
             succeeded += 1
             print(f"REVIEWED_AND_VERIFIED: {title} | {verify.get('url', '')} | unique image uploaded")
         except Exception as exc:
-            failures.append({"id": post_id, "title": old_title, "error": str(exc)[:500]})
-            print(f"FAILED (will retry): {old_title} | {exc}")
+            previous = failed_by_id.get(post_id, {})
+            try:
+                attempts = int(previous.get("attempts", 0)) + 1
+            except (TypeError, ValueError):
+                attempts = 1
+            retry_hours = min(24, 6 * attempts)
+            failed_at = datetime.now(timezone.utc)
+            failures.append({
+                "id": post_id,
+                "title": old_title,
+                "error": str(exc)[:500],
+                "attempts": attempts,
+                "failed_at": failed_at.isoformat(),
+                "next_retry_at": (failed_at + timedelta(hours=retry_hours)).isoformat(),
+            })
+            print(f"FAILED (deferred for {retry_hours}h before retry): {old_title} | {exc}")
             error_text = str(exc).upper()
             if any(marker in error_text for marker in ("RESOURCE_EXHAUSTED", "QUOTA EXCEEDED", "429")):
                 print("Gemini quota/rate limit detected; stopping this batch immediately to avoid repeated doomed requests.")
                 break
-    state["failed_ids"] = failures
+    remaining_failed = {
+        post_id: record
+        for post_id, record in failed_by_id.items()
+        if post_id not in processed_ids
+    }
+    for record in failures:
+        remaining_failed[str(record["id"])] = record
+    state["failed_ids"] = list(remaining_failed.values())
     state["last_batch_success_count"] = succeeded
     save_state(state)
     print(f"Batch complete: success={succeeded}; failed={len(failures)}; total_reviewed={len(reviewed)}/{len(posts)}")
