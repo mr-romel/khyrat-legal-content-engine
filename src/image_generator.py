@@ -430,6 +430,11 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         if term not in query_terms:
             query_terms.append(term)
     query = " ".join(query_terms[:10]).strip()
+    # Pixabay rejects search queries longer than 100 characters. Keep a
+    # conservative limit while preserving the most topic-specific lead terms.
+    while len(query) > 95 and len(query_terms) > 1:
+        query_terms.pop()
+        query = " ".join(query_terms).strip()
     if len(query) < 6:
         fallback = " ".join(re.findall(r"[ء-ي]{3,}", normalized)[:5])
         query = fallback or "document investigation public administration"
