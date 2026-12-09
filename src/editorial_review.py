@@ -284,12 +284,12 @@ def review_and_prepare(
     except Exception as exc:
         research_available = False
         print(f"Legal research gate unavailable: {exc}")
-        print("Legal research gate: switching to SIMPLE REVIEW mode; publication will continue unless the post itself contains an obvious unsafe legal assertion.")
+        print("Legal research gate: deep research is unavailable; attempting bounded SIMPLE REVIEW. The mandatory editorial review must still complete before publication.")
 
     if research_available:
         print(f"Legal research gate: completed with {len(grounded_sources)} grounded sources.")
     else:
-        print("Legal research gate: advisory only for this run; no publication block caused solely by research outage.")
+        print("Legal research gate: research outage alone is not a publication blocker; failure to complete the mandatory editorial review remains a publication blocker.")
 
     # Bound repeated source/context payloads before calling any provider. A single
     # oversized review request (HTTP 413) must not prevent all configured providers
@@ -318,7 +318,7 @@ def review_and_prepare(
         "RESEARCH MODE: استخدم تقرير البحث ومصادر Grounding للتحقق من الادعاءات بدقة."
         if research_available
         else
-        "SIMPLE REVIEW MODE: تعذر البحث القانوني المعمق تقنيًا في هذه الدورة. لا تجعل غياب البحث سببًا منفردًا للـBLOCK. راجع البوست مراجعة قانونية/تحريرية بسيطة، واحذف أو عمّم أي مادة أو عقوبة أو رقم حكم أو ميعاد أو تاريخ أو ادعاء دقيق غير متحقق بدل اختلاقه. استخدم CLEAR أو REWRITE قدر الإمكان، واعتبر الثقة MEDIUM إذا لم توجد مشكلة ظاهرة. لا تستخدم LOW أو BLOCK لمجرد عدم توفر البحث."
+        "SIMPLE REVIEW MODE: تعذر البحث القانوني المعمق تقنيًا في هذه الدورة. لا تجعل غياب البحث وحده سببًا لقرار BLOCK إذا أمكن حذف أو تعميم التفاصيل الدقيقة غير المتحققة. لكن إتمام المراجعة التحريرية/القانونية الإلزامية يظل شرطًا للنشر؛ إذا تعذر تشغيل المراجع نفسه، يجب إبقاء المنشور محجوبًا وعدم تجاوز البوابة. احذف أو عمّم أي مادة أو عقوبة أو رقم حكم أو ميعاد أو تاريخ أو ادعاء دقيق غير متحقق بدل اختلاقه. استخدم CLEAR أو REWRITE قدر الإمكان، واعتبر الثقة MEDIUM إذا لم توجد مشكلة ظاهرة."
     )
 
     prompt = f"""
@@ -338,7 +338,7 @@ def review_and_prepare(
 {grounded_source_text}
 
 تقرير البحث القانوني المعمق من الإنترنت:
-{bounded_research or 'غير متاح في هذه الدورة؛ نفّذ SIMPLE REVIEW MODE فقط.'}
+{bounded_research or 'غير متاح في هذه الدورة؛ نفّذ SIMPLE REVIEW MODE مع الإبقاء على إلزامية إتمام المراجعة قبل النشر.'}
 
 Facebook قبل المراجعة:
 {bounded_facebook_post}
