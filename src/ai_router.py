@@ -278,8 +278,19 @@ class RoutedClient:
                 elif name == "Gemini":
                     print(f"Gemini request failed ({status or 'no HTTP status'}); trying configured alternate providers.")
                 else:
-                    _UNAVAILABLE_ALTERNATES.add(name.casefold())
-                    print(f"AI provider {name} unavailable; it is disabled for the remainder of this worker run.")
+                    # A request-specific payload rejection (notably HTTP 413) or an
+                    # unsupported request/tool must not poison this provider for all
+                    # later tasks in the same worker. Open the circuit only for
+                    # provider-wide auth, rate-limit, server, or transport failures.
+                    provider_wide_failure = (
+                        status in {401, 403, 404, 408, 429, 500, 502, 503, 504}
+                        or isinstance(exc, requests.exceptions.RequestException)
+                    )
+                    if provider_wide_failure:
+                        _UNAVAILABLE_ALTERNATES.add(name.casefold())
+                        print(f"AI provider {name} unavailable (status={status or 'transport'}); circuit open for the remainder of this worker run.")
+                    else:
+                        print(f"AI provider {name} rejected this request (status={status or 'no HTTP status'}); keeping provider available for later tasks.")
 
         raise RuntimeError(
             "All configured text AI providers failed or could not support this request. "
