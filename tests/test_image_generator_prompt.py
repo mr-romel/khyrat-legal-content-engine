@@ -535,4 +535,5 @@ def test_stock_scene_search_query_maps_cyber_extortion_to_specific_visual_terms(
     assert "online blackmail" in query
     assert "threatening message" in query
     assert "smartphone" in query
+    assert len(query) <= 95
 
