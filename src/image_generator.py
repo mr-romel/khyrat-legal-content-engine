@@ -378,8 +378,8 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
     """Build a topic-derived stock query; never search for generic prompt boilerplate."""
     combined = " ".join(str(value or "") for value in (topic, post_context, image_brief, visual_description))
     combined = re.sub(
-        r"(?i)\\b(?:a|an)\\s+(?:unique\\s+)?(?:realistic\\s+)?(?:contemporary\\s+)?"
-        r"(?:editorial\\s+)?(?:photograph|photo|scene)\\s+showing\\s+this\\s+specific\\s+situation\\s*:\\s*",
+        r"(?i)\b(?:a|an)\s+(?:unique\s+)?(?:realistic\s+)?(?:contemporary\s+)?"
+        r"(?:editorial\s+)?(?:photograph|photo|scene)\s+showing\s+this\s+specific\s+situation\s*:\s*",
         " ",
         combined,
     )
