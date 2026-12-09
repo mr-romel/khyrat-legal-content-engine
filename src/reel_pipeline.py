@@ -650,6 +650,7 @@ def _visual_topic_family(topic: str) -> str:
         return "employment"
     families = [
         ("nursery_surveillance", ("حضانات", "حضانة", "دار حضانة", "روضة أطفال", "رياض الأطفال")),
+        ("cyber_extortion", ("الابتزاز الإلكتروني", "الابتزاز الالكتروني", "ابتزاز إلكتروني", "ابتزاز الكتروني", "ابتزاز")),
         ("secret_threat", ("تهديد", "إفشاء", "افشاء", "أسرار", "اسرار", "ابتزاز", "مساومة")),
         ("unauthorized_recording", ("تصوير", "التصوير", "كاميرا", "تسجيل دون إذن", "تصوير دون إذن", "خصوصية الصورة")),
         ("privacy_violation", ("انتهاك حرمة الحياة الخاصة", "حرمة الحياة الخاصة", "الحياة الخاصة", "الخصوصية", "خصوصية", "بيانات شخصية", "الحياة الشخصية")),
@@ -705,6 +706,16 @@ _VISUAL_SCENES = {
         "A close-up of a phone displaying a blurred notification about an account privacy alert, beside a notebook with blank pages, no readable text or personal data.",
         "A professional office scene showing a staff member securely shredding duplicate personal records, paper details fully unreadable, clean documentary photography.",
         "A secure digital workspace with an encrypted external drive, closed personal-record folder and laptop showing abstract lock graphics only, no logos or legible text."
+    ],
+    "cyber_extortion": [
+        "A close-up documentary photograph of a smartphone displaying an anonymous threatening message bubble with the screen content fully blurred; a worried adult hand holds the phone over a neutral home desk, with no visible sender identity. No dating profile, no romantic chat, no business or accounting documents, no readable text or logos.",
+        "A concerned adult documenting an anonymous extortion demand on a smartphone, with the chat interface blurred and a timestamp area visible but unreadable, in a quiet home setting. No dating profile, no romantic content, no business materials, no legible text.",
+        "Digital evidence preservation scene: smartphone, sealed USB drive, blank incident timeline sheet, and laptop with an abstract secure-chat interface; no actual names or readable messages. No dating app, no romantic content, no accounting forms, no logos.",
+        "Close-up of an anonymous message notification on a smartphone beside a secure evidence envelope, illustrating cyber blackmail and preservation of digital evidence. No dating profile, no business paperwork, no readable text.",
+        "A person saving original message metadata on a smartphone, screen blurred, while seated at a home desk; focus on preserving evidence of an anonymous extortion threat. No dating or social matching interface, no readable text.",
+        "A secure digital forensics workstation reviewing metadata of anonymous threatening messages on a smartphone, with all screen content blurred and a blank evidence log. No dating app, no business or accounting content, no readable text.",
+        "A worried adult receives an anonymous extortion notification on a smartphone in a neutral living room; the phone screen shows generic blurred chat bubbles and no identifiable sender. No dating, no romance, no logos, no readable text.",
+        "A smartphone with a blurred anonymous blackmail message beside a sealed digital evidence envelope and a blank incident timeline, documentary realism. No dating profile, no romantic chat, no business documents, no readable text.",
     ],
     "secret_threat": [
         "A close-up of a smartphone receiving a threatening private message; all screen content blurred and unreadable, present-day home setting.",
