@@ -1,32 +1,23 @@
 {
   "schema_version": 1,
-  "reviewed_ids": [],
+  "reviewed_ids": [
+    "2295684371212676152",
+    "3445574816889227517",
+    "6984371391947571799"
+  ],
   "failed_ids": [
     {
-      "id": "2606453845901123762",
-      "title": "إنهاء خدمة الموظف العام في مصر: 3 أخطاء قانونية تلغي القرار",
-      "error": "All configured text AI providers failed or could not support this request. Gemini: ServerError (503) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)"
+      "id": "4414362641579226449",
+      "title": "3 ثغرات قانونية تبطل قرار انتهاء خدمة الموظف العام بمصر",
+      "error": "All configured text AI providers failed or could not support this request. openrouter: RuntimeError (no HTTP status)"
     },
     {
-      "id": "2579341480012515354",
-      "title": "بطلان الاستجواب في القانون المصري: ضوابط محضر التحقيق وثغرات الدفاع",
-      "error": "All configured text AI providers failed or could not support this request. "
-    },
-    {
-      "id": "5429803117075835110",
-      "title": "ضوابط إعارة الموظفين في القانون المصري وكيفية التحقق من القرارات الوزارية",
-      "error": "All configured text AI providers failed or could not support this request. "
-    },
-    {
-      "id": "1011011745456647440",
-      "title": "انتهاء خدمة الموظف العام في مصر: 3 أسباب تبطل القرار قضائياً",
-      "error": "All configured text AI providers failed or could not support this request. "
-    },
-    {
-      "id": "2689073271205087782",
-      "title": "بطلان الاستجواب في القانون المصري: 4 ضوابط لصحة الإجراءات",
+      "id": "1430263310853639176",
+      "title": "بطلان الاستجواب في القانون المصري: ضوابط صحة التحقيق الجنائي",
       "error": "All configured text AI providers failed or could not support this request. "
     }
   ],
-  "last_batch_success_count": 0
+  "last_batch_success_count": 3,
+  "last_title": "بطلان الاستجواب في القانون المصري: الضوابط الإجرائية وأثر الإكراه على الاعتراف",
+  "last_post_url": "https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_467.html"
 }
