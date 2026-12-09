@@ -1,10 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_ids": [
-    "2295684371212676152",
-    "3445574816889227517",
-    "6984371391947571799"
-  ],
+  "reviewed_ids": [],
   "failed_ids": [
     {
       "id": "4414362641579226449",
@@ -17,7 +13,7 @@
       "error": "All configured text AI providers failed or could not support this request. "
     }
   ],
-  "last_batch_success_count": 3,
-  "last_title": "بطلان الاستجواب في القانون المصري: الضوابط الإجرائية وأثر الإكراه على الاعتراف",
+  "last_batch_success_count": 0,
+  "last_title": "Image QA and duplicate audit queued for re-review",
   "last_post_url": "https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_467.html"
 }
