@@ -1,2 +1,1 @@
-# Start the full-archive refresh under the current Egyptian legal-source, SEO, GEO and AEO standards.
-# This is a bounded batch. The scheduled workflow will continue through the remaining live posts.
+# Re-audit the three previously reviewed live articles for unique, topic-matched imagery. Require duplicate detection and image QA before any Blogger update; continue bounded batches with failed-item cooldown.
