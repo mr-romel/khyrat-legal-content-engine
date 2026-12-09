@@ -383,6 +383,7 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         " ",
         combined,
     )
+    combined = re.split(r"(?i)\\b(?:no|avoid|exclude|do not include)\\b", combined, maxsplit=1)[0]
     normalized = combined.casefold().replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
     translations = []
     translation_map = (
@@ -403,12 +404,14 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         ("التراث", ("heritage building", "historic building preservation")),
         ("الاسكان", ("housing project", "urban planning")),
         ("عقد", ("contract agreement", "signed documents")),
-        ("عمل", ("workplace employment",)),
         ("تعويض", ("compensation", "damages")),
         ("تزوير", ("document forgery", "forensic document examination")),
     )
     for marker, values in translation_map:
-        if marker in normalized:
+        if marker == "عمل":
+            if re.search(r"(?<![\\u0600-\\u06FF])(?:ال)?عمل(?![\\u0600-\\u06FF])", normalized):
+                translations.extend(values)
+        elif marker in normalized:
             translations.extend(values)
 
     from free_media import _SCENE_STOPWORDS
