@@ -240,15 +240,16 @@ jobs:
         run: |
           python - <<'PY'
           import os, sys
-          required = {
-              "POLLINATIONS_API_KEY": os.getenv("POLLINATIONS_API_KEY", "").strip(),
-              "PIXABAY_API_KEY": os.getenv("PIXABAY_API_KEY", "").strip(),
+          providers = {
+              "GEMINI_API_KEY": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+              "CLOUDFLARE": bool(os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip()),
+              "POLLINATIONS_API_KEY": bool(os.getenv("POLLINATIONS_API_KEY", "").strip()),
+              "PIXABAY_API_KEY": bool(os.getenv("PIXABAY_API_KEY", "").strip()),
           }
-          for name, value in required.items():
-              print(f"{name}_AVAILABLE={str(bool(value)).lower()}")
-          missing = [name for name, value in required.items() if not value]
-          if missing:
-              raise SystemExit("IMAGE_PROVIDER_SECRETS_NOT_EXPOSED_TO_REGENERATION_JOB: " + ", ".join(missing))
+          for name, available in providers.items():
+              print(f"{name}_AVAILABLE={str(available).lower()}")
+          if not any(providers.values()):
+              raise SystemExit("NO_IMAGE_PROVIDER_CREDENTIALS_CONFIGURED: all provider credentials are optional individually, but at least one provider must be configured.")
           PY
       - name: Generate and send replacement for review
         if: steps.target.outputs.found == 'true'
