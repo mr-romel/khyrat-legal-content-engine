@@ -394,6 +394,7 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
         ("خصوصية", ("privacy", "personal data")),
         ("الحياة الخاصة", ("privacy", "personal data")),
         ("انتهاء الخدمة", ("public employee dismissal", "government office")),
+        ("انهاء خدم", ("public employee dismissal", "employment termination", "government office")),
         ("موظف عام", ("public employee", "civil service")),
         ("امتناع الادارة", ("administrative refusal", "government office")),
         ("التراث", ("heritage building", "historic building preservation")),
