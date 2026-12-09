@@ -130,10 +130,16 @@ jobs:
         run: |
           python - <<'PY'
           import os, sys
-          available = bool(os.getenv("POLLINATIONS_API_KEY", "").strip())
-          print(f"POLLINATIONS_API_KEY_AVAILABLE={str(available).lower()}")
-          if not available:
-              raise SystemExit("POLLINATIONS_SECRET_NOT_EXPOSED_TO_DAILY_REEL_JOB")
+          providers = {
+              "GEMINI_API_KEY": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+              "CLOUDFLARE": bool(os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip()),
+              "POLLINATIONS_API_KEY": bool(os.getenv("POLLINATIONS_API_KEY", "").strip()),
+              "PIXABAY_API_KEY": bool(os.getenv("PIXABAY_API_KEY", "").strip()),
+          }
+          for name, available in providers.items():
+              print(f"{name}_AVAILABLE={str(available).lower()}")
+          if not any(providers.values()):
+              raise SystemExit("NO_IMAGE_PROVIDER_CREDENTIALS_CONFIGURED: all provider credentials are optional individually, but at least one provider must be configured.")
           PY
       - name: Generate daily reel
         run: |
