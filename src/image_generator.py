@@ -374,6 +374,64 @@ def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
     return list(dict.fromkeys([primary, fallback]))
 
 
+def _stock_scene_search_query(topic: str, image_brief: str, visual_description: str, post_context: str = "") -> str:
+    """Build a topic-derived stock query; never search for generic prompt boilerplate."""
+    combined = " ".join(str(value or "") for value in (topic, post_context, image_brief, visual_description))
+    combined = re.sub(
+        r"(?i)\\b(?:a|an)\\s+(?:unique\\s+)?(?:realistic\\s+)?(?:contemporary\\s+)?"
+        r"(?:editorial\\s+)?(?:photograph|photo|scene)\\s+showing\\s+this\\s+specific\\s+situation\\s*:\\s*",
+        " ",
+        combined,
+    )
+    normalized = combined.casefold().replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
+    translations = []
+    translation_map = (
+        ("استجواب", ("interrogation", "police interview")),
+        ("تحقيق", ("criminal investigation", "evidence")),
+        ("اعتراف", ("confession",)),
+        ("انتحال", ("identity theft", "impersonation")),
+        ("بصم", ("fingerprint", "forensic evidence")),
+        ("خصوصية", ("privacy", "personal data")),
+        ("الحياة الخاصة", ("privacy", "personal data")),
+        ("انتهاء الخدمة", ("public employee dismissal", "government office")),
+        ("موظف عام", ("public employee", "civil service")),
+        ("امتناع الادارة", ("administrative refusal", "government office")),
+        ("التراث", ("heritage building", "historic building preservation")),
+        ("الاسكان", ("housing project", "urban planning")),
+        ("عقد", ("contract agreement", "signed documents")),
+        ("عمل", ("workplace employment",)),
+        ("تعويض", ("compensation", "damages")),
+        ("تزوير", ("document forgery", "forensic document examination")),
+    )
+    for marker, values in translation_map:
+        if marker in normalized:
+            translations.extend(values)
+
+    from free_media import _SCENE_STOPWORDS
+    generic_legal_words = {
+        "قانون", "القانون", "مصر", "المصري", "المصرية", "بشأن", "الموضوع",
+        "حالة", "حالات", "أسباب", "اسباب", "شرح", "ضوابط", "اثر", "أثر",
+        "قواعد", "معلومات", "إجراءات", "اجراءات", "المسألة", "المساله",
+        "specific", "situation", "unique", "article", "editorial", "photograph",
+        "photo", "scene", "showing", "topic", "legal", "content", "this",
+    }
+    stopwords = set(_SCENE_STOPWORDS) | generic_legal_words
+    ordered = []
+    for token in re.findall(r"[a-z][a-z-]{3,}|[ء-ي]{3,}", normalized):
+        token = token.strip("-")
+        if token and token not in stopwords and token not in ordered:
+            ordered.append(token)
+    query_terms = []
+    for term in translations + ordered[:6]:
+        if term not in query_terms:
+            query_terms.append(term)
+    query = " ".join(query_terms[:10]).strip()
+    if len(query) < 6:
+        fallback = " ".join(re.findall(r"[ء-ي]{3,}", normalized)[:5])
+        query = fallback or "document investigation public administration"
+    return query
+
+
 def create_legal_image(
     *,
     topic: str,
@@ -530,20 +588,8 @@ def create_legal_image(
         """Fetch a scene-matched openly licensed image from Openverse."""
         from free_media import fetch_openverse_images
 
-        stopwords = {
-            "a", "an", "the", "of", "with", "and", "or", "beside", "showing",
-            "modern", "realistic", "documentary", "photorealistic", "editorial",
-            "photograph", "photo", "view", "close", "wide", "clean", "no",
-            "readable", "logos", "signs", "present-day", "egyptian", "setting",
-            "scene", "inside", "exterior", "clear", "large", "several",
-        }
-        scene_tokens = [
-            token.lower() for token in re.findall(r"[A-Za-z][A-Za-z-]+", str(visual_description or ""))
-            if token.lower() not in stopwords
-        ]
-        query = " ".join(scene_tokens[:6]).strip()
-        if len(query) < 8:
-            query = " ".join(str(topic or "").split()[:5]).strip() or "public utility infrastructure"
+        query = _stock_scene_search_query(topic, image_brief, visual_description, post_context)
+        scene_tokens = query.split()
         with tempfile.TemporaryDirectory(prefix="khyrat-openverse-") as temp_dir:
             temp_path = Path(temp_dir)
             assets = fetch_openverse_images([query], temp_path, per_term=5)
@@ -587,20 +633,8 @@ def create_legal_image(
 
     def _generate_with_wikimedia() -> tuple[bytes, dict[str, str]]:
         """Fetch a scene-matched Wikimedia Commons image with reusable CC attribution."""
-        stopwords = {
-            "a", "an", "the", "of", "with", "and", "or", "beside", "showing",
-            "modern", "realistic", "documentary", "photorealistic", "editorial",
-            "photograph", "photo", "view", "close", "wide", "clean", "no",
-            "readable", "logos", "signs", "present-day", "egyptian", "setting",
-            "scene", "inside", "exterior", "clear", "large", "several",
-        }
-        scene_tokens = [
-            token.lower() for token in re.findall(r"[A-Za-z][A-Za-z-]+", str(visual_description or ""))
-            if token.lower() not in stopwords
-        ]
-        query = " ".join(scene_tokens[:6]).strip()
-        if len(query) < 8:
-            query = " ".join(str(topic or "").split()[:5]).strip() or "public utility infrastructure"
+        query = _stock_scene_search_query(topic, image_brief, visual_description, post_context)
+        scene_tokens = query.split()
         headers = {
             "Accept": "application/json",
             "User-Agent": "KhyratLegalContentEngine/1.0 (editorial image attribution enabled)",
@@ -688,7 +722,7 @@ def create_legal_image(
 
         from free_media import _meaningful_scene_tokens, _scene_metadata_matches_query
 
-        queries = _pixabay_scene_queries(topic, visual_description)
+        queries = list(dict.fromkeys([_stock_scene_search_query(topic, image_brief, visual_description, post_context), *_pixabay_scene_queries(topic, visual_description)]))
         selected_hit = None
         selected_query = ""
         for query in queries:
