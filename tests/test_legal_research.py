@@ -89,7 +89,7 @@ VERIFIED SOURCE TEXT (retrieved): نص تشريعي رسمي تم جلبه وا�
     assert has_verified_legal_source(packet)
     assert not has_verified_legal_source("LEGAL RESEARCH PACKET: no sufficiently verified sources")
     bad = packet.replace("https://elpai.idsc.gov.eg", "https://example.com")
-    assert has_verified_legal_source(bad)  # fetched public context is usable, but cannot verify precise citations
+    assert not has_verified_legal_source(bad)  # a non-whitelisted public URL cannot satisfy the legal-source gate
 
 def test_official_labour_and_state_information_subdomains_are_allowed():
     from legal_research import _allowed
@@ -353,7 +353,7 @@ Title: Civil Service Law No. 81 of 2016
 URL: https://lawhub.info/eg/?p=11478
 VERIFIED SOURCE TEXT (retrieved): المادة 12 من قانون رقم 81 لسنة 2016 تنظم التعيين بموجب الكفاءة والجدارة.
 """
-    assert has_verified_legal_source(packet)
+    assert not has_verified_legal_source(packet)
 
 
 def test_secondary_legal_reference_cannot_verify_precise_statutory_citation():
@@ -779,8 +779,8 @@ def test_public_facebook_post_can_support_context_but_not_precise_citation(monke
         lambda _url: "شرح قانوني عام عن امتناع الجهة الإدارية عن اتخاذ القرار وآثار القرار الإداري السلبي وطرق التظلم المتاحة.",
     )
     packet = legal_research.research_legal_topic("امتناع الإدارة عن اتخاذ القرار")
-    assert legal_research.has_verified_legal_source(packet)
-    assert "Type: public_social_context_source" in packet
+    assert not legal_research.has_verified_legal_source(packet)
+    assert "facebook.com" not in packet
     assert legal_research.validate_legal_citations(
         "المادة 10 من قانون رقم 47 لسنة 1972 تنظم الاختصاص",
         packet,
@@ -800,8 +800,8 @@ def test_arbitrary_https_site_can_support_general_context_not_precise_citation(m
         lambda _url: "شرح قانوني عام عن حماية الملكية الفكرية والعلامات التجارية وحقوق المؤلف وبراءات الاختراع وإجراءات التسجيل.",
     )
     packet = legal_research.research_legal_topic("الملكية الفكرية والعلامات التجارية")
-    assert legal_research.has_verified_legal_source(packet)
-    assert "Type: secondary_public_context_source" in packet
+    assert not legal_research.has_verified_legal_source(packet)
+    assert "example.com" not in packet
     assert legal_research.validate_legal_citations("المادة 12 من قانون رقم 82 لسنة 2002", packet)
 
 
@@ -823,3 +823,26 @@ def test_rejects_moroccan_legal_sources_for_egyptian_research():
         "قانون العمل المصري",
         "قانون العمل المصري ينظم علاقة العمل والأجر والإجازات.",
     )
+
+
+def test_egyptian_gov_subdomains_are_whitelisted_but_arbitrary_commercial_domains_are_not():
+    from legal_research import _allowed
+    assert _allowed("https://serv.aswan.gov.eg/upload/Document/Attachment/2046/2.pdf")
+    assert _allowed("https://mhuc.gov.eg/")
+    assert not _allowed("https://yellowpages.com.eg/ar/category/pizza")
+    assert not _allowed("https://calculator.name/what-is-2-plus-5")
+
+
+def test_secondary_and_public_context_sources_cannot_satisfy_verified_source_gate():
+    from legal_research import has_verified_legal_source
+    for source_type, domain in [
+        ("secondary_legislation_reference", "manshurat.org"),
+        ("public_social_context_source", "facebook.com"),
+        ("secondary_public_context_source", "example.com"),
+    ]:
+        packet = (
+            f"SOURCE 1\\nType: {source_type}\\nTitle: context\\n"
+            f"URL: https://{domain}/item\\n"
+            "VERIFIED SOURCE TEXT (retrieved): سياق عام مرتبط بالموضوع القانوني تم جلبه."
+        )
+        assert not has_verified_legal_source(packet)
