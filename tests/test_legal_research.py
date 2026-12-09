@@ -766,9 +766,10 @@ def test_cairo_government_publication_is_allowlisted_for_civil_service_law():
 
 
 
-def test_public_facebook_post_can_support_context_but_not_precise_citation(monkeypatch):
+def test_public_facebook_post_cannot_satisfy_verified_legal_source_gate(monkeypatch):
     import legal_research
 
+    monkeypatch.setattr(legal_research, "_allowed", lambda _url: False)
     monkeypatch.setattr(legal_research, "_search", lambda _query: [{
         "url": "https://www.facebook.com/example.page/posts/123",
         "title": "شرح قرار إداري وامتناع الجهة عن اتخاذ القرار",
@@ -787,9 +788,10 @@ def test_public_facebook_post_can_support_context_but_not_precise_citation(monke
     )
 
 
-def test_arbitrary_https_site_can_support_general_context_not_precise_citation(monkeypatch):
+def test_arbitrary_https_site_cannot_satisfy_verified_legal_source_gate(monkeypatch):
     import legal_research
 
+    monkeypatch.setattr(legal_research, "_allowed", lambda _url: False)
     monkeypatch.setattr(legal_research, "_search", lambda _query: [{
         "url": "https://example.com/legal-explainer",
         "title": "شرح قانوني عن الملكية الفكرية والعلامات التجارية",
