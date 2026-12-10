@@ -1,0 +1,25 @@
+{
+  "topic": "بطلان محضر الاستجواب في القانون المصري: 4 ضوابط إجرائية لحماية المتهم",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s lawyer sits at a tidy wooden desk in a bright, modern office. The camera looks over the lawyer’s shoulder from a slight high angle, focusing on the thick, white interrogation report spread open on the desk. The report shows a handwritten signature at the bottom, but several key fields—date, investigator’s name, and a “right to counsel” checkbox—are left blank, their empty lines clearly visible. The lawyer’s right hand holds a yellow highlighter, poised to mark those gaps, while the left hand rests on the paper, fingers lightly curled around the edge. To the side, a ceramic coffee mug and a closed laptop sit on the desk. Soft natural light streams in from a nearby window, casting gentle illumination on\nLEGAL TOPIC: بطلان محضر الاستجواب في القانون المصري: 4 ضوابط إجرائية لحماية المتهم\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: كتير من الناس بتعتقد إن مجرد وجود محضر استجواب موقع من المتهم معناه إن الدليل مكتمل ومش فيه مجال للطعن، والحقيقة إن التوقيع لوحده مش كفاية لو غاب\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1ed824a9d594",
+  "prompt_sha256": "6fb091264145f25e8e941c47ea6bf1deaf0cbc805c08b67e800ee8968149aac8",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "image_path": "generated/LEGACY-5719831555585066935.jpg",
+  "visual_description": "A mid‑30s lawyer sits at a tidy wooden desk in a bright, modern office. The camera looks over the lawyer’s shoulder from a slight high angle, focusing on the thick, white interrogation report spread open on the desk. The report shows a handwritten signature at the bottom, but several key fields—date, investigator’s name, and a “right to counsel” checkbox—are left blank, their empty lines clearly visible. The lawyer’s right hand holds a yellow highlighter, poised to mark those gaps, while the left hand rests on the paper, fingers lightly curled around the edge. To the side, a ceramic coffee mug and a closed laptop sit on the desk. Soft natural light streams in from a nearby window, casting gentle illumination on the document and creating a shallow depth of field that blurs the background while keeping the report’s missing sections sharp. No text, logos, or numbers appear in the scene. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. Gemini: ClientError (404) PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "body, crime, criminal, dead, human, investigation, man, murder, outline, police, scene, silhouette, brown police, brown death, brown body, brown human",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g1b1cbd3693dbea3c71aab2a8ca94f2a27c58891e3a70674911104b5d1fcc90ff8c594766d06831eab00b9f3ebd408635_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "interrogation police interview criminal investigation evidence بطلان محضر الاستجواب اجرائية",
+    "image_id": "20569"
+  }
+}
