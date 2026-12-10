@@ -41,6 +41,46 @@
       "attempts": 1,
       "failed_at": "2026-12-09T11:51:16.453988+00:00",
       "next_retry_at": "2026-12-09T17:51:16.453988+00:00"
+    },
+    {
+      "id": "2720289768540379867",
+      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T03:00:16.706270+00:00",
+      "next_retry_at": "2026-12-10T09:00:16.706270+00:00"
+    },
+    {
+      "id": "8635589721416365973",
+      "title": "صحة الاستجواب في القضايا الجنائية: الضوابط وضمانات البطلان",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T03:00:20.668245+00:00",
+      "next_retry_at": "2026-12-10T09:00:20.668245+00:00"
+    },
+    {
+      "id": "4863820701824979821",
+      "title": "انتهاء خدمة الموظف العام: 3 عيوب تؤدي لإلغاء القرار إدارياً",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: criminal investigation evidence public employee dismissal employment termination; Wikimedia=Wikimedia Commons returned no scene matches for: criminal investigation evidence public employee dismissal employment termination; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T03:01:16.941015+00:00",
+      "next_retry_at": "2026-12-10T09:01:16.941015+00:00"
+    },
+    {
+      "id": "3255235738600220890",
+      "title": "انتهاء خدمة الموظف العام: 3 عيوب قانونية تؤدي لإلغاء القرار",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T03:03:41.021200+00:00",
+      "next_retry_at": "2026-12-10T09:03:41.021200+00:00"
+    },
+    {
+      "id": "1737313588220405835",
+      "title": "انتهاء خدمة الموظف العام في مصر: 3 عيوب تُبطل القرار إدارياً",
+      "error": "Unterminated string starting at: line 1 column 5915 (char 5914)",
+      "attempts": 1,
+      "failed_at": "2026-12-10T03:09:01.928740+00:00",
+      "next_retry_at": "2026-12-10T09:09:01.928740+00:00"
     }
   ],
   "last_batch_success_count": 0,
