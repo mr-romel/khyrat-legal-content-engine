@@ -1,0 +1,25 @@
+{
+  "topic": "أسباب بطلان قرار إنهاء خدمة الموظف العام أمام القضاء الإداري",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑career civil servant sits at a modest wooden desk in a government office, the room lit by soft daylight streaming through a window that hints at a city‑hall silhouette outside. The employee, gender‑neutral, is holding an opened personnel file; the thick folder’s brass clasp is visible, and a red rubber stamp with an unmistakable “X” mark rests on the top page, suggesting a rejected or voided decision. The person’s other hand rests on a stack of additional paperwork, while a coffee mug sits nearby. The camera is positioned at eye level, slightly over the employee’s shoulder, framing the desk, the open file, and the stamped page as the focal point, with the background office shelves and the window‑light pro\nLEGAL TOPIC: أسباب بطلان قرار إنهاء خدمة الموظف العام أمام القضاء الإداري\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء قانوني يخضع لرقابة القضاء الإداري الذي يبحث في مدى مشروعيته من حيث الاختصاص، والشكل، والسبب،\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: ea2e7dec592e",
+  "prompt_sha256": "e496a5f46530633c21204d98d8fa94f3e7ddc470e8153fa6abb9fd2fea0b014a",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "image_path": "generated/LEGACY-6642131221227567495.jpg",
+  "visual_description": "A mid‑career civil servant sits at a modest wooden desk in a government office, the room lit by soft daylight streaming through a window that hints at a city‑hall silhouette outside. The employee, gender‑neutral, is holding an opened personnel file; the thick folder’s brass clasp is visible, and a red rubber stamp with an unmistakable “X” mark rests on the top page, suggesting a rejected or voided decision. The person’s other hand rests on a stack of additional paperwork, while a coffee mug sits nearby. The camera is positioned at eye level, slightly over the employee’s shoulder, framing the desk, the open file, and the stamped page as the focal point, with the background office shelves and the window‑light providing gentle, natural illumination. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. Gemini: ClientError (404) PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "body, crime, criminal, dead, human, investigation, man, murder, outline, police, scene, silhouette, brown police, brown death, brown body, brown human",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g499e2ec85308f5547aa67ee57f83f2b95d7b2e4252da46e2f61d6c9289f6ce083dae2448332581122586f671c63603a2_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "criminal investigation evidence public employee dismissal employment termination",
+    "image_id": "20569"
+  }
+}
