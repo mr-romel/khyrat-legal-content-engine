@@ -1,0 +1,25 @@
+{
+  "topic": "بطلان الاستجواب في القانون المصري: ضوابط صحة التحقيق والضمانات",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest interrogation room with plain walls and a single overhead fluorescent light that gives a soft, even illumination. At a simple wooden table sits a middle‑aged man in a plain shirt, his hands resting on the tabletop. Directly across from him, a female lawyer in a business‑casual blazer leans slightly forward, holding an open notebook and poised to record his statements. To the side, a uniformed police investigator in a dark shirt stands with one hand on a small digital voice recorder placed on the table and the other hand writing on a formal‑looking paper form. The camera is positioned at eye level, centered on the table, capturing the three figures in a balanced, three‑quarter view that highlights the l\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: ضوابط صحة التحقيق والضمانات\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: الاستجواب في القانون المصري ليس مجرد أسئلة وأجوبة، بل هو إجراء جوهري محاط بضمانات تهدف لحماية حرية إرادة المتهم، وأي إخلال بهذه الضمانات قد يؤدي إلى بطلان\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1a8a54b2ea1a",
+  "prompt_sha256": "4bdcb5877cf1e92a1775b7abb9699b8b1976bc7caac45792922d53146c393b84",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "image_path": "generated/LEGACY-3601873409503344687.jpg",
+  "visual_description": "A modest interrogation room with plain walls and a single overhead fluorescent light that gives a soft, even illumination. At a simple wooden table sits a middle‑aged man in a plain shirt, his hands resting on the tabletop. Directly across from him, a female lawyer in a business‑casual blazer leans slightly forward, holding an open notebook and poised to record his statements. To the side, a uniformed police investigator in a dark shirt stands with one hand on a small digital voice recorder placed on the table and the other hand writing on a formal‑looking paper form. The camera is positioned at eye level, centered on the table, capturing the three figures in a balanced, three‑quarter view that highlights the lawyer’s presence and the act of documenting the interrogation. The scene conveys a controlled, procedural setting without any visible text, logos, or numbers. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Wikimedia Commons returned no scene matches for: modest interview room simple wooden table PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "body, crime, criminal, dead, human, investigation, man, murder, outline, police, scene, silhouette, brown police, brown death, brown body, brown human",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g6f977352ec71f668187493ed4a99729895a1994125c2d65ad8802fd0d0102e53dfe5a4382eac85bda1672d5448e5aecd_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "interrogation police interview criminal investigation evidence confession بطلان الاستجواب صحة",
+    "image_id": "20569"
+  }
+}
