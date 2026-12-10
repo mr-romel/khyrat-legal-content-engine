@@ -81,6 +81,46 @@
       "attempts": 1,
       "failed_at": "2026-12-10T03:09:01.928740+00:00",
       "next_retry_at": "2026-12-10T09:09:01.928740+00:00"
+    },
+    {
+      "id": "1877206704889964041",
+      "title": "اعتماد المخططات العمرانية في المدن الجديدة: الأثر القانوني للقرارات",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T22:42:04.451338+00:00",
+      "next_retry_at": "2026-12-11T04:42:04.451338+00:00"
+    },
+    {
+      "id": "7364321404370403799",
+      "title": "أسباب بطلان قرار انتهاء خدمة الموظف العام وحالات الطعن عليه",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T22:42:08.220415+00:00",
+      "next_retry_at": "2026-12-11T04:42:08.220415+00:00"
+    },
+    {
+      "id": "8800110248239697508",
+      "title": "إلغاء قرار إنهاء خدمة الموظف العام: 3 عيوب قانونية تبطله",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T22:42:13.868792+00:00",
+      "next_retry_at": "2026-12-11T04:42:13.868792+00:00"
+    },
+    {
+      "id": "9177452739677381063",
+      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام في القانون المصري",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T22:42:26.540210+00:00",
+      "next_retry_at": "2026-12-11T04:42:26.540210+00:00"
+    },
+    {
+      "id": "8956037998652842829",
+      "title": "ضوابط إلغاء قرار انتهاء خدمة الموظف العام في القضاء الإداري",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-10T22:44:48.992113+00:00",
+      "next_retry_at": "2026-12-11T04:44:48.992113+00:00"
     }
   ],
   "last_batch_success_count": 0,
