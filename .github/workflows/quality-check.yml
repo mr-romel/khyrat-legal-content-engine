@@ -135,15 +135,15 @@ jobs:
           for sample in samples:
               slots = daily_posting_times(sample.year, sample.month, sample.day)
               assert len(slots) == 1
-              assert 10 <= int(slots[0][:2]) <= 22 and slots[0].endswith(":00")
+              assert slots == ("22:00",)
               assert daily_posting_times(sample.year, sample.month, sample.day) == slots
               slots_seen.append(slots[0])
-          assert len(set(slots_seen)) >= 2
+          assert set(slots_seen) == {"22:00"}
           target_slots = _target_slots(date(2026, 9, 2))
           assert len(target_slots) == 29
           assert len({publish_date for publish_date, _ in target_slots}) == 29
           assert all(len(daily_posting_times(*map(int, publish_date.split("-")))) == 1 for publish_date, _ in target_slots)
-          print("Publishing schedule check: exactly 1 stable variable slot/day on every calendar day, 10:00-22:00 Cairo time: OK")
+          print("Publishing schedule check: exactly 1 fixed 22:00 slot/day on every calendar day, Cairo time: OK")
           PY
       - name: Verify Blogger publishing layer
         run: |
