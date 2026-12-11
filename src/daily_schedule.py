@@ -3,6 +3,10 @@ from __future__ import annotations
 from datetime import date
 
 
+# Compatibility window retained for callers that display the allowed publishing range.
+# The active schedule is intentionally fixed at 22:00 Cairo time.
+START_HOUR = 10
+END_HOUR = 22
 PUBLISH_HOUR = 22
 PUBLISH_MINUTE = 0
 
