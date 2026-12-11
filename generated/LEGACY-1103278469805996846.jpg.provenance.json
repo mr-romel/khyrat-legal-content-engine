@@ -1,24 +1,25 @@
 {
   "topic": "بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية",
-  "provider": "POLLINATIONS_IMAGE_GENERATION",
-  "model": "black-forest-labs/flux.1-schnell",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s civil servant sits at a modest office desk, holding an open multi‑page file. Spread on the desk is a single sheet of paper titled “Termination Decision”; the section where reasons should be written is blank, and a red ballpoint pen hovers just above the empty line, suggesting the lack of factual justification. Behind the employee, a wooden wall‑mounted filing cabinet is open, its drawers revealing several personnel folders with their tabs slightly ajar, hinting at missing supporting documents. The employee’s expression is thoughtful, hand poised to add notes. Soft, even overhead office lighting illuminates the scene. The camera is positioned at eye level, framing the desk and the document as the centr\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء قانوني دقيق يخضع لرقابة القضاء الإداري، وأي خلل في أركانه قد يؤدي إلى بطلانه بالكامل. في الممارسة ال\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: aa23b809b59d",
-  "prompt_sha256": "eea166187948f183d23c5ea00c6565466814e05164b0a7ea221db4ffb6e41279",
-  "image_sha256": "bf06e1576d09b06b6439089d02c34095063ff3e909acc77aac9f2363c121283e",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, eye‑level view of a tidy office desk. In the center lies an open, thick official‑style file folder titled “Termination Decision” (the title is not readable). The document inside shows a formal header and several blank lines where a factual justification should be, emphasizing the lack of specific reasoning. A bright red “Invalid” stamp is pressed partially over the blank area, its impression clearly visible. A large magnifying glass hovers over the empty section, its glass reflecting the paper and drawing attention to the missing content. Beside the file sit a black ballpoint pen, a steaming white coffee mug, and a small stack of other sealed envelopes. The scene is lit by soft, natural daylight fro\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية تنتهي بتوقيع المسؤول، بل هو إجراء قانوني دقيق يخضع لرقابة القضاء الإداري الذي يمحص مشروعية القرار من جوانب شكلية \nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 2a2b2936b256",
+  "prompt_sha256": "704be89938d1fda54d659b6d42345260413e139ff795d4c10c27f47bdff0d7da",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
   "image_path": "generated/LEGACY-1103278469805996846.jpg",
-  "visual_description": "A mid‑30s civil servant sits at a modest office desk, holding an open multi‑page file. Spread on the desk is a single sheet of paper titled “Termination Decision”; the section where reasons should be written is blank, and a red ballpoint pen hovers just above the empty line, suggesting the lack of factual justification. Behind the employee, a wooden wall‑mounted filing cabinet is open, its drawers revealing several personnel folders with their tabs slightly ajar, hinting at missing supporting documents. The employee’s expression is thoughtful, hand poised to add notes. Soft, even overhead office lighting illuminates the scene. The camera is positioned at eye level, framing the desk and the document as the central focus. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image scene generation failed after 3 attempts: All configured text AI providers failed or could not support this request. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A close‑up, eye‑level view of a tidy office desk. In the center lies an open, thick official‑style file folder titled “Termination Decision” (the title is not readable). The document inside shows a formal header and several blank lines where a factual justification should be, emphasizing the lack of specific reasoning. A bright red “Invalid” stamp is pressed partially over the blank area, its impression clearly visible. A large magnifying glass hovers over the empty section, its glass reflecting the paper and drawing attention to the missing content. Beside the file sit a black ballpoint pen, a steaming white coffee mug, and a small stack of other sealed envelopes. The scene is lit by soft, natural daylight from a nearby window, casting gentle shadows that highlight the document and the magnifying glass, while the background remains a clean, neutral office wall.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
-  "source_metadata": {},
-  "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 9,
-  "qa_relevance_score": 10,
-  "qa_issues": [
-    "Composition advisory below 55.",
-    "Relevance advisory below 72.",
-    "Overall advisory below 60."
-  ],
-  "qa_checked_image_sha256": "bf06e1576d09b06b6439089d02c34095063ff3e909acc77aac9f2363c121283e"
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "body, crime, criminal, dead, human, investigation, man, murder, outline, police, scene, silhouette, brown police, brown death, brown body, brown human",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g72c0e7099b110b517761b795b832b631877bea60bc0e3cc4873248c59fc70a52269d74348536ea48f32cbf0ba6bac29d_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "criminal investigation evidence public employee dismissal employment termination",
+    "image_id": "20569"
+  }
 }
