@@ -1,0 +1,37 @@
+{
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A closed employee file beside a small stack of blank leave-request forms, no people or legible text.\nLEGAL TOPIC: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا \nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان القانوني، بتلاقي نفسك بتلف في ساقية إجراءات ملهاش آخر لما تلاقي نفسك قدام نزاع قضائي، فكر في 3 علامات تحذيرية قبل ما تاخد الخطوة الأولى: ١ طبيعة العلاقة: هل النزاع ده مدني بحت بين أفر\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main sub\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1ebb200efe37",
+  "prompt_sha256": "4ba575277caa1a0fc6755825566df8d4515b591b739b56c27a28c46306d7e326",
+  "image_sha256": "21331781cf572e06a50c0fd4c93ea7074b2831182eecb35462cfc6c75e4e1c7d",
+  "image_path": "generated/reels/row_93/20261001-1100-R001/run_48724818926/scenes/ai_scene_04.jpg",
+  "visual_description": "A closed employee file beside a small stack of blank leave-request forms, no people or legible text.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
+    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
+    "source_url": "https://pixabay.com/get/g7bfb0e0cb27ee822e4225bfb3a2dc215baf80d480ce971274815140276fe813dd1360833dc82595f9efb3fc63e8f75b065b698f12a88daa77c456c3ab1cd5faf_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "LUNEMax",
+    "attribution_required": "false",
+    "search_query": "office paperwork documents",
+    "image_id": "7091494"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 3,
+  "qa_relevance_score": 2,
+  "qa_issues": [
+    "The image failed to follow the visual brief entirely, showing unrelated business/accounting props instead of the requested legal documentation (employee file/leave-request forms).",
+    "Prominent generated text ('PRICING FORMULA', 'LABOR', etc.) is distracting and violates the rule against legible non-brand text.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "21331781cf572e06a50c0fd4c93ea7074b2831182eecb35462cfc6c75e4e1c7d"
+}

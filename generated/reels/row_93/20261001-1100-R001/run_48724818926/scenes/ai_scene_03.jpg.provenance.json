@@ -1,0 +1,36 @@
+{
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A payroll folder beside a calculator and a bank card, no visible numbers, names, or writing.\nLEGAL TOPIC: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا \nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان القانوني، بتلاقي نفسك بتلف في ساقية إجراءات ملهاش آخر لما تلاقي نفسك قدام نزاع قضائي، فكر في 3 علامات تحذيرية قبل ما تاخد الخطوة الأولى: ١ طبيعة العلاقة: هل النزاع ده مدني بحت بين أفر\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clea\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 78479d4424fb",
+  "prompt_sha256": "fbd1cd307ffde31b2a7416255cd0093f2158afd14a01b165a600236de5ff0bf3",
+  "image_sha256": "7954095be14eadc03d04584edb24d49dd962e7fe153d6108d266baa3ca1868ca",
+  "image_path": "generated/reels/row_93/20261001-1100-R001/run_48724818926/scenes/ai_scene_03.jpg",
+  "visual_description": "A payroll folder beside a calculator and a bank card, no visible numbers, names, or writing.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "assistant, business, career, employee, female, folder, girl, glasses, isolated, occupation, office, people, person, portrait, secretary, woman, work, young, career, employee, employee, employee, employee, employee, folder, secretary",
+    "source_page": "https://pixabay.com/photos/assistant-business-career-employee-18993/",
+    "source_url": "https://pixabay.com/get/g24e978b070e58415f42226df72f82abb760cc1da4064a60fb36ef7c9451189a0ec73b7a493b3d947dec3e4b2d8a12fd5_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "folder",
+    "image_id": "18993"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 2,
+  "qa_relevance_score": 2,
+  "qa_issues": [
+    "The model ignored the visual brief entirely, providing a person instead of the requested still-life composition of a folder, calculator, and card.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "7954095be14eadc03d04584edb24d49dd962e7fe153d6108d266baa3ca1868ca"
+}

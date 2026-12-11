@@ -1,0 +1,35 @@
+{
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus.\nLEGAL TOPIC: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا \nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان القانوني، بتلاقي نفسك بتلف في ساقية إجراءات ملهاش آخر لما تلاقي نفسك قدام نزاع قضائي، فكر في 3 علامات تحذيرية قبل ما تاخد الخطوة الأولى: ١ طبيعة العلاقة: هل النزاع ده مدني بحت بين أفر\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main su\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4036d49ce162",
+  "prompt_sha256": "bf484ecd6e83ac3207584a83f41ac1f59dc7ee23980792d4fe79752ef5b6ada1",
+  "image_sha256": "4d5d379bef45f42f31d65e8d7b05ed58082ad0974eacba89aa36818d9ccda2b7",
+  "image_path": "generated/reels/row_93/20261001-1100-R001/run_48724818926/scenes/ai_scene_02.jpg",
+  "visual_description": "A close-up of a simple desk calendar and an attendance-record folder, all dates and text out of focus.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "calendar, eyeglasses, plan, work, desk, business, office, coffee, calendar, calendar, calendar, calendar, calendar",
+    "source_page": "https://pixabay.com/photos/calendar-eyeglasses-plan-work-desk-2559708/",
+    "source_url": "https://pixabay.com/get/g1a886865df3c18cae18d8494dc86c2546c89ca8b517fe4bb8e6b404f54b712d0df05e678cdd56f1c6fc71a368dc0c8ac14629ba867342b327047574ac5ff67fa_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "StockSnap",
+    "attribution_required": "false",
+    "search_query": "desk calendar folder",
+    "image_id": "2559708"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 8,
+  "qa_issues": [
+    "The text 'AUGUST 2016' is visible on the calendar. However, per the instructions, since this is part of a standard calendar prop and is minimal/contextual rather than distracting invented text, it is acceptable.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "4d5d379bef45f42f31d65e8d7b05ed58082ad0974eacba89aa36818d9ccda2b7"
+}

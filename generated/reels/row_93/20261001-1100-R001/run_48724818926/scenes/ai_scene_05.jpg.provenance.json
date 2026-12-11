@@ -1,0 +1,35 @@
+{
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modern HR folder beside a desk calendar and capped pen, clean still-life composition.\nLEGAL TOPIC: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا \nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان القانوني، بتلاقي نفسك بتلف في ساقية إجراءات ملهاش آخر لما تلاقي نفسك قدام نزاع قضائي، فكر في 3 علامات تحذيرية قبل ما تاخد الخطوة الأولى: ١ طبيعة العلاقة: هل النزاع ده مدني بحت بين أفر\nCOMPOSITION FORMAT: portrait 9:16; show a clear, concrete visual representation of the specific legal problem, evidence, action, document, or consequence described in the post. Avoid generic legal clichés and unrelated decoration. No added text or labels; keep the main subject clearly \nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: d5005d29f890",
+  "prompt_sha256": "48a11a8081fa813515181e30c38b703b084c614665ca6249b76af7669dabfbdb",
+  "image_sha256": "4d5d379bef45f42f31d65e8d7b05ed58082ad0974eacba89aa36818d9ccda2b7",
+  "image_path": "generated/reels/row_93/20261001-1100-R001/run_48724818926/scenes/ai_scene_05.jpg",
+  "visual_description": "A modern HR folder beside a desk calendar and capped pen, clean still-life composition.",
+  "aspect_ratio": "9:16",
+  "width": 576,
+  "height": 1024,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "calendar, eyeglasses, plan, work, desk, business, office, coffee, calendar, calendar, calendar, calendar, calendar",
+    "source_page": "https://pixabay.com/photos/calendar-eyeglasses-plan-work-desk-2559708/",
+    "source_url": "https://pixabay.com/get/g163ca3a8da90535d71f9b20299a6fe97cd7f4eed7d51a401481aa23998e4fa042d4d46b8e4aba5f8845242980af295b44dc305954772c27d248057a64d006686_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "StockSnap",
+    "attribution_required": "false",
+    "search_query": "folder desk calendar",
+    "image_id": "2559708"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 9,
+  "qa_relevance_score": 9,
+  "qa_issues": [
+    "The generated image contains some calendar text (months/days). However, per the instructions, this is not a defect as the text is functional/generic calendar data rather than 'invented writing' that distracts from the message or includes fake headlines/logos.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "4d5d379bef45f42f31d65e8d7b05ed58082ad0974eacba89aa36818d9ccda2b7"
+}
