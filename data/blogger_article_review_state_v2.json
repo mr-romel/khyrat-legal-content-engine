@@ -121,6 +121,46 @@
       "attempts": 1,
       "failed_at": "2026-12-10T22:44:48.992113+00:00",
       "next_retry_at": "2026-12-11T04:44:48.992113+00:00"
+    },
+    {
+      "id": "486299564912263773",
+      "title": "انتهاء خدمة الموظف العام: 3 عيوب قانونية تُبطل القرار الإداري",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: public employee dismissal employment termination government office انتهاء خدمة الموظف العام; Wikimedia=Wikimedia Commons returned no scene matches for: public employee dismissal employment termination government office انتهاء خدمة الموظف العام; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-11T15:07:11.773285+00:00",
+      "next_retry_at": "2026-12-11T21:07:11.773285+00:00"
+    },
+    {
+      "id": "2888053768011265586",
+      "title": "علامات بطلان قرار انتهاء الخدمة في قانون الخدمة المدنية المصري",
+      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-11T15:08:28.069361+00:00",
+      "next_retry_at": "2026-12-11T21:08:28.069361+00:00"
+    },
+    {
+      "id": "2087786192030937694",
+      "title": "أسباب إلغاء قرار انتهاء خدمة الموظف العام في مصر",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: criminal investigation evidence الغاء قرار انتهاء خدمة الموظف العام; Wikimedia=Wikimedia Commons returned no scene matches for: criminal investigation evidence الغاء قرار انتهاء خدمة الموظف العام; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-11T15:08:42.364656+00:00",
+      "next_retry_at": "2026-12-11T21:08:42.364656+00:00"
+    },
+    {
+      "id": "4673443372724325212",
+      "title": "صحة الاستجواب في التحقيق الجنائي: 4 ضوابط تبطل المحضر قانوناً",
+      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-11T15:10:15.609044+00:00",
+      "next_retry_at": "2026-12-11T21:10:15.609044+00:00"
+    },
+    {
+      "id": "3168672406246965887",
+      "title": "بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب تلغي القرار",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-11T15:12:39.635421+00:00",
+      "next_retry_at": "2026-12-11T21:12:39.635421+00:00"
     }
   ],
   "last_batch_success_count": 0,
