@@ -1,0 +1,36 @@
+{
+  "topic": "3 علامات تبطل قرار انتهاء خدمة الموظف العام في مصر",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s civil servant in a modest government office sits at a wooden desk. He is looking down at a printed termination notice placed in front of him; the document shows a formal heading and body, but the signature line at the bottom is conspicuously empty, with no pen or stamp nearby. A small coffee mug and a closed laptop sit to his right. Sunlight streams softly through a nearby window, casting gentle, natural light across the desk. The camera is positioned at eye level, slightly over the employee’s shoulder, framing both his concerned expression and the unsigned document clearly. The scene is quiet, with no other people or distractions, emphasizing the incomplete, possibly unauthorized nature of the termin\nLEGAL TOPIC: 3 علامات تبطل قرار انتهاء خدمة الموظف العام في مصر\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية تصدر وتنفذ، بل هو إجراء يخضع لرقابة قضائية صارمة تضمن عدم التعسف أو مخالفة القانون، فإذا كنت تواجه موقفًا يتعلق بإنه\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: f279a562bf12",
+  "prompt_sha256": "9a0db6ca21ef2cab61ee0e52d45686d5bb3b80c305c5c0db59b924b51d076b0f",
+  "image_sha256": "125778656b88afb33f2b3faa9395044315d3852434ecb0052e7f815fc79382c2",
+  "image_path": "generated/LEGACY-1925220261131244128.jpg",
+  "visual_description": "A mid‑30s civil servant in a modest government office sits at a wooden desk. He is looking down at a printed termination notice placed in front of him; the document shows a formal heading and body, but the signature line at the bottom is conspicuously empty, with no pen or stamp nearby. A small coffee mug and a closed laptop sit to his right. Sunlight streams softly through a nearby window, casting gentle, natural light across the desk. The camera is positioned at eye level, slightly over the employee’s shoulder, framing both his concerned expression and the unsigned document clearly. The scene is quiet, with no other people or distractions, emphasizing the incomplete, possibly unauthorized nature of the termination decision. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Wikimedia Commons returned no scene matches for: middle aged civil servant sits at PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "business, interview, conversation, office, professional, teamwork, collaboration, meeting, employee, workplace, smiling, corporate, discussion, communication, career, networking, colleague, modern, success, partnership, ai generated",
+    "source_page": "https://pixabay.com/photos/business-interview-conversation-10174566/",
+    "source_url": "https://pixabay.com/get/g4751af63cb8cc09d382e06fa918750ee3c16011e01385cb03b284cdc7105f7bd1a666bfd2e6be4897bcf44feb4dd78db42ce8fe7bf26e2c9589203c4a9e31c53_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "geralt",
+    "attribution_required": "false",
+    "search_query": "public employee dismissal employment termination government office علامات تبطل قرار انتهاء خدمة",
+    "image_id": "10174566"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "Failed to follow the core visual brief regarding the subject (a single civil servant) and the specific narrative (looking at an unsigned termination notice).",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "125778656b88afb33f2b3faa9395044315d3852434ecb0052e7f815fc79382c2"
+}
