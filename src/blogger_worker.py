@@ -746,6 +746,16 @@ def main() -> int:
                 print(f"Blogger historical row left unchanged: row={row_number}; {reason}")
             print(reason)
             continue
+        # Require a verified Egyptian HTTPS legal source before selecting a Blogger row.
+        # A missing/stale source must not make the whole Blogger worker fail after selecting
+        # an otherwise eligible historical post; leave that row untouched for a later refresh.
+        legal_sources = str(row.get("المصادر القانونية", "") or "").strip()
+        if not has_verified_legal_source(legal_sources):
+            print(
+                "Blogger candidate deferred: verified Egyptian legal source missing; "
+                f"row={row_number}; schedule_date={str(row.get('تاريخ النشر', '')).strip()}."
+            )
+            continue
         candidates.append((row_number, row))
 
     if not candidates:
