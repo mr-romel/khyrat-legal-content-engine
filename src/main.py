@@ -566,16 +566,53 @@ def _generate_if_needed(*, service, config, sheet_name, row_number, row, current
         if _contains_foreign_jurisdiction_law(post):
             raise RuntimeError("FOREIGN_JURISDICTION_BLOCKED: generated article contains Moroccan legal rules.")
         if not _topic_post_aligned(topic, post):
-            message = (
-                "TOPIC_CONTENT_MISMATCH: generated post does not match the scheduled legal topic; "
-                f"topic_family={_legal_topic_family(topic)} post_family={_legal_topic_family(post)}"
+            first_family = _legal_topic_family(post)
+            expected_family = _legal_topic_family(topic)
+            print(
+                "TOPIC_ALIGNMENT_REPAIR: first draft rejected before publication; "
+                f"expected={expected_family}; received={first_family}; retry=1"
             )
-            update_row(service, config["sheet_id"], sheet_name, row_number, {
-                "الحالة": "FAILED",
-                "آخر خطأ": message[:1500],
-                "وقت آخر تشغيل": current.isoformat(),
-            })
-            raise RuntimeError(message)
+            repair_context = (
+                previous_context
+                + "\\n\\nMANDATORY LEGAL TOPIC CORRECTION — PRIOR DRAFT REJECTED:"
+                + f"\\nScheduled topic (must control the entire post): {topic}"
+                + f"\\nRequired legal family: {expected_family}"
+                + f"\\nRejected draft family: {first_family}"
+                + "\\nDiscard the prior draft completely. Write a new post ONLY about the scheduled topic and its required legal family. "
+                + "Do not drift into criminal, family, employment, company, contract, rent, or payment law unless that is the scheduled topic. "
+                + "Use only the supplied legal sources for legal propositions. If the topic cannot be supported, state the limitation rather than changing subjects."
+            )
+            repair_brief = build_editorial_brief(
+                topic=topic,
+                legal_sources=legal_sources,
+                previous_context=repair_context,
+            )
+            repaired_result = generate_post(
+                api_key=config["gemini_api_key"],
+                model=config["gemini_model"],
+                topic=topic,
+                legal_sources=legal_sources,
+                previous_context=repair_context,
+                editorial_brief=repair_brief,
+            )
+            repaired_post = str(repaired_result.get("post", "") or "").strip()
+            if _contains_foreign_jurisdiction_law(repaired_post):
+                raise RuntimeError("FOREIGN_JURISDICTION_BLOCKED: repaired draft contains foreign legal rules.")
+            if not repaired_post or not _topic_post_aligned(topic, repaired_post):
+                message = (
+                    "TOPIC_CONTENT_MISMATCH: generated post remained outside the scheduled legal topic after one bounded repair; "
+                    f"topic_family={expected_family} first_post_family={first_family} "
+                    f"repair_post_family={_legal_topic_family(repaired_post)}"
+                )
+                update_row(service, config["sheet_id"], sheet_name, row_number, {
+                    "الحالة": "FAILED",
+                    "آخر خطأ": message[:1500],
+                    "وقت آخر تشغيل": current.isoformat(),
+                })
+                raise RuntimeError(message)
+            result = repaired_result
+            post = repaired_post
+            print("TOPIC_ALIGNMENT_REPAIR: repaired draft passed the same legal-topic gate; continuing normal legal review and publication checks.")
         # Keep the scene brief produced alongside the post: this was the stable,
         # working path before the separate post-to-scene rewrite was introduced.
         image_brief = str(result.get("image_brief", "") or "").strip() or image_brief
