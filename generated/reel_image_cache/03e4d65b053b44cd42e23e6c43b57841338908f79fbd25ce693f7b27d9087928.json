@@ -1,0 +1,55 @@
+{
+  "cache_key": "03e4d65b053b44cd42e23e6c43b57841338908f79fbd25ce693f7b27d9087928",
+  "image_sha256": "4d5d379bef45f42f31d65e8d7b05ed58082ad0974eacba89aa36818d9ccda2b7",
+  "provider": "pixabay",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 10,
+    "relevance_score": 9,
+    "reference_score": 100,
+    "overall_score": 9,
+    "text_detected": true,
+    "detected_text": [
+      "AUGUST",
+      "2016",
+      "SATURDAY",
+      "SUNDAY",
+      "NOTES"
+    ],
+    "composition_findings": [
+      "The image is professionally composed in a 9:16 portrait format, ideal for social media reels.",
+      "The minimalist, high-angle composition provides clear negative space and a clean look."
+    ],
+    "relevance_findings": [
+      "The visual accurately captures the 'still-life' office aesthetic requested in the brief.",
+      "The presence of a calendar symbolizes the passage of time and the 'waiting' aspect mentioned in the legal topic regarding the court process.",
+      "The scene is professionally aligned with the legal publishing context."
+    ],
+    "reference_findings": [
+      "The prompt did not require character reference images; none were used."
+    ],
+    "issues": [
+      "The generated image contains some calendar text (months/days). However, per the instructions, this is not a defect as the text is functional/generic calendar data rather than 'invented writing' that distracts from the message or includes fake headlines/logos.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "regeneration_prompt": "None",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+  },
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "image_brief": "A modern HR folder beside a desk calendar and capped pen, clean still-life composition."
+}

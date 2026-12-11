@@ -1,0 +1,52 @@
+{
+  "cache_key": "b31a85fc32dabb18ed96b1d1df4deff9dcdcfee39453b13d0b92e117b09847a3",
+  "image_sha256": "12b5decaa6d9990e950e6589b0fc11e5aa67bc78280a34736873b4784472b690",
+  "provider": "pixabay",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 3,
+    "relevance_score": 2,
+    "reference_score": 100,
+    "overall_score": 2,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "The image is severely cropped or zoomed, showing only a small portion of a metal desk organizer.",
+      "The primary subjects mentioned in the brief (employment contract folder, blank paper, pen) are completely absent or off-screen.",
+      "The composition fails to provide a readable or contextual scene for the viewer."
+    ],
+    "relevance_findings": [
+      "The visual does not communicate the legal topic or the requested visual brief.",
+      "The image consists only of an abstract close-up of a desk accessory, lacking the requested storytelling elements."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "Subject missing",
+      "Extreme misframing",
+      "Does not meet visual brief requirements",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "regeneration_prompt": "A clean, professional 9:16 portrait orientation photo of an office desk. In the frame, place a neat employment contract folder, some blank sheets of paper, and a fountain pen. Ensure the composition is centered and well-framed so that the items are clearly visible to represent a legal setting. Professional studio lighting, minimalistic background.",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "qa_policy_override": "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  },
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "image_brief": "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing."
+}

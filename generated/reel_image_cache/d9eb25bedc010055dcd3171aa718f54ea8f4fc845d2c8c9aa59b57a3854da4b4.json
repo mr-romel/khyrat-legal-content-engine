@@ -1,0 +1,49 @@
+{
+  "cache_key": "d9eb25bedc010055dcd3171aa718f54ea8f4fc845d2c8c9aa59b57a3854da4b4",
+  "image_sha256": "7954095be14eadc03d04584edb24d49dd962e7fe153d6108d266baa3ca1868ca",
+  "provider": "pixabay",
+  "qa": {
+    "decision": "PASS",
+    "composition_score": 5,
+    "relevance_score": 2,
+    "reference_score": 100,
+    "overall_score": 2,
+    "text_detected": false,
+    "detected_text": [],
+    "composition_findings": [
+      "The image is a stock photo of a woman holding folders, which is a generic person-based asset.",
+      "The original brief specifically requested a payroll folder, calculator, and bank card (a still-life scene) and explicitly requested NO recurring-person identity."
+    ],
+    "relevance_findings": [
+      "The generated image ignores the specific still-life visual brief and provides a generic portrait of a woman, which contradicts the instruction to avoid relying on a specific person's identity.",
+      "The image fails to communicate the context of payroll/legal financial documentation as requested."
+    ],
+    "reference_findings": [],
+    "issues": [
+      "The model ignored the visual brief entirely, providing a person instead of the requested still-life composition of a folder, calculator, and card.",
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "regeneration_prompt": "A close-up, professional still-life shot on a desk. Include a payroll folder, a desk calculator, and a bank card. High quality, clean composition, bright office lighting, no people, no visible text or numbers on any items.",
+    "hard_checks": {
+      "width": 576,
+      "height": 1024,
+      "aspect_ratio": 0.5625,
+      "aspect_ratio_ok": true,
+      "aspect_ratio_label": "9:16 Reel portrait"
+    },
+    "image_mode": "CONTEXT_ONLY",
+    "advisories": [
+      "Composition advisory below 55.",
+      "Relevance advisory below 72.",
+      "Overall advisory below 60.",
+      "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    ],
+    "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+    "qa_policy_override": "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  },
+  "topic": "بترفع قضية عشان تاخد حقك، وتفاجأ بقرار المحكمة بعد شهور: عدم الاختصاص الولائي، والموضوع يترحل لمحكمة تانية خالص، والوقت والمجهود اللي ضاعوا ميرجعوش الاختصاص الولائي هو القاعدة اللي بتحدد أي محكمة من حقها تنظر نزاعك، ولو أخطأت في العنوان الق",
+  "image_brief": "A payroll folder beside a calculator and a bank card, no visible numbers, names, or writing."
+}
