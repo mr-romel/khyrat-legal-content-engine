@@ -161,6 +161,46 @@
       "attempts": 1,
       "failed_at": "2026-12-11T15:12:39.635421+00:00",
       "next_retry_at": "2026-12-11T21:12:39.635421+00:00"
+    },
+    {
+      "id": "6937060640237457629",
+      "title": "انتهاء الخدمة في الخدمة المدنية: 3 علامات تحذيرية قبل التوقيع",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: public employee dismissal government office قرارات انتهاء الخدمة المدنية عيوب تبطل; Wikimedia=Wikimedia Commons returned no scene matches for: public employee dismissal government office قرارات انتهاء الخدمة المدنية عيوب تبطل; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-12T09:34:29.143526+00:00",
+      "next_retry_at": "2026-12-12T15:34:29.143526+00:00"
+    },
+    {
+      "id": "3067791321778884688",
+      "title": "انتهاء الخدمة في قانون الخدمة المدنية: 3 ضوابط تمنع بطلان القرار",
+      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: المادة 69",
+      "attempts": 1,
+      "failed_at": "2026-12-12T09:35:18.337064+00:00",
+      "next_retry_at": "2026-12-12T15:35:18.337064+00:00"
+    },
+    {
+      "id": "2350646565994949702",
+      "title": "إنهاء خدمة الموظف العام: 3 علامات تحذيرية لاتخاذ القرار",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-12T09:35:24.147122+00:00",
+      "next_retry_at": "2026-12-12T15:35:24.147122+00:00"
+    },
+    {
+      "id": "2110698456750394354",
+      "title": "3 علامات تحذيرية قبل توقيع قرار انتهاء الخدمة في القانون المصري",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: public employee dismissal government office قرار انتهاء الخدمة تجنب الالغاء القضائي; Wikimedia=Wikimedia Commons returned no scene matches for: public employee dismissal government office قرار انتهاء الخدمة تجنب الالغاء القضائي; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-12T09:36:27.316053+00:00",
+      "next_retry_at": "2026-12-12T15:36:27.316053+00:00"
+    },
+    {
+      "id": "2988183209671366196",
+      "title": "بطلان قرار إنهاء خدمة الموظف العام: 3 أسباب أمام القضاء الإداري",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-12T09:38:50.020884+00:00",
+      "next_retry_at": "2026-12-12T15:38:50.020884+00:00"
     }
   ],
   "last_batch_success_count": 0,
