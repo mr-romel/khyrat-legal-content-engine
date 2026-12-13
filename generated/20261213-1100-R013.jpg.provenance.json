@@ -1,0 +1,25 @@
+{
+  "topic": "تنفيذ الحكم الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A thoughtful adult sits at a simple wooden kitchen table, surrounded by three printed sheets spread out in front of them. The left sheet is a formal‑looking judgment with a bold heading and a clear, numbered list of steps; the middle sheet bears a large official‑type stamp and a thick red seal, suggesting a formal announcement; the right sheet has a bright red sticky note attached and a scribbled line crossing out part of the text, indicating a new obstacle that has appeared. A wall clock behind the person shows the minute hand barely moving, emphasizing the painfully slow progress of execution. Through a nearby window, a modest low‑rise government office building with a small flag on its roof is visible under \nLEGAL TOPIC: تنفيذ الحكم الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: كسبت حكم إداري نهائي ضد جهة حكومية، لكن التنفيذ واقف أو بيتحرك ببطء شديد، ده وضع بيخلي صاحب الشأن في حيرة بين انتظار الإجراءات الإدارية أو اللجوء \nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 04d92ce1cc6a",
+  "prompt_sha256": "b1f2dbb9e8494d93f9e81ba5d61ea43db7c521fa69fb2bbb5382409fafd102a1",
+  "image_sha256": "9a4f026bb8eb516013d472305e56164ccd15d94be280731c8773b90b031354c1",
+  "image_path": "generated/20261213-1100-R013.jpg",
+  "visual_description": "A thoughtful adult sits at a simple wooden kitchen table, surrounded by three printed sheets spread out in front of them. The left sheet is a formal‑looking judgment with a bold heading and a clear, numbered list of steps; the middle sheet bears a large official‑type stamp and a thick red seal, suggesting a formal announcement; the right sheet has a bright red sticky note attached and a scribbled line crossing out part of the text, indicating a new obstacle that has appeared. A wall clock behind the person shows the minute hand barely moving, emphasizing the painfully slow progress of execution. Through a nearby window, a modest low‑rise government office building with a small flag on its roof is visible under soft late‑afternoon light. The person leans forward, hand supporting their chin, eyes focused on the papers, conveying uncertainty about whether to wait or pursue another step. The scene is captured from a slightly off‑center, eye‑level perspective that includes the table, documents, clock, and window in one clean composition, illuminated by natural daylight streaming in, casting gentle shadows.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "business, professional, office, workplace, corporate, woman, entrepreneur, manager, employee, laptop, documents, coffee, modern office, confident, workspace, office environment, portrait of woman, smiling, motivation",
+    "source_page": "https://pixabay.com/photos/business-professional-office-10096664/",
+    "source_url": "https://pixabay.com/get/gcb29d7c100c19b90adb52a3feab6479c6eafa081d19118a3b4bf7cc8e9603afce432c14be2fa2f0951c147f5c47f4e6aa3147d073abb773a745682de097f7764_1280.png",
+    "license": "Pixabay Content License",
+    "artist": "ipsglobal",
+    "attribution_required": "false",
+    "search_query": "government office documents",
+    "image_id": "10096664"
+  }
+}
