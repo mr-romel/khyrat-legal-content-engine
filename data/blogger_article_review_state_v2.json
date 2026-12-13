@@ -241,6 +241,46 @@
       "attempts": 1,
       "failed_at": "2026-12-13T04:30:01.705271+00:00",
       "next_retry_at": "2026-12-13T10:30:01.705271+00:00"
+    },
+    {
+      "id": "8888476074886354528",
+      "title": "إنهاء خدمة الموظف العام: 3 علامات تحذيرية أساسية",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-13T21:34:08.884092+00:00",
+      "next_retry_at": "2026-12-14T03:34:08.884092+00:00"
+    },
+    {
+      "id": "6856703706197572751",
+      "title": "مخالفات الضيافة بالحج: الأثر القانوني على شركات السياحة المصرية",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-13T21:34:12.418179+00:00",
+      "next_retry_at": "2026-12-14T03:34:12.418179+00:00"
+    },
+    {
+      "id": "3551136673921945725",
+      "title": "إنهاء الخدمة في القطاع العام: 3 علامات تحذيرية",
+      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون رقم 81 لسنة 2016 | إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: المادة 69 | إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: المادة 70",
+      "attempts": 1,
+      "failed_at": "2026-12-13T21:34:41.573227+00:00",
+      "next_retry_at": "2026-12-14T03:34:41.573227+00:00"
+    },
+    {
+      "id": "8630297368528573090",
+      "title": "ضوابط إنهاء الخدمة في قانون الخدمة المدنية: 3 تحذيرات قانونية",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: public employee dismissal employment termination government office انهاء الخدمة بقانون المدنية; Wikimedia=Wikimedia Commons returned no scene matches for: public employee dismissal employment termination government office انهاء الخدمة بقانون المدنية; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-13T21:35:25.986418+00:00",
+      "next_retry_at": "2026-12-14T03:35:25.986418+00:00"
+    },
+    {
+      "id": "4619485965635415140",
+      "title": "بطلان قرار انتهاء خدمة الموظف العام: 3 عيوب تُسقطه إدارياً",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-13T21:37:52.023083+00:00",
+      "next_retry_at": "2026-12-14T03:37:52.023083+00:00"
     }
   ],
   "last_batch_success_count": 0,
