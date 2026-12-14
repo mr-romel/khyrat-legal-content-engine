@@ -1,5 +1,6 @@
 from __future__ import annotations
 import os
+import hashlib
 from datetime import date, timedelta
 from typing import Any
 from google.oauth2.service_account import Credentials
@@ -89,7 +90,9 @@ def build_opportunities(rows: list[dict[str,Any]]) -> list[list[str]]:
         reason="صفحة بين 8 و20 مع طلب بحث واضح" if action=="REFRESH_EXISTING" else (
             "طلب بحث واعد يحتاج تغطية أو صفحة داعمة" if action=="CREATE_SUPPORTING_ARTICLE"
             else "انطباعات مرتفعة ونسبة نقر منخفضة")
-        oid="OPP-"+str(abs(hash((r["query"],r["page"])))%10**12).zfill(12)
+        stable_key = str(r["query"]).strip().casefold() + "\n" + str(r["page"]).strip().rstrip("/")
+        digest = hashlib.sha256(stable_key.encode("utf-8")).hexdigest()[:12].upper()
+        oid = "OPP-" + digest
         output.append([oid,r["query"],r["page"],action,f'{r["opportunity"]:.2f}',reason,action,"OPEN",date.today().isoformat()])
     return output
 
@@ -130,18 +133,36 @@ def write_snapshot(rows: list[dict[str,Any]], service, spreadsheet_id: str) -> N
                          ("MonetizationMap",MONETIZATION_HEADERS)):
         _ensure_sheet(service,spreadsheet_id,name,headers)
     stamp=date.today().isoformat()
-    existing=get_values(service,spreadsheet_id,"SearchConsole!A:J")
-    seen={(str(r[1]).strip(),str(r[2]).strip(),str(r[0]).strip()) for r in existing[1:] if len(r)>=3}
-    for r in rows:
-        key=(r["query"],r["page"],stamp)
-        if key not in seen:
-            _append(service,spreadsheet_id,"SearchConsole",[stamp,r["query"],r["page"],f'{r["clicks"]:.2f}',
-                f'{r["impressions"]:.2f}',f'{r["ctr"]:.4f}',f'{r["position"]:.2f}',r["intent"],
-                f'{r["opportunity"]:.2f}',"GOOGLE_SEARCH_CONSOLE"])
-    for r in build_keyword_rows(rows): _append(service,spreadsheet_id,"KeywordMap",r)
-    for r in build_opportunities(rows): _append(service,spreadsheet_id,"ContentOpportunities",r)
-    for r in build_refresh_queue(rows): _append(service,spreadsheet_id,"ContentRefreshQueue",r)
-    for r in _monetization_rows(rows): _append(service,spreadsheet_id,"MonetizationMap",r)
+
+    def append_missing(sheet_name: str, columns: str, candidates: list[list[str]], key_indexes: tuple[int, ...]) -> int:
+        # Repeated scheduled runs on the same day must not duplicate rows.
+        existing_rows = get_values(service, spreadsheet_id, f"{sheet_name}!{columns}")
+        known = {
+            tuple(str(row[index]).strip() for index in key_indexes)
+            for row in (existing_rows[1:] if existing_rows else [])
+            if len(row) > max(key_indexes)
+        }
+        added = 0
+        for candidate in candidates:
+            key = tuple(str(candidate[index]).strip() for index in key_indexes)
+            if key in known:
+                continue
+            _append(service, spreadsheet_id, sheet_name, candidate)
+            known.add(key)
+            added += 1
+        return added
+
+    search_rows = [[stamp,r["query"],r["page"],f'{r["clicks"]:.2f}',
+                    f'{r["impressions"]:.2f}',f'{r["ctr"]:.4f}',f'{r["position"]:.2f}',r["intent"],
+                    f'{r["opportunity"]:.2f}',"GOOGLE_SEARCH_CONSOLE"] for r in rows]
+    counts = {
+        "search_console": append_missing("SearchConsole", "A:J", search_rows, (0, 1, 2)),
+        "keyword_map": append_missing("KeywordMap", "A:M", build_keyword_rows(rows), (0, 1, 12)),
+        "opportunities": append_missing("ContentOpportunities", "A:I", build_opportunities(rows), (0,)),
+        "refresh_queue": append_missing("ContentRefreshQueue", "A:I", build_refresh_queue(rows), (0, 1, 8)),
+        "monetization_map": append_missing("MonetizationMap", "A:F", _monetization_rows(rows), (0, 1)),
+    }
+    print("SEARCH_CONSOLE_SNAPSHOT_APPEND_COUNTS=" + str(counts))
 
 def run(days: int=28) -> dict[str,int]:
     from sheets import create_service
