@@ -39,6 +39,34 @@ def _score(clicks: float, impressions: float, ctr: float, position: float) -> fl
     position_window=25 if 5 <= position <= 20 else 10 if position < 30 else 0
     return round(min(100.0,demand+click_signal+ctr_gap+position_window),2)
 
+def query_search_console_totals(days: int = 28) -> dict[str, float]:
+    """Fetch the site-level aggregate separately from query/page dimension rows.
+
+    Search Analytics dimension rows can be incomplete (including anonymized
+    queries and row limits), so their sums must never be presented as site totals.
+    """
+    site = _site_url()
+    if not site:
+        raise RuntimeError("SEARCH_CONSOLE_SITE_URL is missing.")
+    end = date.today() - timedelta(days=2)
+    start = end - timedelta(days=max(1, days) - 1)
+    response = _service().searchanalytics().query(siteUrl=site, body={
+        "startDate": start.isoformat(),
+        "endDate": end.isoformat(),
+        "dataState": "final",
+    }).execute()
+    rows = response.get("rows", []) or []
+    if not rows:
+        return {"clicks": 0.0, "impressions": 0.0, "ctr": 0.0, "position": 0.0}
+    row = rows[0]
+    return {
+        "clicks": float(row.get("clicks", 0) or 0),
+        "impressions": float(row.get("impressions", 0) or 0),
+        "ctr": float(row.get("ctr", 0) or 0),
+        "position": float(row.get("position", 0) or 0),
+    }
+
+
 def query_search_console(days: int=28,row_limit: int=25000) -> list[dict[str,Any]]:
     site=_site_url()
     if not site: raise RuntimeError("SEARCH_CONSOLE_SITE_URL is missing.")
@@ -164,9 +192,22 @@ def write_snapshot(rows: list[dict[str,Any]], service, spreadsheet_id: str) -> N
     }
     print("SEARCH_CONSOLE_SNAPSHOT_APPEND_COUNTS=" + str(counts))
 
-def run(days: int=28) -> dict[str,int]:
+def run(days: int=28) -> dict[str,Any]:
     from sheets import create_service
-    rows=query_search_console(days=days)
+    totals = query_search_console_totals(days=days)
+    rows = query_search_console(days=days)
+    dimension_sums = {
+        "clicks": round(sum(row["clicks"] for row in rows), 2),
+        "impressions": round(sum(row["impressions"] for row in rows), 2),
+    }
     sheet_service=create_service(_service_account_info())
     write_snapshot(rows,sheet_service,_sheet_id())
-    return {"rows":len(rows),"opportunities":len(build_opportunities(rows)),"refresh_items":len(build_refresh_queue(rows)),"monetization":len(_monetization_rows(rows))}
+    return {
+        "rows": len(rows),
+        "opportunities": len(build_opportunities(rows)),
+        "refresh_items": len(build_refresh_queue(rows)),
+        "monetization": len(_monetization_rows(rows)),
+        "site_totals": totals,
+        "query_page_dimension_sums": dimension_sums,
+        "dimension_coverage_note": "Site totals are authoritative for the property-level summary; query/page rows can be incomplete and must not be summed as site totals.",
+    }
