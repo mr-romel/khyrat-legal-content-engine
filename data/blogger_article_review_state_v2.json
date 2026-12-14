@@ -281,6 +281,46 @@
       "attempts": 1,
       "failed_at": "2026-12-13T21:37:52.023083+00:00",
       "next_retry_at": "2026-12-14T03:37:52.023083+00:00"
+    },
+    {
+      "id": "8909240582107394962",
+      "title": "الأثر القانوني لقرارات وزارة الإسكان على المشروعات التراثية",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-14T14:02:46.694462+00:00",
+      "next_retry_at": "2026-12-14T20:02:46.694462+00:00"
+    },
+    {
+      "id": "7479047820488286838",
+      "title": "ما تأثير قرارات وزارة الإسكان على المشروعات التراثية في مصر؟",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-14T14:02:59.226707+00:00",
+      "next_retry_at": "2026-12-14T20:02:59.226707+00:00"
+    },
+    {
+      "id": "5181222951762020683",
+      "title": "بطلان قرار انتهاء خدمة الموظف العام: 3 أسباب أمام القضاء الإداري",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-14T14:03:05.283735+00:00",
+      "next_retry_at": "2026-12-14T20:03:05.283735+00:00"
+    },
+    {
+      "id": "7006066490144867181",
+      "title": "قرار إنهاء الخدمة في مصر: 3 علامات تحذيرية لبطلان القرار",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: انهاء الخدمة علامات تحذيرية لبطلان القرار; Wikimedia=Wikimedia Commons returned no scene matches for: انهاء الخدمة علامات تحذيرية لبطلان القرار; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-14T14:04:23.703029+00:00",
+      "next_retry_at": "2026-12-14T20:04:23.703029+00:00"
+    },
+    {
+      "id": "5841030522425018074",
+      "title": "إنهاء خدمة الموظف العام: 3 عيوب قانونية تؤدي لإلغاء القرار",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: criminal investigation evidence public employee dismissal employment termination; Wikimedia=Wikimedia Commons returned no scene matches for: criminal investigation evidence public employee dismissal employment termination; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-14T14:06:51.150236+00:00",
+      "next_retry_at": "2026-12-14T20:06:51.150236+00:00"
     }
   ],
   "last_batch_success_count": 0,
