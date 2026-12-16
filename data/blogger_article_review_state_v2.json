@@ -361,6 +361,46 @@
       "attempts": 1,
       "failed_at": "2026-12-16T08:37:12.986947+00:00",
       "next_retry_at": "2026-12-16T14:37:12.986947+00:00"
+    },
+    {
+      "id": "2907136596999153717",
+      "title": "قرارات وزارة الإسكان للتراث: ما يلزمك قانونيًا لتطوير مشروعك",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-16T21:03:51.776645+00:00",
+      "next_retry_at": "2026-12-17T03:03:51.776645+00:00"
+    },
+    {
+      "id": "3583324330998653263",
+      "title": "قرارات وزارة الإسكان للمشروعات التراثية: المتطلبات القانونية",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-16T21:04:05.126971+00:00",
+      "next_retry_at": "2026-12-17T03:04:05.126971+00:00"
+    },
+    {
+      "id": "2766206195487260749",
+      "title": "قرارات وزارة الإسكان للمشروعات التراثية في مصر: ما يلزم قانوناً",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-16T21:04:19.914810+00:00",
+      "next_retry_at": "2026-12-17T03:04:19.914810+00:00"
+    },
+    {
+      "id": "5650109791390455625",
+      "title": "سعر الخبز المدعم في مصر: الضوابط القانونية لقرارات التموين",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-16T21:04:32.920229+00:00",
+      "next_retry_at": "2026-12-17T03:04:32.920229+00:00"
+    },
+    {
+      "id": "7829810270660692418",
+      "title": "تطوير العقارات التراثية بمصر: الضوابط والقوانين المنظمة للمشروعات",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-16T21:07:04.199221+00:00",
+      "next_retry_at": "2026-12-17T03:07:04.199221+00:00"
     }
   ],
   "last_batch_success_count": 0,
