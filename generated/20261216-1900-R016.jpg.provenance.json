@@ -1,0 +1,25 @@
+{
+  "topic": "تحريك الدعوى الجنائية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a gender‑neutral adult seated at a simple wooden table in a modest, naturally lit living‑room. The person is leaning slightly forward, holding a pen and tapping a handwritten checklist on a small notepad. In front of them lie a neat stack of printed documents tied with a paper clip, an open laptop displaying a blank screen, and a steaming coffee mug. A wall clock with clear hands hangs behind the person, indicating that time is being considered. Soft daylight streams through a nearby window, casting gentle, even illumination across the table while the background remains softly out‑of‑focus, emphasizing the act of carefully reviewing the steps before filing a complaint.\nLEGAL TOPIC: تحريك الدعوى الجنائية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تحريك الدعوى الجنائية ليس مجرد إجراء روتيني يبدأ بتقديم بلاغ، بل هو مسار قانوني دقيق يتطلب ترتيباً معيناً للخطوات لضمان قبول الدعوى واستمرارها. قبل أن تندفع في \nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 220c4e72de4c",
+  "prompt_sha256": "adb4b61829363545cc5bd2a5e6d5ad251fc7b42056ddc15358027b4b07cb7373",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "image_path": "generated/20261216-1900-R016.jpg",
+  "visual_description": "A mid‑shot, eye‑level view of a gender‑neutral adult seated at a simple wooden table in a modest, naturally lit living‑room. The person is leaning slightly forward, holding a pen and tapping a handwritten checklist on a small notepad. In front of them lie a neat stack of printed documents tied with a paper clip, an open laptop displaying a blank screen, and a steaming coffee mug. A wall clock with clear hands hangs behind the person, indicating that time is being considered. Soft daylight streams through a nearby window, casting gentle, even illumination across the table while the background remains softly out‑of‑focus, emphasizing the act of carefully reviewing the steps before filing a complaint.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "body, crime, criminal, dead, human, investigation, man, murder, outline, police, scene, silhouette, brown police, brown death, brown body, brown human",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g5d86b678faabc97afa59a08d75f67791200aaab0e9894cba42985550f3c668eb0017d5b4bedf73ff5364ac7fc90174a8_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "criminal investigation evidence تحريك الدعوي الجنائية زاوية جديدة checklist",
+    "image_id": "20569"
+  }
+}
