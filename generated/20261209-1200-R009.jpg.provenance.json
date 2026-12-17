@@ -2,36 +2,35 @@
   "topic": "تمييز العقد الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A casually dressed professional in their thirties sits at a modern wooden desk in a bright office. On the desk lies an open multi‑page contract; a red pen rests on the pages with its tip pressing a highlighted clause. Beside the contract is a small scale model of a public school—a building with a playground, windows, and a flagpole—that clearly signals a public facility. Through a large window behind the person, the façade of a municipal building with columns is visible under natural daylight. The camera is positioned at eye level, slightly to the right, framing the contract and the school model in the foreground while the city‑hall exterior forms a soft backdrop, illuminated by soft, natural light.\nLEGAL TOPIC: تمييز العقد الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: هل كل عقد بتوقعه مع جهة حكومية يعتبر عقد إداري؟ الإجابة المختصرة هي لا، لأن التكييف القانوني للعقد مش بيعتمد على صفة الطرف المتعاقد لوحده، لكن بيعتمد على طبيعة ال\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 708238885455",
-  "prompt_sha256": "fceede8dc2344fa2622767c0b98c40d17ee836a41e3101bdefb2ea7a81c65d85",
-  "image_sha256": "104dd8ed3233be4db55952ef033f017e4321fa99dd62e396d88b73d36ab714fd",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a casually dressed adult sitting at a wooden desk in a bright, modern office. The person’s right hand rests on an open contract paper, while the left hand holds a pen poised over the page, suggesting careful review. In front of the contract, a small, detailed scale model of a public facility—a municipal water‑treatment plant with visible tanks and pipes—sits on a white tray, clearly indicating a “public asset.” Beside the model, a plain‑looking box of generic office supplies (e.g., a stapler, a stack of blank sheets) represents ordinary civil‑law transactions. The desk is illuminated by natural daylight streaming through a nearby window, casting soft shadows that highlight the cont\nLEGAL TOPIC: تمييز العقد الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: هل كل عقد تبرمه جهة حكومية يعتبر عقدًا إداريًا يخضع لقواعد القانون العام؟ الإجابة المختصرة هي لا، فالعقد الإداري له طبيعة خاصة تتحدد بوجود طرف إ\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 792e0e3d13f1",
+  "prompt_sha256": "791ef251965cd35f55118aec471684c1d3c30e70daf1b04c20eb5a3d8a9e3f52",
+  "image_sha256": "2bc92c5037000329c5e1592edd5a1dc5936e29706c842aff306d2b86145e8fb6",
   "image_path": "generated/20261209-1200-R009.jpg",
-  "visual_description": "A casually dressed professional in their thirties sits at a modern wooden desk in a bright office. On the desk lies an open multi‑page contract; a red pen rests on the pages with its tip pressing a highlighted clause. Beside the contract is a small scale model of a public school—a building with a playground, windows, and a flagpole—that clearly signals a public facility. Through a large window behind the person, the façade of a municipal building with columns is visible under natural daylight. The camera is positioned at eye level, slightly to the right, framing the contract and the school model in the foreground while the city‑hall exterior forms a soft backdrop, illuminated by soft, natural light.",
+  "visual_description": "A mid‑shot, eye‑level view of a casually dressed adult sitting at a wooden desk in a bright, modern office. The person’s right hand rests on an open contract paper, while the left hand holds a pen poised over the page, suggesting careful review. In front of the contract, a small, detailed scale model of a public facility—a municipal water‑treatment plant with visible tanks and pipes—sits on a white tray, clearly indicating a “public asset.” Beside the model, a plain‑looking box of generic office supplies (e.g., a stapler, a stack of blank sheets) represents ordinary civil‑law transactions. The desk is illuminated by natural daylight streaming through a nearby window, casting soft shadows that highlight the contract and the model. The background is uncluttered, with a simple wall and a potted plant, keeping focus on the contract review and the contrast between a public‑facility‑related agreement and a routine private deal. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Failed to follow the visual brief's instructions regarding the inclusion of the school model and municipal building. | Generated legible, distracting English text ('EXECUTED THE', 'BUYER') which is not relevant to the requested Arabic legal context. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. | Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "signature contract, close-up, tool, sign, contract, signature, pen, office, business, note, notary, service, pencil, paper, purchase, writing, message, testament, text, letter, closeup, communication, conclusion, certificate, career, corporation, agreement, handwriting, document, finance, bank contract, gray office, gray paper, gray writing, gray community, gray finance, gray communication, gray bank, gray letter, gray tools, gray document, gray note, gray service, contract, notary, notary, notary, notary, notary",
-    "source_page": "https://pixabay.com/photos/signature-contract-close-up-tool-2654081/",
-    "source_url": "https://pixabay.com/get/ge7f6128124c350dd37a2de0f5e56e2a1fe69624667f1308456bae3fc152e11f633fe3009f3a49e1ae4f82cbe0052b194be92625e61e7eafb65bc1b903876ac29_1280.jpg",
+    "title": "fire-hydrant, hydrant, red, street, urban, water, safety, emergency, infrastructure, metal, outdoor, sidewalk, closeup, equipment, utility, public, city, painted, standpipe, protection",
+    "source_page": "https://pixabay.com/photos/fire-extinguisher-america-hydrant-1265399/",
+    "source_url": "https://pixabay.com/get/gd4c0e6e5d38122dcdd5fe78de972b040e8f6895abe46db463649cadab30f92dfef49c8934c9fb12e0410f0408b1a98e640742676b7cbc35226a0adf5de08482f_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "AbsolutVision",
+    "artist": "AllesPappe",
     "attribution_required": "false",
-    "search_query": "contract agreement signed documents تمييز العقد الاداري زاوية جديدة علامات",
-    "image_id": "2654081"
+    "search_query": "criminal investigation evidence public utility water treatment contract agreement",
+    "image_id": "1265399"
   },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 2,
-  "qa_relevance_score": 2,
+  "qa_overall_score": 15,
+  "qa_relevance_score": 10,
   "qa_issues": [
-    "Failed to follow the visual brief's instructions regarding the inclusion of the school model and municipal building.",
-    "Generated legible, distracting English text ('EXECUTED THE', 'BUYER') which is not relevant to the requested Arabic legal context.",
+    "The generated output is a stock photo of a fire hydrant, which does not match the prompt or visual brief in any capacity.",
+    "Contains unnecessary, legible English text on the fire hydrant.",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "104dd8ed3233be4db55952ef033f017e4321fa99dd62e396d88b73d36ab714fd"
+  "qa_checked_image_sha256": "2bc92c5037000329c5e1592edd5a1dc5936e29706c842aff306d2b86145e8fb6"
 }
