@@ -401,6 +401,30 @@
       "attempts": 1,
       "failed_at": "2026-12-16T21:07:04.199221+00:00",
       "next_retry_at": "2026-12-17T03:07:04.199221+00:00"
+    },
+    {
+      "id": "6504965779798723859",
+      "title": "قرارات المباني التراثية بمصر: الأثر القانوني وضوابط الترخيص",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-17T05:51:44.247114+00:00",
+      "next_retry_at": "2026-12-17T11:51:44.247114+00:00"
+    },
+    {
+      "id": "842628854701225960",
+      "title": "ما هو الأثر القانوني لقرارات وزارة الإسكان على المشروعات التراثية في مصر؟",
+      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون رقم 106 لسنة 1976",
+      "attempts": 1,
+      "failed_at": "2026-12-17T05:52:03.846674+00:00",
+      "next_retry_at": "2026-12-17T11:52:03.846674+00:00"
+    },
+    {
+      "id": "2871257010327223375",
+      "title": "قرارات وزارة الإسكان للمشروعات التراثية في مصر: ما يلزمك معرفته",
+      "error": "All configured text AI providers failed or could not support this request. groq: RuntimeError (429) | openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-17T05:53:15.953019+00:00",
+      "next_retry_at": "2026-12-17T11:53:15.953019+00:00"
     }
   ],
   "last_batch_success_count": 0,
