@@ -425,6 +425,46 @@
       "attempts": 1,
       "failed_at": "2026-12-17T05:53:15.953019+00:00",
       "next_retry_at": "2026-12-17T11:53:15.953019+00:00"
+    },
+    {
+      "id": "4445212328133559426",
+      "title": "قرارات وزارة الإسكان في المناطق التراثية: ما يلزم المستثمرين قانوناً",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: heritage building historic building preservation housing project urban planning; Wikimedia=Wikimedia Commons returned no scene matches for: heritage building historic building preservation housing project urban planning; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 1,
+      "failed_at": "2026-12-17T13:05:23.132372+00:00",
+      "next_retry_at": "2026-12-17T19:05:23.132372+00:00"
+    },
+    {
+      "id": "1763256233999031404",
+      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام وضوابطه القانونية",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-17T13:05:29.579108+00:00",
+      "next_retry_at": "2026-12-17T19:05:29.579108+00:00"
+    },
+    {
+      "id": "4089831314772743688",
+      "title": "أسباب بطلان قرار انتهاء خدمة الموظف العام في القانون المصري",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-17T13:05:35.619863+00:00",
+      "next_retry_at": "2026-12-17T19:05:35.619863+00:00"
+    },
+    {
+      "id": "6948268495897498289",
+      "title": "إنهاء خدمة الموظف العام: 3 علامات تحذيرية قبل القرار",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-17T13:05:48.014479+00:00",
+      "next_retry_at": "2026-12-17T19:05:48.014479+00:00"
+    },
+    {
+      "id": "7289141447725201807",
+      "title": "البناء في المناطق التراثية بمصر: شروط الترخيص والمخاطر القانونية",
+      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون رقم 106 لسنة 1976",
+      "attempts": 1,
+      "failed_at": "2026-12-17T13:08:26.902384+00:00",
+      "next_retry_at": "2026-12-17T19:08:26.902384+00:00"
     }
   ],
   "last_batch_success_count": 0,
