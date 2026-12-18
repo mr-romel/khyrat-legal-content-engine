@@ -1,0 +1,25 @@
+{
+  "topic": "تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modern office desk bathed in soft natural light from a nearby window. From a slightly elevated 45‑degree angle, the view shows a person (gender‑neutral, professional attire) seated and focused on a laptop. The laptop screen displays a digital document: a clean PDF page with a faint blue electronic‑signature stamp in the lower right corner and a small overlay panel indicating metadata fields. To the right of the laptop lie a forensic USB capture device and a compact external hard drive, both plugged into the laptop. In front of the laptop, a printed copy of the same document rests under a transparent protective sleeve, and a handheld magnifying glass is placed on the paper, emphasizing careful examination. The\nLEGAL TOPIC: تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تزوير المحررات الإلكترونية مش مجرد خطأ تقني أو تلاعب في بيانات، ده فعل بيغير المركز القانوني للمستندات اللي بتعتمد عليها في تعاملاتك اليومية \nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1fe88c4c01f2",
+  "prompt_sha256": "9445d603e1b4a3c35f87525993752d554efe1e7cd6d30f997c6a792b98409d41",
+  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "image_path": "generated/20261218-1600-R018.jpg",
+  "visual_description": "A modern office desk bathed in soft natural light from a nearby window. From a slightly elevated 45‑degree angle, the view shows a person (gender‑neutral, professional attire) seated and focused on a laptop. The laptop screen displays a digital document: a clean PDF page with a faint blue electronic‑signature stamp in the lower right corner and a small overlay panel indicating metadata fields. To the right of the laptop lie a forensic USB capture device and a compact external hard drive, both plugged into the laptop. In front of the laptop, a printed copy of the same document rests under a transparent protective sleeve, and a handheld magnifying glass is placed on the paper, emphasizing careful examination. The composition keeps the workspace tidy, with subtle shadows and a warm, evenly diffused lighting that highlights the screen and the printed page without any visible text, numbers, or logos.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "crime-scene, body-outline, chalk-outline, forensic, investigation, murder, homicide, detective, evidence, police, victim, death, silhouette, outline, pavement, concrete, brown, staged, mystery, noir",
+    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
+    "source_url": "https://pixabay.com/get/g446fdffa5a78622b772360313f993ba4abfdf2265b9474bdcf91c5898def0a4f950613b52cd9b8afd9e8659fe237bc59_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "criminal investigation evidence document forgery forensic document examination تزوير المحررات",
+    "image_id": "20569"
+  }
+}
