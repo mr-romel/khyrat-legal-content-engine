@@ -461,14 +461,6 @@
       "next_retry_at": "2026-12-17T19:08:26.902384+00:00"
     },
     {
-      "id": "3285725174597808540",
-      "title": "قرارات وزارة الإسكان ومشروعات التراث: الأثر القانوني",
-      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون رقم 106 لسنة 1976",
-      "attempts": 1,
-      "failed_at": "2026-12-17T22:06:11.574239+00:00",
-      "next_retry_at": "2026-12-18T04:06:11.574239+00:00"
-    },
-    {
       "id": "8682815166783960361",
       "title": "قرارات وزارة الإسكان في المشروعات التراثية: القواعد القانونية في مصر",
       "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
@@ -491,9 +483,49 @@
       "attempts": 2,
       "failed_at": "2026-12-17T22:09:11.887338+00:00",
       "next_retry_at": "2026-12-18T10:09:11.887338+00:00"
+    },
+    {
+      "id": "6920312730029000890",
+      "title": "كيف تؤثر قرارات وزارة الإسكان على المشروعات في المناطق التراثية؟",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-18T05:21:58.722998+00:00",
+      "next_retry_at": "2026-12-18T11:21:58.722998+00:00"
+    },
+    {
+      "id": "8968920987139243378",
+      "title": "ما هو أثر قرارات وزارة الإسكان على المشروعات التراثية في مصر؟",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-18T05:22:08.805185+00:00",
+      "next_retry_at": "2026-12-18T11:22:08.805185+00:00"
+    },
+    {
+      "id": "9082774274655735872",
+      "title": "ما هو أثر قرارات وزارة الإسكان على مشروعات التراث في مصر؟",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-18T05:22:20.779670+00:00",
+      "next_retry_at": "2026-12-18T11:22:20.779670+00:00"
+    },
+    {
+      "id": "5757012481463939609",
+      "title": "ضوابط تطوير المباني التراثية في مصر: القيود والتراخيص المطلوبة",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-18T05:22:39.781392+00:00",
+      "next_retry_at": "2026-12-18T11:22:39.781392+00:00"
+    },
+    {
+      "id": "3285725174597808540",
+      "title": "قرارات وزارة الإسكان ومشروعات التراث: الأثر القانوني",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 2,
+      "failed_at": "2026-12-18T05:25:07.599630+00:00",
+      "next_retry_at": "2026-12-18T17:25:07.599630+00:00"
     }
   ],
-  "last_batch_success_count": 1,
+  "last_batch_success_count": 0,
   "last_title": "ما يلزم قانونيًا قبل بدء مشروع في منطقة تراثية في مصر",
   "last_post_url": "https://askmahmoudkhyrat.blogspot.com/2026/12/blog-post_494.html"
 }
