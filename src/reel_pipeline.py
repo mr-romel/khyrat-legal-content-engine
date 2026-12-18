@@ -1433,6 +1433,9 @@ def main() -> int:
                 # without a paid API secret and is still subjected to the same visual QA.
                 4: "openverse",
                 5: "pixabay",
+                # Wikimedia Commons is the final no-paid-key source. It performs
+                # metadata relevance checks and records license/attribution data.
+                6: "wikimedia",
             }
             for scene_index, scene_prompt in enumerate(scene_prompts, start=1):
                 image_path = scene_dir / f"ai_scene_{scene_index:02d}.jpg"
