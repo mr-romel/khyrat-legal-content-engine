@@ -1,0 +1,25 @@
+{
+  "topic": "تنفيذ أحكام الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet, modern office bathed in soft natural daylight from a left‑hand window. At a clean wooden desk sits a single figure—a casually dressed professional—leaning slightly forward, one hand holding an official‑looking thick paper with a red seal, the other hand holding a small magnifying glass that hovers over the document. To the right of the paper, an open wall calendar displays the current month, with one date circled in red, suggesting attention to a deadline. The desk also holds a closed laptop, a coffee mug, and a neat stack of blank sheets. The camera is positioned at eye level, angled slightly above the desk, focusing sharply on the judgment paper, magnifying glass, and circled calendar date while the \nLEGAL TOPIC: تنفيذ أحكام الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: صدور حكم من القضاء الإداري بإلغاء قرار إداري مش معناه دائمًا إنك هتاخد حقك في نفس اللحظة، فيه فرق كبير بين وجود الحكم وبين تنفيذه على أرض الواقع، \nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 7b00919e0920",
+  "prompt_sha256": "579b161aa7f8557184ca784e65bd09b0cd3496501b76409b700af86229884100",
+  "image_sha256": "3dfee751352084911e89a9929dee384a2c750d16f697a9207e56adbc3111fc00",
+  "image_path": "generated/20261211-2000-R011.jpg",
+  "visual_description": "A quiet, modern office bathed in soft natural daylight from a left‑hand window. At a clean wooden desk sits a single figure—a casually dressed professional—leaning slightly forward, one hand holding an official‑looking thick paper with a red seal, the other hand holding a small magnifying glass that hovers over the document. To the right of the paper, an open wall calendar displays the current month, with one date circled in red, suggesting attention to a deadline. The desk also holds a closed laptop, a coffee mug, and a neat stack of blank sheets. The camera is positioned at eye level, angled slightly above the desk, focusing sharply on the judgment paper, magnifying glass, and circled calendar date while the background fades softly. The overall lighting is warm and even, highlighting the textures of the paper, seal, and magnifier, conveying careful scrutiny of a legal decision before taking any next step.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "calendar, planner, notebook, schedule, desk, workspace, eyeglasses, coffee, mug, office, planning, organization, appointment, agenda, monthly, august, stationery, minimal, white, top-view",
+    "source_page": "https://pixabay.com/photos/calendar-eyeglasses-plan-work-desk-2559708/",
+    "source_url": "https://pixabay.com/get/g643cf327fc1437d3e6ae19c1ecbcdc09817a95bdefe0c069a35fd6bd05f49d5389f2e131968ff9b1debab76d019f77de012724a80d708140c73b29110e11efd2_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "StockSnap",
+    "attribution_required": "false",
+    "search_query": "office desk document calendar",
+    "image_id": "2559708"
+  }
+}
