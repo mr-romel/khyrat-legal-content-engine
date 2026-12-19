@@ -1,8 +1,6 @@
 name: Blogger Exact Duplicate Cleanup
 
 on:
-  schedule:
-    - cron: "35 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -36,5 +34,5 @@ jobs:
           pip install -r requirements-worker.txt
       - name: Compile duplicate cleanup worker
         run: python -m compileall -q src scripts/deduplicate_blogger_articles.py
-      - name: Delete exact duplicate live articles only
+      - name: Move exact duplicate live articles to Draft; never permanently delete
         run: PYTHONPATH=src python scripts/deduplicate_blogger_articles.py
