@@ -19,8 +19,8 @@ concurrency:
 
 jobs:
   cleanup:
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'BLOGGER_ARCHIVE_CLEANUP_RUN_NOW') }}
-    name: Move exact duplicate Blogger posts to drafts and repair repeated hero images
+    if: ${{ false }} # Disabled: archive consolidation requires reviewed merge plans; never draft/delete automatically.
+    name: Disabled pending reviewed canonical consolidation
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -58,8 +58,8 @@ jobs:
           pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements.txt
           pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements-worker.txt
           pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements-browser.txt
-      - name: Remove duplicate titles, repair repeated images, and migrate GitHub-hosted images
-        run: PYTHONPATH=src python src/blogger_archive_cleanup.py
+      - name: Archive cleanup is intentionally disabled
+        run: echo 'No archive posts changed. Awaiting reviewed canonical merge plan.'
       - name: Upload image migration backups and report
         if: always()
         uses: actions/upload-artifact@v4
