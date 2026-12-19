@@ -17,10 +17,15 @@ class _Call:
 class _Posts:
     def __init__(self, items):
         self.items = items
+        self.reverted = []
         self.deleted = []
 
     def list(self, **kwargs):
         return _Call({"items": self.items})
+
+    def revert(self, **kwargs):
+        self.reverted.append(kwargs["postId"])
+        return _Call({})
 
     def delete(self, **kwargs):
         self.deleted.append(kwargs["postId"])
@@ -35,20 +40,22 @@ class _Service:
         return self._posts
 
 
-def test_same_title_with_different_article_body_is_not_deleted():
+def test_same_title_with_different_article_body_is_preserved():
     svc = _Service([
         {"id": "1", "title": "عنوان قانوني واحد", "content": "<p>محتوى قانوني مختلف تماماً عن المقال الآخر.</p>", "published": "2026-01-01"},
         {"id": "2", "title": "عنوان قانوني واحد", "content": "<p>شرح قانوني مستقل يتناول مسألة مختلفة.</p>", "published": "2026-01-02"},
     ])
     assert dedupe_blogger_topics(svc, "blog", []) == 0
+    assert svc.posts().reverted == []
     assert svc.posts().deleted == []
 
 
-def test_same_title_and_same_body_keeps_oldest_post():
+def test_same_title_and_same_body_moves_newer_copy_to_draft():
     body = "<article><p>نص قانوني متطابق يشرح الشروط والإجراءات والمستندات المطلوبة.</p></article>"
     svc = _Service([
         {"id": "old", "title": "عنوان قانوني واحد", "content": body, "published": "2026-01-01"},
         {"id": "new", "title": "عنوان قانوني واحد", "content": body, "published": "2026-01-02"},
     ])
     assert dedupe_blogger_topics(svc, "blog", []) == 1
-    assert svc.posts().deleted == ["new"]
+    assert svc.posts().reverted == ["new"]
+    assert svc.posts().deleted == []
