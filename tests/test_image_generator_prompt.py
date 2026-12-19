@@ -506,9 +506,10 @@ def test_stock_scene_search_query_uses_topic_terms_and_removes_generic_prompt_bo
         "A realistic contemporary scene showing this specific situation: التحقيق والاعتراف",
         "بطلان الاستجواب والتحقيق الجنائي والاعتراف",
     )
-    assert "interrogation" in query
-    assert "police interview" in query
+    assert "lawyer interview room" in query
+    assert "written statement" in query
     assert "confession" in query
+    assert "police interview" not in query
     assert "specific" not in query
     assert "situation" not in query
     assert "contemporary" not in query
@@ -521,8 +522,8 @@ def test_stock_scene_search_query_translates_public_employee_termination_topic()
         "A public employee reviewing an official notice at a government office.",
         "قرار إنهاء الخدمة والموظف العام",
     )
-    assert "public employee dismissal" in query
-    assert "government office" in query
+    assert "government office personnel file" in query
+    assert "employment records" in query
 
 def test_stock_scene_search_query_maps_cyber_extortion_to_specific_visual_terms():
     query = image_generator._stock_scene_search_query(
