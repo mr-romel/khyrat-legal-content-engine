@@ -1,0 +1,25 @@
+{
+  "topic": "رقابة الملاءمة الإدارية — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑30s gender‑neutral person sits at a modest kitchen table, leaning slightly forward as they examine an official‑looking folder (plain gray cover with a simple embossed seal, no text). Their right hand holds a black ballpoint pen poised over the opened folder, while a small brass magnifying glass rests on the table beside a stack of three thin sheets of paper labeled with simple icons (a public building, a checklist, and a document) that suggest alternative proposals. A white ceramic coffee mug with steam curls up nearby, and a soft‑glowing desk lamp adds warm light from the right. Natural daylight streams in from a window on the left, casting gentle shadows across the tabletop. The camera is positioned at \nLEGAL TOPIC: رقابة الملاءمة الإدارية — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 845546cc2c0a",
+  "prompt_sha256": "0d6e71594513ddef1bbba49d87171fefe1a05824a3741fddcc1daee98b019657",
+  "image_sha256": "cdbf575d957e6133dede2bcbc219029b3f89e98d2cc31f25e112a39eba951f3c",
+  "image_path": "generated/20261219-2100-R019.jpg",
+  "visual_description": "A mid‑30s gender‑neutral person sits at a modest kitchen table, leaning slightly forward as they examine an official‑looking folder (plain gray cover with a simple embossed seal, no text). Their right hand holds a black ballpoint pen poised over the opened folder, while a small brass magnifying glass rests on the table beside a stack of three thin sheets of paper labeled with simple icons (a public building, a checklist, and a document) that suggest alternative proposals. A white ceramic coffee mug with steam curls up nearby, and a soft‑glowing desk lamp adds warm light from the right. Natural daylight streams in from a window on the left, casting gentle shadows across the tabletop. The camera is positioned at a slight 45‑degree overhead angle, focusing on the folder, pen, and magnifying glass, with the background kitchen blurred to keep attention on the act of scrutinizing the administrative decision.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "letter-tray, paper-tray, metal, mesh, office, desk, organization, filing, archive, document, minimal, shadow, gray, silver, workspace, stationery, folder, storage, background, indoor",
+    "source_page": "https://pixabay.com/photos/the-shade-folder-grid-office-drop-3426794/",
+    "source_url": "https://pixabay.com/get/g5b416366ae0acfd41242af4176bfe5992434c89e658cd20ae982a88a6cd95301c0e0e6aa8a92a2848e21dceb9817ce96a89ddeb62de81b82c186ad34bbd86690_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "mayenco",
+    "attribution_required": "false",
+    "search_query": "folder checklist document desk",
+    "image_id": "3426794"
+  }
+}
