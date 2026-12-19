@@ -10,7 +10,6 @@ on:
       - ".github/workflows/publish-scheduled.yml"
   schedule:
     - cron: "*/15 * * * *"
-    - cron: "0 15 * * *" # Blogger editorial slot: 17:00 Cairo
   workflow_dispatch:
     inputs:
       force_publish:
@@ -271,7 +270,7 @@ jobs:
       cancel-in-progress: false
     name: 3. Blogger Publisher
     needs: publish
-    if: ${{ needs.publish.result == 'success' && (github.event_name != 'schedule' || github.event.schedule == '0 15 * * *') }}
+    if: ${{ needs.publish.result == 'success' && github.event_name != 'schedule' }}
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 20
