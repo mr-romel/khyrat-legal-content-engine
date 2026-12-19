@@ -144,6 +144,7 @@ Return JSON only:
   "reference_score": 0,
   "overall_score": 0,
   "text_detected": false,
+  "women_detected": false,
   "detected_text": [],
   "composition_findings": [],
   "relevance_findings": [],
