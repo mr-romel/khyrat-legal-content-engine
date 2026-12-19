@@ -611,3 +611,15 @@ def test_pollinations_insufficient_balance_opens_daily_circuit(monkeypatch, tmp_
             provider="pollinations",
         )
     assert image_generator.is_image_provider_blocked("pollinations")
+
+
+def test_editorial_prompt_excludes_women_and_prefers_people_free_scenes():
+    from brand_identity import build_editorial_image_prompt
+    prompt = build_editorial_image_prompt(
+        topic="إنهاء خدمة الموظف العام",
+        post_context="شرح قانوني لإجراءات إنهاء الخدمة.",
+        visual_description="A public employee reviewing an official notice in an office.",
+    )
+    assert "Do not depict any woman or girl" in prompt
+    assert "adult men only" in prompt
+    assert "Prefer a people-free scene" in prompt

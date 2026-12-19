@@ -79,8 +79,8 @@ def test_image_qa_without_key_does_not_block_publication(tmp_path):
     path = tmp_path / "image.jpg"
     Image.new("RGB", (1024, 1024), "white").save(path)
     result = qa_image(api_key="", image_path=str(path), topic="test", image_brief="test")
-    assert result["decision"] == "PASS"
-    assert "accepted because no mismatch or severe distortion was established" in result["issues"][0]
+    assert result["decision"] == "REGENERATE"
+    assert "NO_WOMEN_QA_UNAVAILABLE" in result["issues"][0]
 
 
 def test_image_qa_api_error_is_advisory_not_a_rejection(monkeypatch, tmp_path):
@@ -97,9 +97,9 @@ def test_image_qa_api_error_is_advisory_not_a_rejection(monkeypatch, tmp_path):
 
     monkeypatch.setattr("image_qa.genai.Client", lambda **kwargs: BrokenClient())
     result = qa_image(api_key="test-key", image_path=str(path), topic="test", image_brief="test")
-    assert result["decision"] == "PASS"
-    assert "accepted because no mismatch or severe distortion was established" in result["issues"][0]
-    assert result["qa_policy"] == "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+    assert result["decision"] == "REGENERATE"
+    assert "NO_WOMEN_QA_UNAVAILABLE" in result["issues"][0]
+    assert result["qa_policy"] == "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
 
 
 def test_image_qa_uses_openverse_metadata_only_when_visual_api_is_unavailable(monkeypatch, tmp_path):
@@ -131,9 +131,8 @@ def test_image_qa_uses_openverse_metadata_only_when_visual_api_is_unavailable(mo
         topic="المرفق العام الاقتصادي",
         image_brief="Municipal water treatment plant with filtration tanks and industrial pipes",
     )
-    assert result["decision"] == "PASS"
-    assert result["qa_method"] == "open-license-metadata-keyword-gate"
-    assert len(result["matched_scene_terms"]) >= 2
+    assert result["decision"] == "REGENERATE"
+    assert "NO_WOMEN_QA_UNAVAILABLE" in result["issues"][0]
 
 
 def test_image_qa_metadata_fallback_does_not_reject_without_proven_mismatch(monkeypatch, tmp_path):
@@ -164,7 +163,8 @@ def test_image_qa_metadata_fallback_does_not_reject_without_proven_mismatch(monk
         topic="المرفق العام الاقتصادي",
         image_brief="Municipal water treatment plant with filtration tanks and industrial pipes",
     )
-    assert result["decision"] == "PASS"
+    assert result["decision"] == "REGENERATE"
+    assert "NO_WOMEN_QA_UNAVAILABLE" in result["issues"][0]
 
 
 
@@ -182,7 +182,7 @@ def test_low_scores_and_missing_secondary_props_are_advisory():
         "advisories": [],
     }, {"aspect_ratio_ok": True})
     assert result["decision"] == "PASS"
-    assert result["qa_policy"] == "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+    assert result["qa_policy"] == "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
     assert "no concrete publication-blocking defect" in result["qa_policy_override"]
 
 
@@ -235,10 +235,21 @@ def test_policy_rejects_severe_visible_distortion_only():
     assert result["decision"] == "REGENERATE"
 
 
-def test_qa_unavailable_is_not_a_rejection(tmp_path):
+def test_qa_unavailable_withholds_publication(tmp_path):
     from image_qa import qa_image
     path = tmp_path / "image.jpg"
     Image.new("RGB", (576, 1024), "white").save(path)
     result = qa_image(api_key="", image_path=str(path), topic="test", image_brief="test")
-    assert result["decision"] == "PASS"
-    assert result["qa_policy"] == "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+    assert result["decision"] == "REGENERATE"
+    assert result["qa_policy"] == "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
+    assert "NO_WOMEN_QA_UNAVAILABLE" in result["issues"][0]
+
+
+def test_policy_rejects_visible_woman_even_when_scene_is_relevant():
+    from image_qa import _apply_lenient_relevance_policy
+    result = _apply_lenient_relevance_policy({
+        "decision": "PASS", "women_detected": True, "issues": [],
+        "relevance_findings": ["The scene is relevant."], "advisories": [],
+    }, {"aspect_ratio_ok": True})
+    assert result["decision"] == "REGENERATE"
+    assert "woman or girl" in result["qa_policy_override"].lower()
