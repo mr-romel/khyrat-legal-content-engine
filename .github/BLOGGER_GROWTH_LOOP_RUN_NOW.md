@@ -1,0 +1,1 @@
+Run the authorized Blogger SEO/GEO growth loop on demand. Read Search Console and live page signals, produce a dated audit, and update only the configured GEO reporting records. Do not mutate live Blogger posts.
