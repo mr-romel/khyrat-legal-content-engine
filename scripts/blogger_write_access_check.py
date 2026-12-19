@@ -28,7 +28,8 @@ def main() -> int:
         post_id = str(created.get("id") or "").strip()
         if not post_id:
             raise RuntimeError("Blogger created a test draft but returned no post ID.")
-        fetched = svc.posts().get(blogId=bid, postId=post_id, fetchBody=True).execute()
+        # Draft posts are only visible through the Blogger API with ADMIN view.
+        fetched = svc.posts().get(blogId=bid, postId=post_id, fetchBody=True, view="ADMIN").execute()
         if str(fetched.get("title") or "") != title:
             raise RuntimeError("Blogger write verification failed: test draft could not be read back.")
         svc.posts().delete(blogId=bid, postId=post_id).execute()
