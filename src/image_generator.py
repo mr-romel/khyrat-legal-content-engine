@@ -318,7 +318,7 @@ def _image_provider_timeout_seconds() -> int:
         return 60
 
 
-def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
+def _pixabay_scene_queries(topic: str, visual_description: str) -> tuple[str, str]:
     """Build concise, subject-led stock-search queries rather than camera-direction queries."""
     stopwords = {
         "a", "an", "the", "of", "with", "and", "or", "beside", "showing", "modern",
@@ -377,7 +377,7 @@ def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
         if token not in ordered:
             ordered.append(token)
     primary = " ".join(ordered[:6]).strip() or fallback
-    return list(dict.fromkeys([primary, fallback]))
+    return primary, fallback
 
 
 def _stock_scene_search_query(topic: str, image_brief: str, visual_description: str, post_context: str = "") -> str:
