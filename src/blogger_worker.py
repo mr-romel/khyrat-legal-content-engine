@@ -324,7 +324,7 @@ def _repair_existing_blogger_post_image(svc, bid: str, post_id: str, row_number:
 
 
 def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
-    """Delete duplicate Blogger posts for the same generated article, keeping the oldest copy."""
+    """Move exact duplicate Blogger posts to Draft, keeping the oldest live copy."""
     import re
     def key(value: str) -> str:
         import html
@@ -402,12 +402,12 @@ def dedupe_blogger_topics(svc, bid: str, rows: list[dict[str, str]]) -> int:
             if not pid:
                 continue
             try:
-                svc.posts().delete(blogId=bid, postId=pid).execute()
+                svc.posts().revert(blogId=bid, postId=pid).execute()
                 deleted += 1
-                print(f"Blogger dedupe: deleted duplicate post {pid}")
+                print(f"Blogger dedupe: moved exact duplicate post {pid} to Draft")
             except Exception as exc:
                 print(f"Blogger dedupe: could not delete duplicate {pid}: {exc}")
-    print(f"Blogger archive dedupe complete: inspected={len(posts)}; groups={len(groups)}; deleted={deleted}.")
+    print(f"Blogger archive dedupe complete: inspected={len(posts)}; groups={len(groups)}; moved_to_draft={deleted}.")
     return deleted
 
 
@@ -480,9 +480,9 @@ def cleanup_misdated_automation_posts(svc, bid: str, rows: list[dict[str, str]],
             if not pid:
                 continue
             try:
-                svc.posts().delete(blogId=bid, postId=pid).execute()
+                svc.posts().revert(blogId=bid, postId=pid).execute()
                 deleted += 1
-                print("Blogger cleanup: deleted misdated automation post " + pid)
+                print("Blogger cleanup: moved misdated automation post to Draft " + pid)
             except Exception as exc:
                 print("Blogger cleanup: could not delete misdated post " + pid + ": " + str(exc))
         token = data.get("nextPageToken")
