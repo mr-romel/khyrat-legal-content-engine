@@ -547,6 +547,14 @@
       "attempts": 2,
       "failed_at": "2026-12-18T12:52:42.744775+00:00",
       "next_retry_at": "2026-12-19T00:52:42.744775+00:00"
+    },
+    {
+      "id": "1760503798989257410",
+      "title": "قرارات وزارة الإسكان للمشروعات التراثية في مصر: دليل عملي",
+      "error": "All configured text AI providers failed or could not support this request. Gemini: ClientError (429) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-19T17:07:06.128000+00:00",
+      "next_retry_at": "2026-12-19T23:07:06.128000+00:00"
     }
   ],
   "last_batch_success_count": 0,
