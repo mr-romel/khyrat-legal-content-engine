@@ -587,3 +587,27 @@ def test_pixabay_queries_for_public_employee_dismissal_use_personnel_file_scene(
     )
     assert "government office personnel file" in stock_query
     assert "criminal investigation" not in stock_query
+
+
+
+def test_pollinations_insufficient_balance_opens_daily_circuit(monkeypatch, tmp_path):
+    monkeypatch.setenv("POLLINATIONS_API_KEY", "test-key")
+    monkeypatch.setenv("KHYRAT_IMAGE_PROVIDER_STATE_PATH", str(tmp_path / "provider-state.json"))
+
+    class InsufficientBalanceResponse:
+        ok = False
+        status_code = 402
+        text = '{"code":"INSUFFICIENT_BALANCE","message":"top up to continue"}'
+        headers = {"content-type": "application/json"}
+
+    monkeypatch.setattr(image_generator.requests, "get", lambda *args, **kwargs: InsufficientBalanceResponse())
+    with pytest.raises(image_generator.ImageGenerationError, match="HTTP 402"):
+        image_generator.create_legal_image(
+            topic="بطلان الاستجواب",
+            image_brief="A lawyer reviewing an interview record in a legal office.",
+            visual_description="A lawyer reviewing an interview record in a legal office.",
+            post_context="التحقيق وحق الدفاع",
+            output_path=str(tmp_path / "pollinations-low-balance.jpg"),
+            provider="pollinations",
+        )
+    assert image_generator.is_image_provider_blocked("pollinations")
