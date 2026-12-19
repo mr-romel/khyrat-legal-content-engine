@@ -270,7 +270,7 @@ jobs:
       cancel-in-progress: false
     name: 3. Blogger Publisher
     needs: publish
-    if: ${{ needs.publish.result == 'success' && github.event_name != 'schedule' }}
+    if: ${{ false }} # Blogger publishing is owned by the single daily demand workflow.
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 20
