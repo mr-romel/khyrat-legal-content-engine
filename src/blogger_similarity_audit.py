@@ -73,20 +73,23 @@ def compare_posts(left: dict, right: dict) -> dict:
     title_ratio = difflib.SequenceMatcher(None, left_title, right_title).ratio()
     title_jaccard = jaccard(tokens(left_title), tokens(right_title))
     body_jaccard = jaccard(tokens(left.get("_text", "")), tokens(right.get("_text", "")))
+    # Conservative thresholds: generic legal vocabulary must not connect
+    # unrelated intents (e.g. administrative refusal, appointment, and dismissal).
+    # A candidate needs strong title+body agreement, or near-identical body text.
     same_topic = (
-        (title_ratio >= 0.62 and body_jaccard >= 0.22)
-        or (title_jaccard >= 0.55 and body_jaccard >= 0.28)
-        or body_jaccard >= 0.76
+        (title_ratio >= 0.78 and body_jaccard >= 0.32)
+        or (title_jaccard >= 0.68 and body_jaccard >= 0.38)
+        or body_jaccard >= 0.82
     )
     reasons = []
-    if title_ratio >= 0.62:
-        reasons.append("SIMILAR_TITLE")
-    if title_jaccard >= 0.55:
-        reasons.append("TITLE_TERM_OVERLAP")
-    if body_jaccard >= 0.76:
-        reasons.append("HIGH_BODY_OVERLAP")
-    elif body_jaccard >= 0.22 and (title_ratio >= 0.62 or title_jaccard >= 0.55):
-        reasons.append("RELATED_TITLE_AND_BODY")
+    if title_ratio >= 0.78:
+        reasons.append("STRONG_TITLE_SIMILARITY")
+    if title_jaccard >= 0.68:
+        reasons.append("STRONG_TITLE_TERM_OVERLAP")
+    if body_jaccard >= 0.82:
+        reasons.append("NEAR_DUPLICATE_BODY")
+    elif same_topic:
+        reasons.append("STRONG_TITLE_AND_BODY_MATCH")
     return {
         "title_ratio": round(title_ratio, 4),
         "title_jaccard": round(title_jaccard, 4),
@@ -120,37 +123,45 @@ def prepare_post(post: dict) -> dict:
 
 def cluster_posts(posts: list[dict]) -> tuple[list[list[int]], list[dict]]:
     prepared = [prepare_post(post) for post in posts]
-    parent = list(range(len(prepared)))
-
-    def find(index):
-        while parent[index] != index:
-            parent[index] = parent[parent[index]]
-            index = parent[index]
-        return index
-
-    def union(left, right):
-        root_left, root_right = find(left), find(right)
-        if root_left != root_right:
-            parent[root_right] = root_left
-
     pairs = []
+    candidate_keys: set[tuple[int, int]] = set()
     for left_index in range(len(prepared)):
         for right_index in range(left_index + 1, len(prepared)):
             result = compare_posts(prepared[left_index], prepared[right_index])
             if result["candidate"]:
-                union(left_index, right_index)
+                candidate_keys.add((left_index, right_index))
                 pairs.append({
                     "left_index": left_index,
                     "right_index": right_index,
                     **result,
                 })
 
-    groups: dict[int, list[int]] = defaultdict(list)
-    for index in range(len(prepared)):
-        groups[find(index)].append(index)
-    clusters = [members for members in groups.values() if len(members) > 1]
-    clusters.sort(key=lambda members: (-len(members), members[0]))
-    return clusters, pairs
+    # Complete-link agglomeration prevents transitive chaining: every pair
+    # inside a proposed cluster must independently pass the similarity gate.
+    clusters = [{index} for index in range(len(prepared))]
+    pairs.sort(
+        key=lambda pair: (
+            max(pair["title_ratio"], pair["title_jaccard"], pair["body_jaccard"]),
+            pair["body_jaccard"],
+        ),
+        reverse=True,
+    )
+    for pair in pairs:
+        left_index, right_index = pair["left_index"], pair["right_index"]
+        left_cluster = next((i for i, group in enumerate(clusters) if left_index in group), None)
+        right_cluster = next((i for i, group in enumerate(clusters) if right_index in group), None)
+        if left_cluster is None or right_cluster is None or left_cluster == right_cluster:
+            continue
+        left_members, right_members = clusters[left_cluster], clusters[right_cluster]
+        if all(
+            (min(a, b), max(a, b)) in candidate_keys
+            for a in left_members for b in right_members
+        ):
+            clusters[left_cluster] = left_members | right_members
+            clusters.pop(right_cluster)
+    result_clusters = [sorted(group) for group in clusters if len(group) > 1]
+    result_clusters.sort(key=lambda members: (-len(members), members[0]))
+    return result_clusters, pairs
 
 
 def list_all_live_posts(service, blog_id_value: str) -> list[dict]:
