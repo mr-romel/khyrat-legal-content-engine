@@ -547,3 +547,43 @@ def test_stock_scene_query_does_not_misread_arabic_process_as_employment():
     assert "cyber extortion" in query
     assert "workplace employment" not in query
 
+
+
+
+def test_pixabay_queries_for_interrogation_use_legal_interview_scene_not_crime_scene():
+    query, fallback = image_generator._pixabay_scene_queries(
+        "بطلان الاستجواب",
+        "A lawyer reviewing a written interrogation record in a quiet legal office."
+    )
+    assert "lawyer" in query
+    assert "interview" in query
+    assert "documents" in query
+    assert fallback == "lawyer office interview legal documents"
+    stock_query = image_generator._stock_scene_search_query(
+        "بطلان الاستجواب",
+        "A lawyer reviewing a written interrogation record in a quiet legal office.",
+        "A lawyer reviewing a written interrogation record in a quiet legal office.",
+        "التحقيق وحق الدفاع"
+    )
+    assert "lawyer interview room" in stock_query
+    assert "criminal investigation" not in stock_query
+    assert "police interview" not in stock_query
+
+
+def test_pixabay_queries_for_public_employee_dismissal_use_personnel_file_scene():
+    query, fallback = image_generator._pixabay_scene_queries(
+        "إنهاء خدمة الموظف العام",
+        "An official employment termination letter beside a personnel file in a government office."
+    )
+    assert "government" in query
+    assert "personnel" in query
+    assert "file" in query
+    assert fallback == "government office personnel file employment documents"
+    stock_query = image_generator._stock_scene_search_query(
+        "إنهاء خدمة الموظف العام",
+        "An official employment termination letter beside a personnel file in a government office.",
+        "An official employment termination letter beside a personnel file in a government office.",
+        "إنهاء خدمة الموظف العام وملف الخدمة"
+    )
+    assert "government office personnel file" in stock_query
+    assert "criminal investigation" not in stock_query
