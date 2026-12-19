@@ -555,6 +555,30 @@
       "attempts": 1,
       "failed_at": "2026-12-19T17:07:06.128000+00:00",
       "next_retry_at": "2026-12-19T23:07:06.128000+00:00"
+    },
+    {
+      "id": "1753142752923375279",
+      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام وكيفية الطعن عليه",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-19T19:40:54.769072+00:00",
+      "next_retry_at": "2026-12-20T01:40:54.769072+00:00"
+    },
+    {
+      "id": "5389530139842838909",
+      "title": "ترخيص البناء في المناطق التراثية بمصر: الأثر القانوني وضوابط الإسكان",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-19T19:41:08.078051+00:00",
+      "next_retry_at": "2026-12-20T01:41:08.078051+00:00"
+    },
+    {
+      "id": "2510718362386023998",
+      "title": "تطوير العقارات التراثية بمصر: الضوابط القانونية وموافقات الإسكان",
+      "error": "All configured text AI providers failed or could not support this request. Gemini: ClientError (429) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)",
+      "attempts": 1,
+      "failed_at": "2026-12-19T19:42:50.693051+00:00",
+      "next_retry_at": "2026-12-20T01:42:50.693051+00:00"
     }
   ],
   "last_batch_success_count": 0,
