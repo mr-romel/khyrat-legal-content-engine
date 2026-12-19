@@ -1,8 +1,8 @@
 {
   "live_posts_scanned": 524,
-  "candidate_pairs": 4690,
-  "similarity_clusters": 17,
-  "posts_in_clusters": 420,
+  "candidate_pairs": 928,
+  "similarity_clusters": 87,
+  "posts_in_clusters": 258,
   "draft_actions_taken": 0,
   "canonical_selection": "heuristic only; validate against Search Console and legal accuracy before applying",
   "files": [
