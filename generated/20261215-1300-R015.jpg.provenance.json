@@ -1,0 +1,25 @@
+{
+  "topic": "حدود سلطة الضبط الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, eye‑level shot of a person sitting at a modest wooden kitchen table. The figure’s hands are centered in the frame: the right hand holds an official‑looking government notice (a folded sheet with a visible embossed seal and a red stamp edge), while the left hand rests on an open small legal handbook with thick pages. In front of the notice lies a plain white notepad displaying three empty square check‑boxes; a dark pen is poised above the first box as the person is about to tick it. Sunlight streams softly through a nearby window, casting gentle, natural light across the documents and creating a warm, calm atmosphere. The background is blurred, hinting at a simple home interior (a few kitchen cabinet\nLEGAL TOPIC: حدود سلطة الضبط الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: سلطة الضبط الإداري في مصر مش سلطة مطلقة، دي أداة هدفها الأساسي حماية النظام العام والأمن والسكينة العامة، وأي قرار بيصدر في الإطار ده لازم يلتزم ب\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: f97e92d3674a",
+  "prompt_sha256": "3cabf0807c6f74726f713e1057b26ae0d64884bd0916d057008db5a4f2e384b8",
+  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
+  "image_path": "generated/20261215-1300-R015.jpg",
+  "visual_description": "A close‑up, eye‑level shot of a person sitting at a modest wooden kitchen table. The figure’s hands are centered in the frame: the right hand holds an official‑looking government notice (a folded sheet with a visible embossed seal and a red stamp edge), while the left hand rests on an open small legal handbook with thick pages. In front of the notice lies a plain white notepad displaying three empty square check‑boxes; a dark pen is poised above the first box as the person is about to tick it. Sunlight streams softly through a nearby window, casting gentle, natural light across the documents and creating a warm, calm atmosphere. The background is blurred, hinting at a simple home interior (a few kitchen cabinets and a potted plant), keeping the focus on the act of reviewing the administrative decision against legal criteria. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Wikimedia Commons returned no scene matches for: criminal investigation evidence حدود سلطة الضبط الاداري زاوية جديدة PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PENDING",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
+    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
+    "source_url": "https://pixabay.com/get/g58eb6b8174f34d5b8a064b6cedc2e3b879d905cadef6830b31ac7c619f2927aea00b6204200bec333d997b9c35ed1e9a58c5f375d646d238343aa28a7ce1ec16_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "LUNEMax",
+    "attribution_required": "false",
+    "search_query": "office paperwork documents",
+    "image_id": "7091494"
+  }
+}
