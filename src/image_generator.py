@@ -552,8 +552,8 @@ def create_legal_image(
             response = requests.get(url, params=params, headers={"Authorization": f"Bearer {pollinations_key}", "Accept": "image/*"}, timeout=(10, _image_provider_timeout_seconds()))
             if not response.ok:
                 error_text = str(response.text or "").casefold()
-                quota_markers = ("daily quota", "daily limit", "quota exceeded", "limit reached", "rate limit", "too many requests", "resource exhausted")
-                if response.status_code == 429 or any(marker in error_text for marker in quota_markers):
+                quota_markers = ("daily quota", "daily limit", "quota exceeded", "limit reached", "rate limit", "too many requests", "resource exhausted", "insufficient_balance", "insufficient balance", "low balance", "top up", "payment required")
+                if response.status_code in {402, 429} or any(marker in error_text for marker in quota_markers):
                     block_image_provider_for_day("pollinations", f"HTTP {response.status_code}: {error_text[:900]}")
                 raise ImageGenerationError(f"Pollinations image request failed: HTTP {response.status_code} - {response.text[:1200]}")
             content_type = response.headers.get("content-type", "").lower()
