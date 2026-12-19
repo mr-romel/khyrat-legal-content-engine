@@ -26,6 +26,9 @@ def test_theme_patch_adds_confirmed_contact_links_and_ga4_events():
     assert "event_callback" in updated
     assert "event_timeout" in updated
     assert SITE_META_DESCRIPTION in updated
+    assert "<h2 id='kh-home-title'>" in updated
+    assert "<h1 id='kh-home-title'>" not in updated
+    assert "clear:both" in updated
     assert updated.count("name='description'") == 3
     assert "window.setTimeout(continueToContact, 1100)" in updated
     assert "wa.target = '_blank'" in updated
@@ -54,3 +57,15 @@ def test_theme_patch_fails_closed_when_expected_template_anchor_is_missing():
     import pytest
     with pytest.raises(Exception):
         apply_theme_patch("<root><body>unknown theme</body></root>")
+
+
+def test_theme_patch_migrates_v4_homepage_h1_to_h2_and_adds_layout_clearance():
+    from blogger_theme_worker import PREVIOUS_MARKER, HOME_HERO
+    current = apply_theme_patch(_minimal_theme())
+    legacy_hero = HOME_HERO.replace("<h2 id='kh-home-title'>", "<h1 id='kh-home-title'>").replace("</h2>", "</h1>", 1)
+    legacy = current.replace(MARKER, PREVIOUS_MARKER).replace(HOME_HERO, legacy_hero)
+    migrated = apply_theme_patch(legacy)
+    assert MARKER in migrated
+    assert "<h2 id='kh-home-title'>" in migrated
+    assert "<h1 id='kh-home-title'>" not in migrated
+    assert "clear:both" in migrated
