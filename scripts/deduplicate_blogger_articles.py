@@ -77,7 +77,7 @@ def main() -> int:
             if fresh_body != canonical_body(str(keeper.get("content") or "")):
                 print(f"SKIP_CHANGED id={duplicate.get('id')} title={duplicate.get('title')}")
                 continue
-            svc.posts().delete(blogId=bid, postId=str(duplicate["id"])).execute()
+            svc.posts().revert(blogId=bid, postId=str(duplicate["id"])).execute()
             deleted += 1
             audit.append({
                 "deleted_id": str(duplicate.get("id")),
