@@ -232,10 +232,11 @@ def _apply_lenient_relevance_policy(data: dict[str, Any], hard: dict[str, Any]) 
             if not re.search(r"\b(no|not|none|without|absent|absence|neither|does not|isn\'t|aren\'t)\b", finding):
                 material_defect = True
                 break
-    hard_failure = explicit_unrelated or material_defect
+    women_detected = bool(data.get("women_detected", False))
+    hard_failure = explicit_unrelated or material_defect or women_detected
 
     data["advisories"] = list(data.get("advisories") or [])
-    data["qa_policy"] = "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4"
+    data["qa_policy"] = "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
     if data.get("decision") == "REGENERATE" and not hard_failure:
         data["decision"] = "PASS"
         data["qa_policy_override"] = (
@@ -245,7 +246,7 @@ def _apply_lenient_relevance_policy(data: dict[str, Any], hard: dict[str, Any]) 
         data["advisories"].append(data["qa_policy_override"])
     elif hard_failure:
         data["decision"] = "REGENERATE"
-        data["qa_policy_override"] = "The dominant scene is clearly unrelated/misleading or has a severe, readily visible visual distortion."
+        data["qa_policy_override"] = ("A woman or girl is visibly present; image rejected by mandatory cast policy." if women_detected else "The dominant scene is clearly unrelated/misleading or has a severe, readily visible visual distortion.")
     return data
 
 
@@ -309,11 +310,11 @@ def qa_image(
             return result
     image_mode = "CONTEXT_ONLY"
     references = []
-    # If the reviewer is unavailable, do not invent a rejection reason.
-    # Accept with an explicit advisory; only evidenced mismatch/distortion blocks.
+    # The no-women rule is a hard publishing requirement. If visual verification
+    # is unavailable, do not publish an image whose cast cannot be checked.
     if not api_key:
         return {
-            "decision": "PASS",
+            "decision": "REGENERATE",
             "composition_score": 100,
             "relevance_score": 0,
             "reference_score": 0,
@@ -323,9 +324,9 @@ def qa_image(
             "composition_findings": [],
             "relevance_findings": [],
             "reference_findings": [],
-            "issues": ["Visual QA unavailable: accepted because no mismatch or severe distortion was established."],
-            "advisories": ["Semantic QA unavailable; inspect manually when practical."],
-            "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+            "issues": ["NO_WOMEN_QA_UNAVAILABLE: image withheld because the mandatory cast restriction could not be visually verified."],
+            "advisories": ["Visual cast verification is required before publication."],
+            "qa_policy": "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1",
             "regeneration_prompt": "",
             "hard_checks": hard,
             "image_mode": image_mode,
@@ -361,12 +362,8 @@ def qa_image(
         )
         data = _extract_json(getattr(response, "text", ""))
     except Exception as exc:
-        metadata_fallback = _metadata_relevance_fallback(path, topic, image_brief, hard)
-        if metadata_fallback:
-            print("Image QA fallback passed using open-license source metadata: " + ", ".join(metadata_fallback["matched_scene_terms"]))
-            return metadata_fallback
         return {
-            "decision": "PASS",
+            "decision": "REGENERATE",
             "composition_score": 0,
             "relevance_score": 0,
             "reference_score": 0,
@@ -376,9 +373,9 @@ def qa_image(
             "composition_findings": [],
             "relevance_findings": [],
             "reference_findings": [],
-            "issues": [f"Visual QA unavailable ({type(exc).__name__}); accepted because no mismatch or severe distortion was established."],
+            "issues": [f"Visual QA unavailable ({type(exc).__name__}); visual cast verification failed; image withheld from publication."],
             "advisories": ["Semantic QA unavailable; inspect manually when practical."],
-            "qa_policy": "UNRELATED_OR_SEVERE_DISTORTION_ONLY_V4",
+            "qa_policy": "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1",
             "regeneration_prompt": "",
             "hard_checks": hard,
             "image_mode": image_mode,
@@ -393,6 +390,7 @@ def qa_image(
     data["reference_score"] = 100
     data["overall_score"] = _normalize_score(data.get("overall_score"))
     data["text_detected"] = bool(data.get("text_detected", False))
+    data["women_detected"] = bool(data.get("women_detected", False))
     for field in ("detected_text", "composition_findings", "relevance_findings", "reference_findings", "issues"):
         value = data.get(field, [])
         if not isinstance(value, list):
