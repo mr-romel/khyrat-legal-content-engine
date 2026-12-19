@@ -233,16 +233,18 @@ def main() -> int:
 
     posts_before = _list_all_posts(blogger, bid)
     before_by_id = {str(item.get("id", "")).strip(): item for item in posts_before if str(item.get("id", "")).strip()}
-    deleted = dedupe_blogger_topics(blogger, bid, rows)
+    moved_to_draft = dedupe_blogger_topics(blogger, bid, rows)
     posts_after = _list_all_posts(blogger, bid)
     after_by_id = {str(item.get("id", "")).strip(): item for item in posts_after if str(item.get("id", "")).strip()}
     remaining = _duplicate_title_count(posts_after)
     if remaining:
-        raise RuntimeError(f"Blogger archive cleanup verification failed: {remaining} exact duplicate title(s) remain.")
+        print(
+            f"Blogger archive review notice: {remaining} title-collision group(s) remain. "
+            "Posts with different body content were preserved; title similarity alone is not a safe deletion/draft criterion."
+        )
 
-    # Rows whose duplicate Blogger post was removed must point to the retained
-    # canonical post. Otherwise the normal publisher would see an empty Blogger
-    # status and recreate the duplicate on its next poll.
+    # Rows whose exact duplicate Blogger post was moved to Draft must point to
+    # the retained live copy. Otherwise the normal publisher could recreate it.
     canonical_by_title: dict[str, dict] = {}
     for item in sorted(posts_after, key=lambda post: str(post.get("published", "") or post.get("updated", ""))):
         key = _title_key(item.get("title", ""))
@@ -264,7 +266,7 @@ def main() -> int:
             "Blogger URL": canonical_url,
             "Blogger Search Title": str(canonical.get("title", "") or ""),
             "Blogger Status": "PUBLISHED",
-            "Blogger Last Error": "Duplicate archive copy removed; row now references the retained canonical Blogger post.",
+            "Blogger Last Error": "Exact duplicate archive copy moved to Draft; row now references the retained live Blogger post.",
         })
         row["Blogger Post ID"] = canonical_id
         row["Blogger URL"] = canonical_url
@@ -382,7 +384,7 @@ def main() -> int:
 
     print(
         "BLOGGER_ARCHIVE_CLEANUP_BATCH_COMPLETE: "
-        f"deleted_duplicate_posts={deleted}; remaining_duplicate_titles={remaining}; "
+        f"moved_to_draft_exact_duplicates={moved_to_draft}; remaining_title_collisions={remaining}; "
         f"repaired_duplicate_hero_images={repaired}; attempted_image_repairs={attempted}; pending_image_repairs={pending_image_repairs}; "
         f"unresolved_images={len(unresolved)}; github_image_posts_migrated={migration['posts_migrated']}; "
         f"github_images_migrated={migration['images_migrated']}; github_image_posts_pending={migration['pending_posts']}"
