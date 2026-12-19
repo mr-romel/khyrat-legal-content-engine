@@ -42,6 +42,7 @@ def build_editorial_image_prompt(*, topic: str, post_context: str, visual_descri
         "The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. "
         "Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. "
         "No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. "
+        "PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respectful appearance. Prefer a people-free scene when a person is not essential. Do not substitute a woman-shaped silhouette or obscure female figure.\n"
         "No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\n"
         f"SHORT SOURCE CONTEXT: {context[:420] or 'Use only the primary visual brief.'}"
     )
