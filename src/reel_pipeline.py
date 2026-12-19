@@ -645,6 +645,9 @@ def _visual_topic_family(topic: str) -> str:
         value,
         flags=re.I,
     ).strip()
+    # Explicit publication-liability topics must win over incidental words in the approved post.
+    if any(term in value for term in ("المسؤولية عن النشر", "مسؤولية النشر", "المسؤولية عن المحتوى", "النشر الإلكتروني", "النشر الالكتروني", "إعادة النشر", "اعادة النشر")):
+        return "publishing_liability"
     # Resolve standalone employment verb/noun before broader families such as contracts.
     if re.search(r"(?<![\u0600-\u06FF])(?:ال)?عمل(?![\u0600-\u06FF])", value):
         return "employment"
@@ -656,7 +659,7 @@ def _visual_topic_family(topic: str) -> str:
         ("privacy_violation", ("انتهاك حرمة الحياة الخاصة", "حرمة الحياة الخاصة", "الحياة الخاصة", "الخصوصية", "خصوصية", "بيانات شخصية", "الحياة الشخصية")),
         ("harassment", ("تحرش", "مضايقة", "ملاحقة")),
         ("identity_impersonation", ("انتحال الشخصية", "انتحال", "تزوير الهوية", "هوية مزورة", "identity theft", "impersonation", "identity fraud")),
-        ("employment", ("الوظيفة العامة", "وظيفة عامة", "التعيين", "الخدمة المدنية", "النقل كجزاء", "النقل التأديبي", "نقل تأديبي", "نقل الموظف", "العمل", "عمل", "عامل", "عمال", "موظف", "فصل", "مرتب", "راتب", "أجر", "استقالة")),
+        ("employment", ("الوظيفة العامة", "وظيفة عامة", "موظف عام", "انتهاء خدمة الموظف العام", "التعيين", "الخدمة المدنية", "النقل كجزاء", "النقل التأديبي", "نقل تأديبي", "نقل الموظف", "العمل", "عمل", "عامل", "عمال", "فصل تعسفي", "مرتب", "راتب", "أجر", "استقالة")),
         ("family", ("طلاق", "خلع", "نفقة", "حضانة", "رؤية", "زواج", "أسرة", "اسرة")),
         ("public_utility", ("المرفق العام", "المرافق العامة", "مرفق عام", "المرفق الاقتصادي", "مرفق اقتصادي", "المرافق الاقتصادية", "خدمة عامة", "الخدمات العامة")),
         ("companies", ("شركة", "شركات", "شريك", "شراكة", "تأسيس", "مساهم")),
@@ -756,6 +759,16 @@ _VISUAL_SCENES = {
         "A person blocking an unknown contact on a smartphone, interface unreadable.",
         "A public-place scene focused on personal safety and unwanted following, no identifiable faces.",
         "A secured digital evidence folder on a laptop, no readable text.",
+    ],
+    "publishing_liability": [
+        "A contemporary Egyptian digital publisher reviewing a draft news article on a desktop monitor, all screen text fully blurred, neutral professional newsroom, no logos.",
+        "A close-up of a smartphone displaying a generic public social-media post with every word and account identity blurred, beside a notebook documenting publication details.",
+        "A content editor reviewing a post before publication at a modern newsroom workstation, screen abstract and unreadable, no identifiable brands or logos.",
+        "A documentary scene of a person preserving a screenshot and publication timestamp on a phone, screen completely blurred, neutral office setting.",
+        "A moderator reviewing user comments on a desktop screen with all text blurred, emphasizing responsible content moderation, no platform branding.",
+        "A close-up of a laptop, smartphone and a plain evidence folder arranged to document the source and timing of an online publication, no readable text.",
+        "Two editorial professionals discussing a published article at a newsroom desk, monitor content fully blurred, no logos or legible writing.",
+        "A secure digital evidence workstation with a phone, laptop and sealed storage drive used to preserve publication records, contemporary documentary realism.",
     ],
     "employment": [
         "A plain employment contract folder beside blank paper and a capped pen on a modern office desk, no people or readable writing.",
@@ -932,6 +945,18 @@ def post_visual_terms(post: str, topic: str) -> list[str]:
             "A candidate entering a formal interview room while an HR panel waits at the far end of the table, balanced wide composition, modern public office, no signage or documents.",
             "A corridor outside a government recruitment interview room with adult applicants waiting calmly, a staff member guiding the next applicant, no posters, no signs, no writing.",
             "A wide editorial photograph of a modern public administration building lobby with a small group of adult applicants approaching the reception desk, no visible logos, signs, notices, or text.",
+        ]
+    # Public-sector termination is an administrative-service event, not a criminal investigation.
+    elif family == "employment" and any(word in (topic_text + " " + post_text) for word in ("انتهاء خدمة", "إنهاء الخدمة", "انتهاء خدمته", "بلوغ السن", "الإحالة للمعاش", "الإحالة إلى المعاش", "فصل الموظف العام")):
+        scenes = [
+            "A contemporary Egyptian public administration office with an official calmly handing a closed personnel file to a departing adult employee, no insignia, no readable text.",
+            "A close-up of a closed public employee personnel folder beside a desk calendar and capped pen, all labels and dates blurred, neutral government office.",
+            "An adult public employee collecting personal desk items from a tidy government office workstation, respectful documentary realism, no visible logos or readable papers.",
+            "A human-resources officer reviewing a blank service-record folder with an adult employee across a desk, all documents unreadable, contemporary public office.",
+            "A quiet administrative office corridor with an adult employee leaving while carrying a small personal box, no uniforms, no signage, no identifiable faces.",
+            "A close-up of a blank service certificate folder and a retirement-planning notebook on a clean desk, no readable writing or official seals.",
+            "A public-sector HR desk with a closed employee file, a simple calendar and a pen, emphasizing formal service-end documentation, no text.",
+            "A modern government office reception area with an adult employee returning an access card to an administrator, no logos, no readable text.",
         ]
     # For employment leave/rest topics, use concrete leave and attendance evidence rather than generic workplace portraits.
     elif family == "employment" and any(word in (topic_text + " " + post_text) for word in ("إجاز", "راحة", "عطلة", "راحة أسبوعية")):
@@ -1358,10 +1383,23 @@ def main() -> int:
         brief["script"] = sanitize_social_copy(brief["script"])
         script_family = _visual_topic_family(brief["script"])
         if topic_family != "general" and script_family not in {"general", topic_family}:
-            raise RuntimeError(
-                "REEL_SCRIPT_TOPIC_MISMATCH: generated narration does not match the approved post topic "
-                f"(topic_family={topic_family}, script_family={script_family}); refusing to render."
+            # One bounded repair: discard the off-topic model narration and rebuild
+            # exclusively from the already-approved post. Recheck before rendering.
+            print(
+                "REEL_SCRIPT_TOPIC_DRIFT: replacing mismatched model narration with "
+                f"source-grounded deterministic script (expected={topic_family}, generated={script_family})."
             )
+            repaired_brief = deterministic_brief(topic, post)
+            repaired_script = sanitize_social_copy(repaired_brief["script"])
+            repaired_family = _visual_topic_family(repaired_script)
+            if repaired_family not in {"general", topic_family}:
+                raise RuntimeError(
+                    "REEL_SCRIPT_TOPIC_MISMATCH: bounded source-grounded repair also failed "
+                    f"(topic_family={topic_family}, repair_family={repaired_family}); refusing to render."
+                )
+            brief = repaired_brief
+            brief["script"] = repaired_script
+            print(f"REEL_SCRIPT_TOPIC_REPAIR_ACCEPTED family={repaired_family}")
         print("REEL_STAGE brief=ok")
         output_dir.mkdir(parents=True, exist_ok=True)
         brief["script"] = prepare_tts_script(brief["script"])
