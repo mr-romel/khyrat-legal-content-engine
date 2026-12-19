@@ -23,6 +23,7 @@ on:
       - "scripts/build_weekly_seo_digest.py"
       - "tests/test_weekly_seo_digest.py"
       - ".github/workflows/blogger-growth-loop.yml"
+      - ".github/BLOGGER_GROWTH_LOOP_RUN_NOW.md"
 
 permissions:
   contents: read
