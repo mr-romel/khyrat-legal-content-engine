@@ -262,7 +262,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
                     "quality_score": prepared[index]["_quality"],
                     "word_count": prepared[index]["_word_count"],
                     "internal_links": len(re.findall(
-                        r"""href=["']https?://askmahmoudkhyrat\\.blogspot\\.com""",
+                        r"""href=["']https?://askmahmoudkhyrat\.blogspot\.com""",
                         str(prepared[index].get("content", "")), re.I
                     )),
                 }
