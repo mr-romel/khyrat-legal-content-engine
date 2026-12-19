@@ -231,16 +231,61 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         writer.writeheader()
         writer.writerows(pair_rows)
 
+    # Export the full source material and existing Blogger labels so the
+    # editorial consolidation stage can compare actual legal substance,
+    # preserve unique sections, and select a canonical using Search Console.
+    # This report is read-only and does not mutate any live Blogger post.
+    editorial_clusters = []
+    for cluster_number, members in enumerate(clusters, start=1):
+        ranked = sorted(
+            members,
+            key=lambda index: (
+                prepared[index]["_quality"],
+                prepared[index]["_word_count"],
+                str(prepared[index].get("updated", "")),
+            ),
+            reverse=True,
+        )
+        editorial_clusters.append({
+            "cluster_id": cluster_number,
+            "provisional_candidate_post_id": str(prepared[ranked[0]].get("id", "")),
+            "candidate_is_not_final_canonical": True,
+            "posts": [
+                {
+                    "id": str(prepared[index].get("id", "")),
+                    "title": str(prepared[index].get("title", "")),
+                    "url": str(prepared[index].get("url", "")),
+                    "content_html": str(prepared[index].get("content", "")),
+                    "labels": list(prepared[index].get("labels", []) or []),
+                    "published": str(prepared[index].get("published", "")),
+                    "updated": str(prepared[index].get("updated", "")),
+                    "quality_score": prepared[index]["_quality"],
+                    "word_count": prepared[index]["_word_count"],
+                    "internal_links": len(re.findall(
+                        r'href=["\\']https?://askmahmoudkhyrat\\.blogspot\\.com',
+                        str(prepared[index].get("content", "")), re.I
+                    )),
+                }
+                for index in ranked
+            ],
+        })
+    editorial_path = OUTPUT_DIR / "editorial_consolidation_source.json"
+    editorial_path.write_text(
+        json.dumps(editorial_clusters, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+
     summary = {
         "live_posts_scanned": len(posts),
         "candidate_pairs": len(pairs),
         "similarity_clusters": len(clusters),
         "posts_in_clusters": sum(len(cluster) for cluster in clusters),
         "draft_actions_taken": 0,
-        "canonical_selection": "heuristic only; validate against Search Console and legal accuracy before applying",
-        "files": [str(cluster_path), str(pair_path)],
+        "live_post_mutations": 0,
+        "canonical_selection": "provisional quality heuristic only; final choice requires Search Console performance and legal-intent review",
+        "files": [str(cluster_path), str(pair_path), str(editorial_path)],
     }
-    (OUTPUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return summary
 
 
