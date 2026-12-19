@@ -373,7 +373,7 @@ def qa_image(
             "composition_findings": [],
             "relevance_findings": [],
             "reference_findings": [],
-            "issues": [f"Visual QA unavailable ({type(exc).__name__}); visual cast verification failed; image withheld from publication."],
+            "issues": [f"NO_WOMEN_QA_UNAVAILABLE: visual QA failed ({type(exc).__name__}); image withheld from publication."],
             "advisories": ["Semantic QA unavailable; inspect manually when practical."],
             "qa_policy": "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1",
             "regeneration_prompt": "",
