@@ -63,7 +63,7 @@ def main() -> int:
 
     duplicate_groups = [(digest, items) for digest, items in groups.items() if len(items) > 1]
     print(f"LIVE_POSTS={len(posts)} EXACT_DUPLICATE_GROUPS={len(duplicate_groups)} SHORT_OR_EMPTY_SKIPPED={skipped_short}")
-    deleted = 0
+    drafted = 0
     audit = []
     for digest, items in duplicate_groups:
         # Keep the earliest published copy; deterministic tie-breaker by numeric ID.
@@ -71,23 +71,23 @@ def main() -> int:
         keeper = items[0]
         print(f"KEEP id={keeper.get('id')} title={keeper.get('title')}")
         for duplicate in items[1:]:
-            # Re-fetch before deletion and re-check exact canonical content to avoid stale-list mistakes.
+            # Re-fetch before drafting and re-check exact canonical content to avoid stale-list mistakes.
             fresh = svc.posts().get(blogId=bid, postId=str(duplicate["id"]), fetchBody=True).execute()
             fresh_body = canonical_body(str(fresh.get("content") or ""))
             if fresh_body != canonical_body(str(keeper.get("content") or "")):
                 print(f"SKIP_CHANGED id={duplicate.get('id')} title={duplicate.get('title')}")
                 continue
             svc.posts().revert(blogId=bid, postId=str(duplicate["id"])).execute()
-            deleted += 1
+            drafted += 1
             audit.append({
-                "deleted_id": str(duplicate.get("id")),
-                "deleted_title": str(duplicate.get("title") or ""),
+                "drafted_id": str(duplicate.get("id")),
+                "drafted_title": str(duplicate.get("title") or ""),
                 "kept_id": str(keeper.get("id")),
                 "kept_title": str(keeper.get("title") or ""),
                 "body_sha256": digest,
             })
-            print(f"DELETED_EXACT_DUPLICATE id={duplicate.get('id')} kept={keeper.get('id')} sha256={digest}")
-    print(json.dumps({"deleted_exact_duplicates": deleted, "groups": len(duplicate_groups), "audit": audit}, ensure_ascii=False))
+            print(f"MOVED_EXACT_DUPLICATE_TO_DRAFT id={duplicate.get('id')} kept={keeper.get('id')} sha256={digest}")
+    print(json.dumps({"moved_to_draft_exact_duplicates": drafted, "groups": len(duplicate_groups), "audit": audit}, ensure_ascii=False))
     return 0
 
 
