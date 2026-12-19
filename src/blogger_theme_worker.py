@@ -225,7 +225,7 @@ def apply_theme_patch(original: str) -> str:
             migrated = migrated.replace(legacy_hero, HOME_HERO, 1)
         layout_fix = ".kh-contact-top{clear:both;position:relative;z-index:2;margin-top:18px!important}.kh-home-intro{display:block;clear:both;position:relative;z-index:1;margin-top:36px!important}.kh-home-intro h2{font-size:clamp(25px,4vw,38px);line-height:1.35}"
         if layout_fix not in migrated:
-            migrated = migrated.replace("]]></b:skin>", layout_fix + "\\n]]></b:skin>", 1)
+            migrated = migrated.replace("]]></b:skin>", layout_fix + "\n]]></b:skin>", 1)
         migrated = _inject_site_meta_description(migrated)
         try:
             ElementTree.fromstring(migrated.encode("utf-8"))
