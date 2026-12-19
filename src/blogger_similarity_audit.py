@@ -262,7 +262,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
                     "quality_score": prepared[index]["_quality"],
                     "word_count": prepared[index]["_word_count"],
                     "internal_links": len(re.findall(
-                        r'href=["\\']https?://askmahmoudkhyrat\\.blogspot\\.com',
+                        r"""href=["']https?://askmahmoudkhyrat\\.blogspot\\.com""",
                         str(prepared[index].get("content", "")), re.I
                     )),
                 }
@@ -271,7 +271,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         })
     editorial_path = OUTPUT_DIR / "editorial_consolidation_source.json"
     editorial_path.write_text(
-        json.dumps(editorial_clusters, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(editorial_clusters, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
