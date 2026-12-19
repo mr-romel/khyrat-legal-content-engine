@@ -353,6 +353,12 @@ def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
     if any(term in topic_text for term in ("امتناع", "الإدارة", "القرار الإداري", "قرار إداري")):
         topic_terms = ["government", "office", "paperwork", "documents"]
         fallback = "office paperwork documents folder"
+    elif any(term in topic_text for term in ("انتهاء خدمة", "انهاء خدمة", "إنهاء خدمة", "الموظف العام", "فصل تعسفي")):
+        topic_terms = ["government", "office", "personnel", "file", "employment", "documents"]
+        fallback = "government office personnel file employment documents"
+    elif any(term in topic_text for term in ("استجواب", "محضر تحقيق", "تحقيق إداري", "تحقيق اداري")):
+        topic_terms = ["lawyer", "office", "interview", "record", "documents"]
+        fallback = "lawyer office interview legal documents"
     elif any(term in topic_text for term in ("تعيين", "الوظيفة", "وظيفة")):
         topic_terms = ["office", "hiring", "employment", "documents"]
         fallback = "office hiring employment documents"
@@ -389,15 +395,18 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
     translation_map = (
         ("ابتزاز", ("cyber extortion", "online blackmail", "threatening message", "smartphone")),
         ("رسالة تهديد", ("threatening message", "smartphone")),
-        ("استجواب", ("interrogation", "police interview")),
-        ("تحقيق", ("criminal investigation", "evidence")),
+        ("استجواب", ("lawyer interview room", "written statement", "legal record")),
+        ("محضر تحقيق", ("investigation record", "legal documents", "office")),
+        ("تحقيق اداري", ("administrative investigation", "personnel file", "office paperwork")),
+        ("تحقيق إداري", ("administrative investigation", "personnel file", "office paperwork")),
+        ("تحقيق", ("legal investigation record", "office paperwork", "documents")),
         ("اعتراف", ("confession",)),
         ("انتحال", ("identity theft", "impersonation")),
         ("بصم", ("fingerprint", "forensic evidence")),
         ("خصوصية", ("privacy", "personal data")),
         ("الحياة الخاصة", ("privacy", "personal data")),
-        ("انتهاء الخدمة", ("public employee dismissal", "government office")),
-        ("انهاء خدم", ("public employee dismissal", "employment termination", "government office")),
+        ("انتهاء الخدمة", ("government office personnel file", "employment records", "official letter")),
+        ("انهاء خدم", ("government office personnel file", "employment records", "official letter")),
         ("موظف عام", ("public employee", "civil service")),
         ("امتناع الادارة", ("administrative refusal", "government office")),
         ("المرفق العام", ("public utility", "water treatment")),
