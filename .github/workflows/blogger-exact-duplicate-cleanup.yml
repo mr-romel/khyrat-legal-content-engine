@@ -1,8 +1,6 @@
 name: Blogger Exact Duplicate Cleanup
 
 on:
-  schedule:
-    - cron: "35 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,6 +16,7 @@ concurrency:
 
 jobs:
   exact-duplicate-cleanup:
+    if: ${{ false }} # Disabled: exact duplicates must be merged into the canonical article, never drafted automatically.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -36,5 +35,5 @@ jobs:
           pip install -r requirements-worker.txt
       - name: Compile duplicate cleanup worker
         run: python -m compileall -q src scripts/deduplicate_blogger_articles.py
-      - name: Delete exact duplicate live articles only
-        run: PYTHONPATH=src python scripts/deduplicate_blogger_articles.py
+      - name: Archive cleanup intentionally disabled pending content merge and redirect plan
+        run: echo 'No Blogger posts changed. Reviewed canonical merge is required.'

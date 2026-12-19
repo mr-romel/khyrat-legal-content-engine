@@ -665,21 +665,25 @@ def main() -> int:
         None,
     )
     if duplicate_title:
+        # A similar title means the topic is already covered. Do not publish a
+        # renamed duplicate and do not force a daily post. Record it for an
+        # editorial refresh/merge into the existing canonical article.
         history.append({
             **selected,
             "date": today,
-            "status": "REJECTED_DUPLICATE_TITLE",
-            "title": title,
-            "duplicate_of": duplicate_title.get("title", ""),
-            "duplicate_url": duplicate_title.get("url", ""),
+            "status": "SKIPPED_EXISTING_TOPIC_REFRESH_REQUIRED",
+            "proposed_title": title,
+            "canonical_title": duplicate_title.get("title", ""),
+            "canonical_url": duplicate_title.get("url", ""),
+            "action": "RESEARCH_AND_MERGE_NEW_INFORMATION_INTO_CANONICAL_ARTICLE",
             "rejected_at": datetime.now(ZoneInfo("Africa/Cairo")).isoformat(),
         })
         _save_map(keyword_map)
-        raise RuntimeError(
-            f"Refusing to publish near-duplicate Blogger title: {title!r}; "
-            f"similar existing title={duplicate_title.get('title', '')!r}. "
-            "Candidate recorded so the next run can select a different topic."
+        print(
+            "BLOGGER_NO_NEW_ARTICLE: topic already exists; no title variation will be published. "
+            f"Refresh/merge target={duplicate_title.get('url', '')}"
         )
+        return 0
     keywords = [ _clean(x) for x in article.get("keywords", []) if _clean(x) ]
     labels = normalize_blogger_labels(["قانون مصر", "اسأل محمود", *keywords])
     print(f"Demand Blogger labels normalized: count={len(labels)} combined_chars={len(', '.join(labels))}")

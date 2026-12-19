@@ -13,23 +13,23 @@ from blogger_ui_publisher import _storage_state_path, BloggerUIPublishError, _bl
 BLOG_URL = os.getenv("BLOGGER_URL", "https://askmahmoudkhyrat.blogspot.com/").strip().rstrip("/")
 PHONE = "+201022718375"
 WHATSAPP = "201022718375"
-MARKER = "KHYRAT_LEGAL_THEME_V4"
-PREVIOUS_MARKER = "KHYRAT_LEGAL_THEME_V3"
-OLDER_MARKER = "KHYRAT_LEGAL_THEME_V2"
+MARKER = "KHYRAT_LEGAL_THEME_V5"
+PREVIOUS_MARKER = "KHYRAT_LEGAL_THEME_V4"
+OLDER_MARKER = "KHYRAT_LEGAL_THEME_V3"
 SITE_META_DESCRIPTION = "محتوى قانوني عملي للشركات وأصحاب الأعمال والإدارة والموارد البشرية حول العقود والعمل والشركات والمنازعات والإجراءات القانونية في مصر."
 
 
 CSS = r"""
-/* KHYRAT_LEGAL_THEME_V4: conversion + readability layer */
+/* KHYRAT_LEGAL_THEME_V5: conversion + readable layout + semantic headings */
 :root{--khyrat-ink:#142b3b;--khyrat-teal:#087f8c;--khyrat-teal-dark:#06636d;--khyrat-gold:#c79a43;--khyrat-paper:#ffffff;--khyrat-muted:#5b6872}
 body{color:var(--khyrat-ink);line-height:1.85}
 a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
-.kh-contact-top{display:flex;justify-content:center;margin:12px auto 0;padding:0 12px}
+.kh-contact-top{display:flex;clear:both;position:relative;z-index:2;justify-content:center;margin:18px auto 0;padding:0 12px}
 .kh-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--khyrat-teal);color:#fff!important;border:1px solid var(--khyrat-teal);border-radius:9px;padding:11px 22px;font-weight:800;text-decoration:none!important;line-height:1.5;box-shadow:0 5px 16px rgba(8,127,140,.16)}
 .kh-cta:hover,.kh-cta:focus{background:var(--khyrat-teal-dark);border-color:var(--khyrat-teal-dark);color:#fff!important;text-decoration:none}
 .kh-cta-secondary{background:#fff;color:var(--khyrat-teal)!important;border-color:rgba(8,127,140,.35);box-shadow:none}
-.kh-home-intro{max-width:980px;margin:26px auto 30px;padding:clamp(22px,4vw,38px);background:linear-gradient(135deg,#f2fbfb 0%,#fff 78%);border:1px solid #dceced;border-radius:18px;text-align:center;box-sizing:border-box}
-.kh-home-intro h1{font-size:clamp(25px,4vw,38px);line-height:1.35;color:var(--khyrat-ink);margin:0 0 12px;font-weight:900}
+.kh-home-intro{display:block;clear:both;position:relative;z-index:1;max-width:980px;margin:36px auto 30px;padding:clamp(22px,4vw,38px);background:linear-gradient(135deg,#f2fbfb 0%,#fff 78%);border:1px solid #dceced;border-radius:18px;text-align:center;box-sizing:border-box}
+.kh-home-intro h2{font-size:clamp(25px,4vw,38px);line-height:1.35;color:var(--khyrat-ink);margin:0 0 12px;font-weight:900}
 .kh-home-intro p{max-width:760px;margin:0 auto 18px;color:#465963;font-size:17px}
 .kh-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:850px;margin:20px auto 22px}
 .kh-service{padding:12px 10px;background:#fff;border:1px solid #e3eeee;border-radius:10px;color:#203b49;font-weight:700;font-size:14px}
@@ -60,7 +60,7 @@ HEADER_CTA = """
 HOME_HERO = """
                 <b:if cond='data:view.isHomepage'>
                   <section class='kh-home-intro' aria-labelledby='kh-home-title'>
-                    <h1 id='kh-home-title'>معلومة قانونية واضحة.. وخطوة صحيحة في الوقت المناسب</h1>
+                    <h2 id='kh-home-title'>معلومة قانونية واضحة.. وخطوة صحيحة في الوقت المناسب</h2>
                     <p>محتوى قانوني متخصص في القانون المصري، مع إمكانية التواصل لعرض المشكلة وتحديد المسار القانوني المناسب وفقًا للمستندات والوقائع.</p>
                     <div class='kh-services'>
                       <div class='kh-service'>القضايا المدنية والتعويضات</div>
@@ -220,6 +220,12 @@ def apply_theme_patch(original: str) -> str:
         script_end += len("</script>")
         migrated = original[:block_start] + TRACKING_SCRIPT.strip() + original[script_end:]
         migrated = migrated.replace(PREVIOUS_MARKER, MARKER).replace(OLDER_MARKER, MARKER)
+        legacy_hero = HOME_HERO.replace("<h2 id='kh-home-title'>", "<h1 id='kh-home-title'>").replace("</h2>", "</h1>", 1)
+        if legacy_hero in migrated:
+            migrated = migrated.replace(legacy_hero, HOME_HERO, 1)
+        layout_fix = ".kh-contact-top{clear:both;position:relative;z-index:2;margin-top:18px!important}.kh-home-intro{display:block;clear:both;position:relative;z-index:1;margin-top:36px!important}.kh-home-intro h2{font-size:clamp(25px,4vw,38px);line-height:1.35}"
+        if layout_fix not in migrated:
+            migrated = migrated.replace("]]></b:skin>", layout_fix + "\n]]></b:skin>", 1)
         migrated = _inject_site_meta_description(migrated)
         try:
             ElementTree.fromstring(migrated.encode("utf-8"))

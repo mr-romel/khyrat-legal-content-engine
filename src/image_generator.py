@@ -318,7 +318,7 @@ def _image_provider_timeout_seconds() -> int:
         return 60
 
 
-def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
+def _pixabay_scene_queries(topic: str, visual_description: str) -> tuple[str, str]:
     """Build concise, subject-led stock-search queries rather than camera-direction queries."""
     stopwords = {
         "a", "an", "the", "of", "with", "and", "or", "beside", "showing", "modern",
@@ -353,6 +353,12 @@ def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
     if any(term in topic_text for term in ("امتناع", "الإدارة", "القرار الإداري", "قرار إداري")):
         topic_terms = ["government", "office", "paperwork", "documents"]
         fallback = "office paperwork documents folder"
+    elif any(term in topic_text for term in ("انتهاء خدمة", "انهاء خدمة", "إنهاء خدمة", "الموظف العام", "فصل تعسفي")):
+        topic_terms = ["government", "office", "personnel", "file", "employment", "documents"]
+        fallback = "government office personnel file employment documents"
+    elif any(term in topic_text for term in ("استجواب", "محضر تحقيق", "تحقيق إداري", "تحقيق اداري")):
+        topic_terms = ["lawyer", "office", "interview", "record", "documents"]
+        fallback = "lawyer office interview legal documents"
     elif any(term in topic_text for term in ("تعيين", "الوظيفة", "وظيفة")):
         topic_terms = ["office", "hiring", "employment", "documents"]
         fallback = "office hiring employment documents"
@@ -371,7 +377,7 @@ def _pixabay_scene_queries(topic: str, visual_description: str) -> list[str]:
         if token not in ordered:
             ordered.append(token)
     primary = " ".join(ordered[:6]).strip() or fallback
-    return list(dict.fromkeys([primary, fallback]))
+    return primary, fallback
 
 
 def _stock_scene_search_query(topic: str, image_brief: str, visual_description: str, post_context: str = "") -> str:
@@ -389,15 +395,18 @@ def _stock_scene_search_query(topic: str, image_brief: str, visual_description: 
     translation_map = (
         ("ابتزاز", ("cyber extortion", "online blackmail", "threatening message", "smartphone")),
         ("رسالة تهديد", ("threatening message", "smartphone")),
-        ("استجواب", ("interrogation", "police interview")),
-        ("تحقيق", ("criminal investigation", "evidence")),
+        ("استجواب", ("lawyer interview room", "written statement", "legal record")),
+        ("محضر تحقيق", ("investigation record", "legal documents", "office")),
+        ("تحقيق اداري", ("administrative investigation", "personnel file", "office paperwork")),
+        ("تحقيق إداري", ("administrative investigation", "personnel file", "office paperwork")),
+        ("تحقيق", ("legal investigation record", "office paperwork", "documents")),
         ("اعتراف", ("confession",)),
         ("انتحال", ("identity theft", "impersonation")),
         ("بصم", ("fingerprint", "forensic evidence")),
         ("خصوصية", ("privacy", "personal data")),
         ("الحياة الخاصة", ("privacy", "personal data")),
-        ("انتهاء الخدمة", ("public employee dismissal", "government office")),
-        ("انهاء خدم", ("public employee dismissal", "employment termination", "government office")),
+        ("انتهاء الخدمة", ("government office personnel file", "employment records", "official letter")),
+        ("انهاء خدم", ("government office personnel file", "employment records", "official letter")),
         ("موظف عام", ("public employee", "civil service")),
         ("امتناع الادارة", ("administrative refusal", "government office")),
         ("المرفق العام", ("public utility", "water treatment")),
@@ -543,8 +552,8 @@ def create_legal_image(
             response = requests.get(url, params=params, headers={"Authorization": f"Bearer {pollinations_key}", "Accept": "image/*"}, timeout=(10, _image_provider_timeout_seconds()))
             if not response.ok:
                 error_text = str(response.text or "").casefold()
-                quota_markers = ("daily quota", "daily limit", "quota exceeded", "limit reached", "rate limit", "too many requests", "resource exhausted")
-                if response.status_code == 429 or any(marker in error_text for marker in quota_markers):
+                quota_markers = ("daily quota", "daily limit", "quota exceeded", "limit reached", "rate limit", "too many requests", "resource exhausted", "insufficient_balance", "insufficient balance", "low balance", "top up", "payment required")
+                if response.status_code in {402, 429} or any(marker in error_text for marker in quota_markers):
                     block_image_provider_for_day("pollinations", f"HTTP {response.status_code}: {error_text[:900]}")
                 raise ImageGenerationError(f"Pollinations image request failed: HTTP {response.status_code} - {response.text[:1200]}")
             content_type = response.headers.get("content-type", "").lower()
