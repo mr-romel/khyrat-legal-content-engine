@@ -1,14 +1,14 @@
 {
   "providers": {
     "cloudflare": {
-      "blocked_through": "2026-12-19",
-      "blocked_at": "2026-12-19T02:01:46+02:00",
-      "reason": "HTTP 429: {'errors': [{'message': \"aierror: aierror: you have used up your daily free allocation of 10,000 neurons, please upgrade to cloudflare's workers paid plan if you would like to continue usage. (f46525a8-1ea8-42e9-b818-9e09766b22ff)\", 'code': 4006}], 'success': false, 'result': {}, 'messages': []}"
+      "blocked_through": "2026-12-20",
+      "blocked_at": "2026-12-20T01:01:44+02:00",
+      "reason": "HTTP 429: {'errors': [{'message': \"aierror: aierror: you have used up your daily free allocation of 10,000 neurons, please upgrade to cloudflare's workers paid plan if you would like to continue usage. (4d4b9672-f45a-45b7-91d7-637559877790)\", 'code': 4006}], 'success': false, 'result': {}, 'messages': []}"
     },
     "gemini": {
-      "blocked_through": "2026-12-19",
-      "blocked_at": "2026-12-19T16:01:57+02:00",
-      "reason": "429 resource_exhausted. {'error': {'code': 429, 'message': 'you exceeded your current quota, please check your plan and billing details. for more information on this error, head to: https://aistudio.google.com/docs/rate-limits. to monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content input tokens per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\nplease retry in 17h58m2.654045398s.', 'stat"
+      "blocked_through": "2026-12-20",
+      "blocked_at": "2026-12-20T01:01:42+02:00",
+      "reason": "429 resource_exhausted. {'error': {'code': 429, 'message': 'you exceeded your current quota, please check your plan and billing details. for more information on this error, head to: https://aistudio.google.com/docs/rate-limits. to monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content input tokens per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\nplease retry in 8h58m17.227015389s.', 'stat"
     },
     "pollinations": {
       "blocked_through": "2026-12-20",
