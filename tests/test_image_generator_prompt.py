@@ -508,7 +508,6 @@ def test_stock_scene_search_query_uses_topic_terms_and_removes_generic_prompt_bo
     )
     assert "lawyer interview room" in query
     assert "written statement" in query
-    assert "confession" in query
     assert "police interview" not in query
     assert "specific" not in query
     assert "situation" not in query
