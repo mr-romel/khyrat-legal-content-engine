@@ -1,1 +1,1 @@
-Apply safe, jurisdiction-matched contextual internal links to published Blogger posts only. Preserve full pre-change post backup; maximum two links per post; do not change titles, article body, or publish new content. Trigger: 2026-12-07T19:32:00+02:00
+Apply safe, jurisdiction-matched contextual internal links to published Blogger posts only. Preserve full pre-change post backup; maximum two links per post; do not change titles, article body, or publish new content. Re-trigger: 2026-12-19T23:20:00+02:00
