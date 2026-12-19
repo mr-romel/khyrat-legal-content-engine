@@ -4,9 +4,11 @@
   "similarity_clusters": 87,
   "posts_in_clusters": 258,
   "draft_actions_taken": 0,
-  "canonical_selection": "heuristic only; validate against Search Console and legal accuracy before applying",
+  "live_post_mutations": 0,
+  "canonical_selection": "provisional quality heuristic only; final choice requires Search Console performance and legal-intent review",
   "files": [
     "artifacts/blogger-archive-audit/similarity_clusters.csv",
-    "artifacts/blogger-archive-audit/similarity_pairs.csv"
+    "artifacts/blogger-archive-audit/similarity_pairs.csv",
+    "artifacts/blogger-archive-audit/editorial_consolidation_source.json"
   ]
-}
+}\n
