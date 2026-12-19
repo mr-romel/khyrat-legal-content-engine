@@ -489,6 +489,30 @@ def _fallback_post(topic: str, legal_sources: str = "") -> str:
         f"{source_note}"
     )
 
+def _topic_aligned_recovery_post(topic: str, legal_sources: str = "") -> str:
+    """Produce a conservative, topic-specific recovery draft after bounded model drift."""
+    family = _legal_topic_family(topic)
+    clean_topic = str(topic or "").strip()
+    if family == "contracts" and any(term in clean_topic for term in ("العقد الإداري", "العقود الإدارية", "تمييز العقد الإداري")):
+        return (
+            f"{clean_topic}: كيف تقيّم الطبيعة القانونية للعقد قبل اتخاذ أي إجراء؟\n\n"
+            "لا يكفي الاعتماد على عنوان العقد أو الوصف المكتوب عليه لحسم طبيعته القانونية. "
+            "التقييم العملي يبدأ بفحص أطراف التعاقد وصفة كل طرف، وموضوع العقد وصلته بالمرفق العام، "
+            "والالتزامات التي يرتبها، وشروط التنفيذ والرقابة والجزاءات، والنصوص المنظمة للعلاقة.\n\n"
+            "قبل التوقيع أو رفع نزاع، راجع هذه النقاط:\n"
+            "1. صفة الجهة المتعاقدة وسند تمثيلها واختصاصها.\n"
+            "2. الغرض الحقيقي من العقد وطبيعة الخدمة أو المشروع محل التعاقد.\n"
+            "3. البنود التي تنظم سلطة الإدارة في المتابعة أو التعديل أو إنهاء العلاقة، إن وجدت.\n"
+            "4. محاضر الطرح والترسية والمراسلات ومحاضر الاستلام والتنفيذ.\n"
+            "5. شرط تسوية النزاع والجهة القضائية المختصة بعد مراجعة القواعد القانونية واجبة التطبيق.\n\n"
+            "تنبيه: وجود جهة عامة طرفًا في العقد لا يغني وحده عن فحص باقي عناصر العلاقة، كما أن "
+            "تحديد الاختصاص لا يصح قبل مراجعة العقد كاملًا والمستندات والوقائع. لا تعتمد على بند منفرد "
+            "أو تسمية العقد دون دراسة السياق القانوني.\n\n"
+            "الخلاصة: تمييز العقد الإداري مسألة تكييف قانوني تستلزم قراءة العقد وملف التعاقد والتنفيذ "
+            "معًا؛ وأي رأي نهائي يتوقف على المستندات والنصوص واجبة التطبيق."
+        )
+    return ""
+
 
 def _generate_if_needed(*, service, config, sheet_name, row_number, row, current, topic, bank_rows):
     """Generate the post and a mandatory fresh image derived from the complete post."""
@@ -599,20 +623,34 @@ def _generate_if_needed(*, service, config, sheet_name, row_number, row, current
             if _contains_foreign_jurisdiction_law(repaired_post):
                 raise RuntimeError("FOREIGN_JURISDICTION_BLOCKED: repaired draft contains foreign legal rules.")
             if not repaired_post or not _topic_post_aligned(topic, repaired_post):
-                message = (
-                    "TOPIC_CONTENT_MISMATCH: generated post remained outside the scheduled legal topic after one bounded repair; "
-                    f"topic_family={expected_family} first_post_family={first_family} "
-                    f"repair_post_family={_legal_topic_family(repaired_post)}"
-                )
-                update_row(service, config["sheet_id"], sheet_name, row_number, {
-                    "الحالة": "FAILED",
-                    "آخر خطأ": message[:1500],
-                    "وقت آخر تشغيل": current.isoformat(),
-                })
-                raise RuntimeError(message)
+                recovery_post = _topic_aligned_recovery_post(topic, legal_sources)
+                if recovery_post and _topic_post_aligned(topic, recovery_post):
+                    repaired_post = recovery_post
+                    repaired_result = {
+                        "post": recovery_post,
+                        "image_brief": "",
+                        "review_level": "ADVISORY",
+                        "review_flags": ["BOUNDED_TOPIC_ALIGNED_RECOVERY_DRAFT"],
+                    }
+                    print(
+                        "TOPIC_ALIGNMENT_RECOVERY: model repair drifted; "
+                        "using conservative topic-specific recovery draft after the same alignment gate."
+                    )
+                else:
+                    message = (
+                        "TOPIC_CONTENT_MISMATCH: generated post remained outside the scheduled legal topic after one bounded repair; "
+                        f"topic_family={expected_family} first_post_family={first_family} "
+                        f"repair_post_family={_legal_topic_family(repaired_post)}"
+                    )
+                    update_row(service, config["sheet_id"], sheet_name, row_number, {
+                        "الحالة": "FAILED",
+                        "آخر خطأ": message[:1500],
+                        "وقت آخر تشغيل": current.isoformat(),
+                    })
+                    raise RuntimeError(message)
             result = repaired_result
             post = repaired_post
-            print("TOPIC_ALIGNMENT_REPAIR: repaired draft passed the same legal-topic gate; continuing normal legal review and publication checks.")
+            print("TOPIC_ALIGNMENT_REPAIR: repaired or deterministic recovery draft passed the same legal-topic gate; continuing normal legal review and publication checks.")
         # Keep the scene brief produced alongside the post: this was the stable,
         # working path before the separate post-to-scene rewrite was introduced.
         image_brief = str(result.get("image_brief", "") or "").strip() or image_brief
