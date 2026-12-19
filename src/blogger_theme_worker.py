@@ -9,6 +9,7 @@ import requests
 from playwright.sync_api import sync_playwright
 
 from blogger_ui_publisher import _storage_state_path, BloggerUIPublishError, _blog_id_from_url
+from blogger_publisher import service as blogger_service, blog_id as resolve_blogger_blog_id
 
 BLOG_URL = os.getenv("BLOGGER_URL", "https://askmahmoudkhyrat.blogspot.com/").strip().rstrip("/")
 PHONE = "+201022718375"
@@ -342,6 +343,18 @@ def main():
                             bid = _blog_id_from_url(href)
                             if bid:
                                 break
+                    if not bid:
+                        # Blogger's dashboard URL structure can change independently
+                        # of the authenticated session. Resolve the same blog through
+                        # the Blogger API using the existing OAuth credential as a
+                        # deterministic fallback; never guess an ID from the URL.
+                        try:
+                            bid = resolve_blogger_blog_id(blogger_service(), BLOG_URL)
+                            print("BLOGGER_THEME_BLOG_ID_RESOLVED_VIA_API")
+                        except Exception as exc:
+                            raise BloggerUIPublishError(
+                                f"Could not resolve Blogger blog ID through UI or API: {exc}"
+                            ) from exc
                     if not bid:
                         raise BloggerUIPublishError("Could not resolve authenticated Blogger blog ID.")
                     # Blogger's authenticated HTML editor route avoids fragile overflow-menu clicks.
