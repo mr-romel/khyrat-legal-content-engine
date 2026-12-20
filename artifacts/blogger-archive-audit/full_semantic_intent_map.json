@@ -3977,7 +3977,7 @@
     },
     {
       "id": "public_appointment",
-      "action": "REVIEW_INTENT",
+      "action": "MERGE_SAME_INTENT",
       "count": 6,
       "provisional_canonical": {
         "id": "955442332351867455",
