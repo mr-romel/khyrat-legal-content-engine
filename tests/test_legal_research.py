@@ -971,3 +971,58 @@ def test_pdf_extractor_prefers_arabic_text_from_pymupdf(monkeypatch):
     extracted = legal_research._extract_pdf_text(b"fake-pdf", "https://media.mof.gov.eg/law47.pdf")
     assert "قانون مجلس الدولة" in extracted
     assert "امتناع الإدارة" in extracted
+
+
+
+def test_pdf_extractor_uses_arabic_ocr_when_scanned_pdf_has_no_text(monkeypatch):
+    import sys
+    import types
+    import legal_research
+
+    class PypdfPage:
+        def extract_text(self, **kwargs):
+            return "English font-map noise only"
+
+    class PypdfReader:
+        def __init__(self, _stream):
+            self.pages = [PypdfPage()]
+
+    class FakePixmap:
+        width = 1
+        height = 1
+        samples = b"\\x00\\x00\\x00"
+
+    class FakePage:
+        def get_text(self, _kind):
+            return ""
+
+        def get_pixmap(self, **_kwargs):
+            return FakePixmap()
+
+    class FakeDocument:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def __iter__(self):
+            return iter([FakePage()])
+
+    fake_pymupdf = types.SimpleNamespace(
+        csRGB="rgb",
+        open=lambda **_kwargs: FakeDocument(),
+    )
+    fake_pypdf = types.SimpleNamespace(PdfReader=PypdfReader)
+    fake_tesseract = types.SimpleNamespace(
+        image_to_string=lambda *_args, **_kwargs: (
+            "قانون مجلس الدولة رقم 47 لسنة 1972 وامتناع الإدارة عن اتخاذ القرار"
+        )
+    )
+    monkeypatch.setitem(sys.modules, "pypdf", fake_pypdf)
+    monkeypatch.setitem(sys.modules, "pymupdf", fake_pymupdf)
+    monkeypatch.setitem(sys.modules, "pytesseract", fake_tesseract)
+
+    extracted = legal_research._extract_pdf_text(b"scanned-pdf", "https://media.mof.gov.eg/law47.pdf")
+    assert "قانون مجلس الدولة" in extracted
+    assert "امتناع الإدارة" in extracted
