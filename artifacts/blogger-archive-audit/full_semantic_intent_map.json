@@ -3,8 +3,8 @@
   "source_posts": 524,
   "method": "title+labels intent taxonomy across the complete live corpus; final decision also requires body/FAQ review and Search Console",
   "family_count": 37,
-  "grouped_posts": 478,
-  "singleton_review_count": 46,
+  "grouped_posts": 477,
+  "singleton_review_count": 47,
   "families": [
     {
       "id": "heritage",
@@ -3978,7 +3978,7 @@
     {
       "id": "public_appointment",
       "action": "REVIEW_INTENT",
-      "count": 7,
+      "count": 6,
       "provisional_canonical": {
         "id": "955442332351867455",
         "title": "3 علامات تحذيرية لبطلان قرار التعيين في الوظائف الحكومية بمصر",
@@ -4087,25 +4087,6 @@
           "updated": "2026-12-07T19:30:07+02:00",
           "quality_score": 61,
           "word_count": 720,
-          "internal_links": 6
-        },
-        {
-          "id": "65020975439920182",
-          "title": "قرارات التعيين في الوظائف القيادية بالجامعات: الضوابط والقوانين",
-          "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_821.html",
-          "content_html": "<article class=\"khyrat-legal-article\" itemscope itemtype=\"https://schema.org/BlogPosting\"><meta itemprop=\"inLanguage\" content=\"ar-EG\"><meta itemprop=\"articleSection\" content=\"بقرار وزاري.. تعيين محمد أبو حطب مديرًا عامًا لرعاية الطلاب بجامعة العريش - موقع في الجامعة\"><meta itemprop=\"datePublished\" content=\"2026-11-29T16:01:19+00:00\"><meta itemprop=\"dateModified\" content=\"2026-11-29T16:01:19+00:00\"><meta itemprop=\"keywords\" content=\"القرارات الوزارية بالجامعات\"><meta itemprop=\"keywords\" content=\"تعيين الوظائف القيادية بمصر\"><meta itemprop=\"keywords\" content=\"جامعة العريش\"><meta itemprop=\"keywords\" content=\"القضاء الإداري المصري\"><meta itemprop=\"keywords\" content=\"الطعن على القرارات الإدارية\"><meta itemprop=\"keywords\" content=\"قانون تنظيم الجامعات\"><span itemprop=\"publisher\" itemscope itemtype=\"https://schema.org/Organization\"><meta itemprop=\"name\" content=\"مدونة اسأل محمود\"><meta itemprop=\"url\" content=\"https://askmahmoudkhyrat.blogspot.com/\"></span><meta itemprop=\"headline\" content=\"قرارات التعيين في الوظائف القيادية بالجامعات: الضوابط والقوانين\"><meta itemprop=\"description\" content=\"تعرف على الضوابط القانونية لصدور القرارات الوزارية بتعيين القيادات في الجامعات المصرية والشروط الواجب توافرها وكيفية الطعن على القرارات الإدارية.\"><p class=\"article-byline\">بقلم <span itemprop=\"author\" itemscope itemtype=\"https://schema.org/Person\"><a itemprop=\"url\" href=\"https://askmahmoudkhyrat.blogspot.com/p/blog-page_03.html\"><span itemprop=\"name\">محمود خيرت رجب</span></a></span> — محامٍ ومستشار قانوني للأفراد والشركات · <a rel=\"me\" href=\"https://www.facebook.com/AskMahmoudNow\">فيسبوك</a> · <a rel=\"me\" href=\"https://www.linkedin.com/in/mahmoud-khyrat\">لينكدإن</a> · <a rel=\"me\" href=\"https://www.youtube.com/channel/UCc6NY-Y6w7can5GdTtLVtMA\">يوتيوب الرسمي</a></p><section class=\"answer-first\"><h2>الإجابة المختصرة</h2><p>تخضع قرارات تعيين الوظائف القيادية في الجامعات الحكومية المصرية لمنظومة من القواعد والأطر القانونية المنظمة للوظيفة العامة وتنظيم الجامعات. ويعد التعيين في وظيفة مدير عام قرارًا إداريًا يتطلب استيفاء الشروط القانونية الصريحة والإجراءات المحددة رسمياً وفق السلطة المختصة.</p></section><section><h2>الإطار القانوني لقرارات تعيين القيادات بالجامعات الحكومية</h2><p>تتطلب عملية التعيين في الوظائف القيادية والإدارة العليا داخل المؤسسات الجامعية الحكومية صدور قرار إداري من السلطة المختصة، سواء كان ذلك بقرار وزاري أو بناءً على تفويض قانوني وفقًا للقوانين المصرية المنظمة للجامعات ولخدمة المدنية. وتستهدف هذه القرارات ضمان حسن سير المرافق العامة وتوفير الكفاءات اللازمة لإدارة الأنشطة والخدمات الطلابية والأكاديمية. وفي هذا السياق، تداول الإعلام الإخباري ما ورد في [الخبر الصحفي حول تعيين مدير عام لرعاية الطلاب بجامعة العريش](https://news.google.com/rss/articles/CBMiugJBVV95cUxOVDBJaTI2SWljdVBWX2NnTDNIYU5RYzNGaW9YLWFGRzlzSTdjNVBnc3ZmeUxhYnlMaHA3V0lGRkE3cFVNT3o5S0UtOEx5ZjgwZUc5eHdyeE56VU9wR1A0Q2hnYTNGbExqTHRLNkFJa3E4LUZBdGFreG8zNDNpSUU0ei1ETEZHOC1HcWZTS2ZXelpjcWhFWFhPcjVqT2R5cVBWU2tRVUlaUC05SjM2d3FyWlJaR3dHdDZKV0phMDAxMHo5UVJjMVEycGpTNkstTDVfcEUyY0tRc0JTNFFCN0V5N0x6UjNMN1lid2JUMnpLSDFzSHNmcVEyaFluQXpkNnlhMy1ITmhtRlh0NVdkNjJ2VUhYWTdueHc5Z2xyc1VfYzFJamtudGdKY19wZTZsaDducTdNZUVJVEJUQQ?oc=5)؛ حيث يعبر هذا الإعلان الإعلامي عن صدور قرار تنظيمي داخل الجامعة، غير أن الآثار القانونية المترتبة على أي قرار إداري تنشأ رسمياً من تاريخ صدوره وشهرته وفقاً للقواعد الرسمية المقررة قانوناً.</p></section><section><h2>الفرق بين النشر الإخباري والسند القانوني الرسمي</h2><p>من الأهمية بمكان التمييز بين التقارير الصحفية والإعلامية التي تنقل أخبار التعيينات وبين السند القانوني الرسمي. فالخبر الصحفي ينقل التغطية الإعلامية للحدث ولا يعد بذاته مستنداً يُحتج به أمام الجهات القضائية أو الإدارية. لذلك، يجب على الموظفين وأصحاب المصلحة دائماً الرجوع إلى النصوص الرسمية والقرارات المنشورة بالجريدة الرسمية أو الوقائع المصرية، أو الحصول على صورة رسمية معتمدة من القرار الإداري الصادر من الجهة المختصة قبل ترتيب أي مراكز قانونية أو اتخاذ إجراءات بناءً على الخبر.</p></section><section><h2>الشروط العامة ومبادئ شغل الوظائف القيادية</h2><p>تحدد التشريعات المصرية المتعلقة بالخدمة المدنية وتنظيم الجامعات مجموعة من المبادئ الشاملة لشغل الوظائف القيادية في الجهاز الإداري للدولة والجامعات، ومن أبرزها: - الشفافية ومبدأ تكافؤ الفرص بين المتقدمين للشغل الوظيفة.\n- استيفاء المتقدم لبطاقة الوصف الوظيفي واشتراطات المؤهل والخبرة العملية.\n- اجتياز الاختبارات وتقييمات اللجان المختصة باختيار القيادات.\n- صدور القرار من السلطة التي يمنحها القانون صلاحية التعيين أو التفويض المعمول به.</p></section><section><h2>الطعن والتظلم من القرارات الإدارية في القانون المصري</h2><p>تخضع جميع القرارات الإدارية الصادرة بتعيين أو ترقية الموظفين لرقابة المشروعية التي يمارسها القضاء الإداري بمجلس الدولة. وفي حال وجود أي نزاع أو اعتراض على قرار إداري، تتاح للمتضرر الذي تتوافر فيه المصلحة والصفة الطرق القانونية التالية: - التظلم الإداري: تقديم طلب تظلم إلى الجهة مصدرة القرار أو السلطة الرئاسية لراجعته خلال المواعيد المقررة قانوناً.\n- دعوى الإلغاء: رفع دعوى أمام محاكم القضاء الإداري للمطالبة بإلغاء القرار الإداري إذا شابَه عيب من عيوب الاختصاص أو الشكل أو السبب أو مخالفة القوانين. وينبغي التأكيد على أن التقييم الفعلي لمدى صحة القرار الإداري يتطلب مراجعة الأوراق والمستندات الخاصة بكل حالة على حدة بواسطة متخصص قانوني.</p></section><section><h2>أسئلة شائعة</h2><div><h3>هل تعتبر التغطية الصحفية سنداً قانونياً لإثبات التعيين؟</h3><p>لا، التغطية الصحفية هي نقل إعلامي للحدث وليست سنداً قانونياً. المستند الرسمي هو القرار الإداري المعتمد أو المنشور في الجريدة الرسمية والوقائع المصرية.</p></div><div><h3>من هي السلطة المختصة بإصدار قرارات تعيين مديري العموم بالجامعات؟</h3><p>تحدد القوانين المنظمة للجامعات والخدمة المدنية السلطة المختصة، والتي تكون عادة الوزير المختص أو رئيس الجامعة بحسب قواعد التفويض والدرجة الوظيفية.</p></div><div><h3>كيف يمكن للتظلم الإداري أن يؤثر على القرار الإداري؟</h3><p>يتيح التظلم الإداري للجهة الإدارية إعادة فحص قرارها وتعديله أو إلغائه إذا تبين وجود خطأ، كما يعد في كثير من الحالات خطوة تمهيدية سابقة لرفع دعوى الإلغاء أمام مجلس الدولة.</p></div><div><h3>ما هي الخطوة الأولى الموصى بها قبل الطعن على قرار إداري؟</h3><p>الخطوة الأولى هي الحصول على صورة رسمية من القرار الإداري ومراجعة أسبابه وتاريخ إعلانه مع مستشار قانوني متمكن للتحقق من المواعيد وإجراءات الطعن.</p></div></section><section><h2>المصادر القانونية</h2><p>المصدر الصحفي للخبر (للاطلاع على الواقعة وليس كسند تشريعي): https://news.google.com/rss/articles/CBMiugJBVV95cUxOVDBJaTI2SWljdVBWX2NnTDNIYU5RYzNGaW9YLWFGRzlzSTdjNVBnc3ZmeUxhYnlMaHA3V0lGRkE3cFVNT3o5S0UtOEx5ZjgwZUc5eHdyeE56VU9wR1A0Q2hnYTNGbExqTHRLNkFJa3E4LUZBdGFreG8zNDNpSUU0ei1ETEZHOC1HcWZTS2ZXelpjcWhFWFhPcjVqT2R5cVBWU2tRVUlaUC05SjM2d3FyWlJaR3dHdDZKV0phMDAxMHo5UVJjMVEycGpTNkstTDVfcEUyY0tRc0JTNFFCN0V5N0x6UjNMN1lid2JUMnpLSDFzSHNmcVEyaFluQXpkNnlhMy1ITmhtRlh0NVdkNjJ2VUhYWTdueHc5Z2xyc1VfYzFJamtudGdKY19wZTZsaDducTdNZUVJVEJUQQ?oc=5</p></section><section style=\"margin-top:32px;padding:24px;border:1px solid #ddd;border-radius:12px\"><h2>محتاج تعرف موقفك القانوني بشكل عملي؟</h2><p>لو عندك واقعة حقيقية، عقد، مشكلة أو إجراء قانوني، ابعت التفاصيل وخلّي تقييم الموقف القانوني يسبق الخطوة.</p><p><strong>نطاق تقديم الخدمات:</strong> متابعة القضايا والحضور والترافع في القاهرة والجيزة. والاستشارات القانونية أونلاين متاحة للأفراد والشركات في جميع محافظات مصر.</p><p><strong>للتواصل المباشر وحجز موعد:</strong><br><a href=\"https://wa.me/201022718375\" target=\"_blank\" rel=\"noopener\">واتساب: +20 102 271 8375</a><br><a href=\"https://www.facebook.com/AskMahmoudNow\" target=\"_blank\" rel=\"noopener\">صفحة اسأل محمود على فيسبوك</a><br><a href=\"https://www.linkedin.com/in/mahmoud-khyrat\" target=\"_blank\" rel=\"noopener\">لينكدإن: محمود خيرت</a><br><a href=\"https://www.youtube.com/channel/UCc6NY-Y6w7can5GdTtLVtMA\" target=\"_blank\" rel=\"noopener\">قناة يوتيوب الرسمية</a><br><a href=\"https://askmahmoudkhyrat.blogspot.com/\" target=\"_blank\" rel=\"noopener\">مدونة اسأل محمود</a><br><a href=\"https://askmahmoudkhyrat.blogspot.com/p/blog-page_03.html\" rel=\"author\">الهوية الرسمية: محمود خيرت رجب</a></p><p>الاستفسار الأولي مجاني، أما الاستشارة التفصيلية ومراجعة المستندات فتُحدد أتعابها وفق طبيعة الموضوع. المعلومة للتوعية العامة؛ وتقييم الحالة الفعلية يعتمد على الوقائع والمستندات والاختصاص القانوني.</p><p>#قانون_مصر #اسأل_محمود #بقرار #وزاري #تعيين #محمد</p></section><section class=\"khyrat-related-articles\"><h2>اقرأ أيضًا</h2><ul><li><a href=\"https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_712.html\">امتناع الإدارة عن اتخاذ القرار: الشروط وإجراءات الطعن أمام مجلس الدولة</a></li><li><a href=\"https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_25.html\">شروط صحة التعيين في الوظائف الحكومية وفق قانون الخدمة المدنية</a></li></ul></section></article>",
-          "labels": [
-            "اسأل محمود",
-            "القرارات الوزارية بالجامعات",
-            "ترند مصر",
-            "جامعة العريش",
-            "قانون مصر",
-            "مستجدات قانونية"
-          ],
-          "published": "2026-11-29T18:01:19+02:00",
-          "updated": "2026-12-07T19:29:31+02:00",
-          "quality_score": 60.73,
-          "word_count": 708,
           "internal_links": 6
         }
       ]
@@ -6530,7 +6511,7 @@
     },
     {
       "id": "cyber_bank_fraud",
-      "action": "REVIEW_INTENT",
+      "action": "SPLIT_BY_SEARCH_INTENT",
       "count": 2,
       "provisional_canonical": {
         "id": "6394169929385954740",
@@ -7296,74 +7277,6 @@
       "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
-      "id": "currency_contracts",
-      "action": "REVIEW_INTENT",
-      "count": 4,
-      "provisional_canonical": {
-        "id": "4806758141991320350",
-        "title": "تأثير القيود والقرارات المالية الأجنبية على تنفيذ العقود التجارية في مصر",
-        "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_939.html",
-        "quality_score": 70.02
-      },
-      "posts": [
-        {
-          "id": "4806758141991320350",
-          "title": "تأثير القيود والقرارات المالية الأجنبية على تنفيذ العقود التجارية في مصر",
-          "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_939.html",
-          "labels": [
-            "أثر القوة القاهرة على الشركات",
-            "اسأل محمود",
-            "القرارات المالية الأجنبية والعقود في مصر",
-            "قانون مصر"
-          ],
-          "quality_score": 70.02,
-          "word_count": 1126
-        },
-        {
-          "id": "951951017369043591",
-          "title": "مدى سريان القرارات المالية والأجنبية على الشركات والعقود في مصر",
-          "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_06.html",
-          "labels": [
-            "اسأل محمود",
-            "إقليمية القوانين",
-            "ترند مصر",
-            "قانون مصر",
-            "مدى سريان القانون الأجنبي",
-            "مستجدات قانونية"
-          ],
-          "quality_score": 65.73,
-          "word_count": 933
-        },
-        {
-          "id": "7523733592305439630",
-          "title": "ضوابط التعامل بالعملة الأجنبية وأثر تقلبات سعر الدولار على العقود في القانون المصري",
-          "url": "https://askmahmoudkhyrat.blogspot.com/2026/10/blog-post_26.html",
-          "labels": [
-            "اسأل محمود",
-            "إعادة توازن العقود",
-            "التعامل بالدولار في مصر",
-            "قانون البنك المركزي",
-            "قانون مصر"
-          ],
-          "quality_score": 55.67,
-          "word_count": 975
-        },
-        {
-          "id": "762981817780623198",
-          "title": "ما هي ضوابط التعامل بالعملات الأجنبية في مصر وكيفية تجنب المخاطر القانونية؟",
-          "url": "https://askmahmoudkhyrat.blogspot.com/2026/10/blog-post_695.html",
-          "labels": [
-            "اسأل محمود",
-            "التعامل بالعملات الأجنبية في مصر",
-            "قانون البنك المركزي المصري",
-            "قانون مصر"
-          ],
-          "quality_score": 46.91,
-          "word_count": 671
-        }
-      ]
-    },
-    {
       "id": "sports_ip",
       "action": "MERGE_SAME_INTENT",
       "count": 3,
@@ -7598,6 +7511,87 @@
         }
       ],
       "gsc_canonical_inspection": "URL is unknown to Google"
+    },
+    {
+      "id": "foreign_currency_contracts",
+      "action": "MERGE_SAME_INTENT",
+      "count": 2,
+      "posts": [
+        {
+          "id": "7523733592305439630",
+          "title": "ضوابط التعامل بالعملة الأجنبية وأثر تقلبات سعر الدولار على العقود في القانون المصري",
+          "url": "https://askmahmoudkhyrat.blogspot.com/2026/10/blog-post_26.html",
+          "labels": [
+            "اسأل محمود",
+            "إعادة توازن العقود",
+            "التعامل بالدولار في مصر",
+            "قانون البنك المركزي",
+            "قانون مصر"
+          ],
+          "quality_score": 55.67,
+          "word_count": 975
+        },
+        {
+          "id": "762981817780623198",
+          "title": "ما هي ضوابط التعامل بالعملات الأجنبية في مصر وكيفية تجنب المخاطر القانونية؟",
+          "url": "https://askmahmoudkhyrat.blogspot.com/2026/10/blog-post_695.html",
+          "labels": [
+            "اسأل محمود",
+            "التعامل بالعملات الأجنبية في مصر",
+            "قانون البنك المركزي المصري",
+            "قانون مصر"
+          ],
+          "quality_score": 46.91,
+          "word_count": 671
+        }
+      ],
+      "provisional_canonical": {
+        "id": "7523733592305439630",
+        "title": "ضوابط التعامل بالعملة الأجنبية وأثر تقلبات سعر الدولار على العقود في القانون المصري",
+        "url": "https://askmahmoudkhyrat.blogspot.com/2026/10/blog-post_26.html",
+        "quality_score": 55.67
+      }
+    },
+    {
+      "id": "foreign_decisions_contracts",
+      "action": "MERGE_SAME_INTENT",
+      "count": 2,
+      "posts": [
+        {
+          "id": "4806758141991320350",
+          "title": "تأثير القيود والقرارات المالية الأجنبية على تنفيذ العقود التجارية في مصر",
+          "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_939.html",
+          "labels": [
+            "أثر القوة القاهرة على الشركات",
+            "اسأل محمود",
+            "القرارات المالية الأجنبية والعقود في مصر",
+            "قانون مصر"
+          ],
+          "quality_score": 70.02,
+          "word_count": 1126
+        },
+        {
+          "id": "951951017369043591",
+          "title": "مدى سريان القرارات المالية والأجنبية على الشركات والعقود في مصر",
+          "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_06.html",
+          "labels": [
+            "اسأل محمود",
+            "إقليمية القوانين",
+            "ترند مصر",
+            "قانون مصر",
+            "مدى سريان القانون الأجنبي",
+            "مستجدات قانونية"
+          ],
+          "quality_score": 65.73,
+          "word_count": 933
+        }
+      ],
+      "provisional_canonical": {
+        "id": "4806758141991320350",
+        "title": "تأثير القيود والقرارات المالية الأجنبية على تنفيذ العقود التجارية في مصر",
+        "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_939.html",
+        "quality_score": 70.02
+      }
     }
   ],
   "singleton_review": [
@@ -8223,6 +8217,21 @@
       "labels": [],
       "quality_score": 47.47,
       "word_count": 696
+    },
+    {
+      "id": "65020975439920182",
+      "title": "قرارات التعيين في الوظائف القيادية بالجامعات: الضوابط والقوانين",
+      "url": "https://askmahmoudkhyrat.blogspot.com/2026/11/blog-post_821.html",
+      "labels": [
+        "اسأل محمود",
+        "القرارات الوزارية بالجامعات",
+        "ترند مصر",
+        "جامعة العريش",
+        "قانون مصر",
+        "مستجدات قانونية"
+      ],
+      "quality_score": 60.73,
+      "word_count": 708
     }
   ],
   "notes": [
