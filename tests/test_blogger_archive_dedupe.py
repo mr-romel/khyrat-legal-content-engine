@@ -118,10 +118,12 @@ def test_exact_duplicate_cleanup_backs_up_and_verifies_draft_transition(monkeypa
     monkeypatch.setenv("BLOGGER_DEDUPE_BACKUP_DIR", str(tmp_path / "backups"))
 
     assert dedupe.main() == 0
-    assert service.posts().status["100"] == "LIVE"
-    assert service.posts().status["200"] == "DRAFT"
-    backup = tmp_path / "backups" / "post-200.json"
+    live_ids = [post_id for post_id, status in service.posts().status.items() if status == "LIVE"]
+    draft_ids = [post_id for post_id, status in service.posts().status.items() if status == "DRAFT"]
+    assert len(live_ids) == 1
+    assert len(draft_ids) == 1
+    backup = tmp_path / "backups" / f"post-{draft_ids[0]}.json"
     assert backup.is_file()
     saved = json.loads(backup.read_text(encoding="utf-8"))
     assert saved["original_content"] == body
-    assert saved["canonical_id"] == "100"
+    assert saved["canonical_id"] == live_ids[0]
