@@ -121,6 +121,48 @@ jobs:
           print("Read-only check completed; no posts or settings were changed.")
           PY
 
+      - name: Reveal one unsaved custom redirect row and inspect its fields
+        run: |
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+          raw = base64.b64decode(os.environ["BLOGGER_UI_STORAGE_STATE_B64"], validate=True)
+          path = Path("generated/blogger/redirect-row-check.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(raw)
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  try:
+                      context = browser.new_context(storage_state=str(path), locale="ar-EG")
+                      page = context.new_page()
+                      page.goto(f"https://www.blogger.com/blog/settings/{os.environ['BLOGGER_BLOG_ID']}", wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          page.wait_for_load_state("networkidle", timeout=12000)
+                      except PlaywrightTimeoutError:
+                          pass
+                      section = page.get_by_text("عمليات إعادة التوجيه المخصصة", exact=False).first
+                      if section.count():
+                          section.click(timeout=4000)
+                          page.wait_for_timeout(500)
+                      add = page.get_by_role("button", name="إضافة", exact=True).first
+                      if add.count():
+                          add.click(timeout=4000)
+                          page.wait_for_timeout(500)
+                      fields = page.locator("input").evaluate_all("""els => els.map(e => ({
+                        type:e.type, aria:e.getAttribute('aria-label'), placeholder:e.getAttribute('placeholder'),
+                        value:e.value, name:e.name, outer:e.outerHTML.slice(0,300)
+                      }))""")
+                      print("UNSAVED_REDIRECT_ROW_INPUTS=" + json.dumps(fields[:80], ensure_ascii=False))
+                      print("NO_SAVE_CLICKED=true")
+                      print("READ_ONLY_REDIRECT_ROW_INSPECTION=PASS")
+                  finally:
+                      browser.close()
+          finally:
+              path.unlink(missing_ok=True)
+          PY
+
       - name: Inspect custom redirect editor fields read-only
         run: |
           python - <<'PY'
