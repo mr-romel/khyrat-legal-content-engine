@@ -54,4 +54,13 @@ jobs:
             exit 0
           fi
           git commit -m "Store Blogger archive similarity audit"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo "Could not push audit artifact after three rebase attempts."
+          exit 1
