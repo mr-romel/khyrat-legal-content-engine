@@ -966,7 +966,7 @@ def test_pdf_extractor_prefers_arabic_text_from_pymupdf(monkeypatch):
     fake_pypdf = types.SimpleNamespace(PdfReader=PypdfReader)
     fake_fitz = types.SimpleNamespace(open=lambda **_kwargs: FitDocument())
     monkeypatch.setitem(sys.modules, "pypdf", fake_pypdf)
-    monkeypatch.setitem(sys.modules, "fitz", fake_fitz)
+    monkeypatch.setitem(sys.modules, "pymupdf", fake_fitz)
 
     extracted = legal_research._extract_pdf_text(b"fake-pdf", "https://media.mof.gov.eg/law47.pdf")
     assert "قانون مجلس الدولة" in extracted
