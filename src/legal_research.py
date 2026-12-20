@@ -198,6 +198,28 @@ def _search(q):
         print(f"Legal research Bing fallback unavailable: {q!r} :: {exc}")
     return results
 
+def _ocr_pdf_arabic(pdf_bytes: bytes, source_url: str = "") -> str:
+    """OCR scanned official PDFs when embedded text has no Arabic glyphs."""
+    import pymupdf
+    import pytesseract
+    from PIL import Image
+
+    parts = []
+    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
+        # The relevant provisions are generally in the early pages; bound OCR cost.
+        for page in list(document)[:30]:
+            pix = page.get_pixmap(dpi=170, colorspace=pymupdf.csRGB, alpha=False)
+            image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            parts.append(pytesseract.image_to_string(image, lang="ara+eng", config="--psm 6"))
+    extracted = _clean(" ".join(parts))
+    arabic_chars = sum("\u0600" <= char <= "\u06FF" for char in extracted)
+    print(
+        f"Legal PDF OCR completed: chars={len(extracted)}; "
+        f"arabic_chars={arabic_chars}; pages={len(parts)}; url={source_url}"
+    )
+    return extracted if arabic_chars >= 30 else ""
+
+
 def _extract_pdf_text(pdf_bytes: bytes, source_url: str = "") -> str:
     """Extract PDF text using pypdf and PyMuPDF; prefer Arabic-readable output."""
     candidates = []
@@ -243,11 +265,20 @@ def _extract_pdf_text(pdf_bytes: bytes, source_url: str = "") -> str:
         ),
     )
     arabic_chars = sum("\u0600" <= char <= "\u06FF" for char in extracted)
+    if arabic_chars < 30:
+        try:
+            ocr_text = _ocr_pdf_arabic(pdf_bytes, source_url)
+            ocr_chars = sum("\u0600" <= char <= "\u06FF" for char in ocr_text)
+            if ocr_chars > arabic_chars:
+                engine, extracted, arabic_chars = "tesseract-ara", ocr_text, ocr_chars
+        except Exception as exc:
+            print(f"Legal PDF OCR unavailable: {source_url} :: {exc}")
     print(
         f"Legal PDF extraction completed: engine={engine}; chars={len(extracted)}; "
         f"arabic_chars={arabic_chars}; url={source_url}"
     )
-    return extracted[:MAX_SOURCE_CHARS] if arabic_chars else ""
+    return extracted[:MAX_SOURCE_CHARS] if arabic_chars >= 30 else ""
+
 
 
 def _fetch(u):
