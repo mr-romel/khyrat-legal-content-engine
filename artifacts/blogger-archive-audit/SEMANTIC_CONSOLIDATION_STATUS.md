@@ -57,11 +57,11 @@ Some categories remain marked for manual intent review rather than being merged 
 
 The connected Search Console data read is limited to the last 30 days on the current plan. The available page-performance extract returned 10 rows and zero clicks, so it is insufficient to select all canonical URLs by historical clicks/impressions.
 
-Index inspection of the 13 first-pass provisional family canonicals found:
-- 2 indexed.
-- 1 crawled but currently not indexed.
-- 3 discovered but currently not indexed.
-- 7 unknown to Google.
+Index inspection of all 29 current provisional merge-family canonical candidates found:
+- 6 submitted and indexed.
+- 4 crawled but currently not indexed.
+- 6 discovered but currently not indexed.
+- 13 unknown to Google.
 
 Canonical selection therefore remains provisional. It must be checked against historical page/query performance and URL history before redirecting.
 
