@@ -863,3 +863,12 @@ def test_legal_research_uses_bounded_query_budget(monkeypatch):
     packet = legal_research.research_legal_topic("التزام التاجر بتنفيذ العقد التجاري")
     assert len(queries) <= 12
     assert "No sufficiently topic-matched public source" in packet
+
+
+
+def test_official_state_printing_authority_is_accepted_as_primary_source():
+    import legal_research
+
+    assert legal_research._allowed(
+        "https://www.alamiria.com/Sec/TashTxt?id=VtecI23%2Fwuk%3D"
+    )
