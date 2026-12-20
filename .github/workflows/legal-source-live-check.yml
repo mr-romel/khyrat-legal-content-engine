@@ -30,10 +30,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Arabic OCR engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-ara
+
       - name: Install legal research dependencies
         run: |
           python -m pip install --disable-pip-version-check --upgrade pip certifi
-          python -m pip install --disable-pip-version-check requests pypdf 'PyMuPDF>=1.24.0,<2.0.0'
+          python -m pip install --disable-pip-version-check requests pypdf 'PyMuPDF>=1.24.0,<2.0.0' 'pytesseract>=0.3.10,<0.4.0' Pillow
 
       - name: Retrieve and verify both blocked topics live
         env:
