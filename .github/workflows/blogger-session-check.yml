@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     env:
       BLOGGER_UI_STORAGE_STATE_B64: ${{ secrets.BLOGGER_UI_STORAGE_STATE_B64 }}
-      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID || '4778471220497253678' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
