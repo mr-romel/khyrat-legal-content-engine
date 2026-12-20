@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 10
     env:
       BLOGGER_UI_STORAGE_STATE_B64: ${{ secrets.BLOGGER_UI_STORAGE_STATE_B64 }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -37,7 +38,7 @@ jobs:
           pip install -r requirements-browser.txt
           python -m playwright install --with-deps chromium
 
-      - name: Validate secret format and open Blogger dashboard read-only
+      - name: Validate saved session and open the exact Blogger blog dashboard read-only
         run: |
           python - <<'PY'
           import base64
@@ -48,8 +49,11 @@ jobs:
           from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
           encoded = os.environ.get("BLOGGER_UI_STORAGE_STATE_B64", "").strip()
+          blog_id = os.environ.get("BLOGGER_BLOG_ID", "").strip()
           if not encoded:
               raise SystemExit("FAIL: BLOGGER_UI_STORAGE_STATE_B64 is empty or unavailable.")
+          if not blog_id or not blog_id.isdigit():
+              raise SystemExit("FAIL: BLOGGER_BLOG_ID is empty or is not numeric.")
 
           try:
               raw = base64.b64decode(encoded, validate=True)
@@ -64,32 +68,54 @@ jobs:
           path.parent.mkdir(parents=True, exist_ok=True)
           path.write_bytes(raw)
 
+          final_url = ""
+          title = ""
+          body_text = ""
           try:
               with sync_playwright() as p:
                   browser = p.chromium.launch(headless=True)
-                  context = browser.new_context(storage_state=str(path), locale="ar-EG")
-                  page = context.new_page()
-                  page.goto("https://www.blogger.com/blog/posts", wait_until="domcontentloaded", timeout=60000)
                   try:
-                      page.wait_for_load_state("networkidle", timeout=15000)
-                  except PlaywrightTimeoutError:
-                      pass
-                  final_url = page.url
-                  parsed = urlsplit(final_url)
-                  host = (parsed.hostname or "").lower()
-                  dashboard_path = parsed.path.rstrip("/")
-                  valid_host = host == "blogger.com" or host.endswith(".blogger.com")
-                  valid_path = dashboard_path == "/blog/posts" or dashboard_path.startswith("/blog/posts/")
-                  title = page.title()
-                  browser.close()
+                      context = browser.new_context(storage_state=str(path), locale="ar-EG")
+                      page = context.new_page()
+                      target = f"https://www.blogger.com/blog/posts/{blog_id}"
+                      page.goto(target, wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          page.wait_for_load_state("networkidle", timeout=15000)
+                      except PlaywrightTimeoutError:
+                          pass
+                      final_url = page.url
+                      title = page.title()
+                      try:
+                          body_text = page.locator("body").inner_text(timeout=10000)
+                      except Exception:
+                          body_text = ""
+                  finally:
+                      browser.close()
           finally:
               path.unlink(missing_ok=True)
 
-          if not (valid_host and valid_path):
-              raise SystemExit("FAIL: Saved session did not reach the Blogger posts dashboard. Check whether Google login has expired.")
+          parsed = urlsplit(final_url)
+          host = (parsed.hostname or "").lower()
+          route = parsed.path.rstrip("/")
+          valid_host = host == "blogger.com" or host.endswith(".blogger.com")
+          expected_route = f"/blog/posts/{blog_id}"
+          valid_route = route == expected_route or route.startswith(expected_route + "/")
+          combined = (title + "\\n" + body_text).casefold()
+          not_found_markers = ("الصفحة غير موجودة", "page not found", "404", "something went wrong")
+          is_not_found = any(marker in combined for marker in not_found_markers)
 
-          print("PASS: Saved session reached the Blogger posts dashboard.")
+          if not valid_host:
+              raise SystemExit(f"FAIL: Saved session did not remain on a Blogger host (host={host or 'missing'}).")
+          if not valid_route:
+              raise SystemExit(f"FAIL: Saved session did not open the requested blog dashboard route (path={route}).")
+          if is_not_found:
+              raise SystemExit("FAIL: Blogger returned a not-found/error page instead of the blog dashboard.")
+          if not body_text.strip():
+              raise SystemExit("FAIL: Blogger dashboard body was empty; session cannot be confirmed.")
+
+          print("PASS: Saved session opened the requested Blogger blog dashboard.")
           print(f"Dashboard host: {host}")
+          print(f"Dashboard path: {route}")
           print(f"Page title: {title[:160]}")
           print("Read-only check completed; no posts or settings were changed.")
           PY
