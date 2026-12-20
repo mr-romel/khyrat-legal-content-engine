@@ -1,36 +1,25 @@
 {
   "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, rectangular interrogation room with pale plaster walls. In the center, a simple metal table holds an open leather‑bound notebook with handwritten notes and a black ballpoint pen resting on the page. Seated at the table are three figures: a uniformed officer in a dark jacket, a nervous‑looking civilian in plain clothes, and a person in a crisp suit whose open briefcase reveals a legal‑style notepad, indicating the lawyer’s presence. On the wall behind them hangs an analog clock showing the time. The room is illuminated by a single overhead fluorescent light, casting soft, even lighting and gentle shadows. The camera is placed at eye level, slightly to the left of the table, framing the open notebook as\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and res\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: cd311b8c92ac",
-  "prompt_sha256": "f9852865add59106fa826124283c29a03f13d977ff45cc0d6bb1c77e83b280d8",
-  "image_sha256": "3f6772243a4b89f1c866e4c68d4330ad21bf35197341d42b1360ffe65347e800",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet office scene viewed from a slightly elevated angle: a wooden desk bathed in soft natural light from a window on the left. Spread across the desk is an open, plain notebook with thick lined pages; a fountain pen rests on the page, its nib touching a highlighted line. Next to the notebook lies a steaming coffee mug and a pair of reading glasses. A hand wearing a simple leather watch and a cuffed sleeve leans over the notebook, index finger pointing to the highlighted text as if scrutinizing the wording. In the background, a closed laptop and a small stack of blank folders suggest a case file. The composition centers on the notebook and the pointing hand, emphasizing careful examination of a written invest\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respec\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: fac4d44bb088",
+  "prompt_sha256": "d5a8d2314963ff960732a9eb80bd4ec29d87a98f467cad11621ab56a2bfd45fc",
+  "image_sha256": "8ce6801de365c121501bf90da36c803dfcfb866d4a090e6772dcf40d5b41712a",
   "image_path": "generated/LEGACY-1537433412857144846.jpg",
-  "visual_description": "A modest, rectangular interrogation room with pale plaster walls. In the center, a simple metal table holds an open leather‑bound notebook with handwritten notes and a black ballpoint pen resting on the page. Seated at the table are three figures: a uniformed officer in a dark jacket, a nervous‑looking civilian in plain clothes, and a person in a crisp suit whose open briefcase reveals a legal‑style notepad, indicating the lawyer’s presence. On the wall behind them hangs an analog clock showing the time. The room is illuminated by a single overhead fluorescent light, casting soft, even lighting and gentle shadows. The camera is placed at eye level, slightly to the left of the table, framing the open notebook as the focal point while keeping all three participants in view. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A quiet office scene viewed from a slightly elevated angle: a wooden desk bathed in soft natural light from a window on the left. Spread across the desk is an open, plain notebook with thick lined pages; a fountain pen rests on the page, its nib touching a highlighted line. Next to the notebook lies a steaming coffee mug and a pair of reading glasses. A hand wearing a simple leather watch and a cuffed sleeve leans over the notebook, index finger pointing to the highlighted text as if scrutinizing the wording. In the background, a closed laptop and a small stack of blank folders suggest a case file. The composition centers on the notebook and the pointing hand, emphasizing careful examination of a written investigation record. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "cv, resume, curriculum-vitae, job, application, employment, career, recruitment, hiring, interview, work, business, paper, writing, hand, marker, document, office, copy-space, top-view",
-    "source_page": "https://pixabay.com/photos/resume-cv-curriculum-vitae-work-2445060/",
-    "source_url": "https://pixabay.com/get/g3fbbd7bf0e0b7f376d4de3352e70d8ae9a00c0a1062223a7aa9bde6ebb75e2d2899a68d69e219284695dc6b8b12f31ff703c470f62bc022989af99fdfaa14c47_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "Tumisu",
-    "attribution_required": "false",
-    "search_query": "lawyer office interview record documents",
-    "image_id": "2445060"
-  },
+  "qa_decision": "PASS",
+  "source_metadata": {},
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
+  "qa_overall_score": 10,
+  "qa_relevance_score": 10,
   "qa_issues": [
-    "The generated image is a total mismatch for the required scene described in the visual brief.",
-    "Contains visible English text ('CV', 'UCH-LINE') which was not requested and is distracting.",
+    "The generated gibberish text on the notebook page is present, but it is sufficiently indistinct and serves as a placeholder for writing rather than distracting or damaging text.",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
     "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "3f6772243a4b89f1c866e4c68d4330ad21bf35197341d42b1360ffe65347e800"
+  "qa_checked_image_sha256": "8ce6801de365c121501bf90da36c803dfcfb866d4a090e6772dcf40d5b41712a"
 }
