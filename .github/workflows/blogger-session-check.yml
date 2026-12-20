@@ -121,6 +121,54 @@ jobs:
           print("Read-only check completed; no posts or settings were changed.")
           PY
 
+      - name: Inspect redirect row structure and permanent option read-only
+        run: |
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+          raw = base64.b64decode(os.environ["BLOGGER_UI_STORAGE_STATE_B64"], validate=True)
+          path = Path("generated/blogger/redirect-structure-check.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(raw)
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  try:
+                      context = browser.new_context(storage_state=str(path), locale="ar-EG")
+                      page = context.new_page()
+                      page.goto(f"https://www.blogger.com/blog/settings/{os.environ['BLOGGER_BLOG_ID']}", wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          page.wait_for_load_state("networkidle", timeout=12000)
+                      except PlaywrightTimeoutError:
+                          pass
+                      section = page.get_by_text("عمليات إعادة التوجيه المخصصة", exact=False).first
+                      if section.count():
+                          section.click(timeout=4000)
+                          page.wait_for_timeout(500)
+                      add = page.get_by_role("button", name="إضافة", exact=True).first
+                      if add.count():
+                          add.click(timeout=4000)
+                          page.wait_for_timeout(500)
+                      source = page.locator('input[name="source"]').last
+                      if source.count():
+                          print("REDIRECT_ROW_HTML=" + source.evaluate("""e => {
+                            let n=e; for(let i=0;i<5 && n.parentElement;i++) n=n.parentElement;
+                            return n.outerHTML.slice(0,12000)
+                          }"""))
+                      checks = page.locator('input[type="checkbox"],[role="checkbox"]').evaluate_all("""els => els.map(e => ({
+                        tag:e.tagName, checked:e.checked, aria:e.getAttribute('aria-label'),
+                        text:(e.innerText||e.parentElement?.innerText||'').trim().slice(0,120)
+                      }))""")
+                      print("REDIRECT_CHECKBOXES=" + json.dumps(checks, ensure_ascii=False))
+                      print("NO_SAVE_CLICKED=true")
+                      print("READ_ONLY_REDIRECT_STRUCTURE=PASS")
+                  finally:
+                      browser.close()
+          finally:
+              path.unlink(missing_ok=True)
+          PY
+
       - name: Reveal one unsaved custom redirect row and inspect its fields
         run: |
           python - <<'PY'
