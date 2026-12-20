@@ -390,10 +390,7 @@ def _source_evidence(text: str, topic: str) -> str:
     # Generic words such as "قرار" or "إدارة" cannot make an unrelated
     # government page look topic-relevant. Require two core matches, or one
     # core match plus a distinct legal synonym/alias.
-    if len(core_terms) >= 2:
-        if core_matches < 2:
-            return ""
-    elif core_matches < 1 or alias_matches < 1:
+    if not (core_matches >= 2 or (core_matches >= 1 and alias_matches >= 1)):
         return ""
 
     windows = []
