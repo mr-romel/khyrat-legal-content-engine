@@ -33,7 +33,7 @@ jobs:
       - name: Install legal research dependencies
         run: |
           python -m pip install --disable-pip-version-check --upgrade pip certifi
-          python -m pip install --disable-pip-version-check requests pypdf
+          python -m pip install --disable-pip-version-check requests pypdf PyMuPDF
 
       - name: Retrieve and verify both blocked topics live
         env:
