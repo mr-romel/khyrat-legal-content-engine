@@ -933,3 +933,41 @@ def test_civil_service_appointment_source_matches_both_subject_and_action():
         "أو التعاقد أو الترقية أو النقل، مع مراعاة شروط شغل الوظائف والكفاءة والجدارة."
     )
     assert len(legal_research._source_evidence(source, topic)) >= 30
+
+
+
+def test_pdf_extractor_prefers_arabic_text_from_pymupdf(monkeypatch):
+    import sys
+    import types
+    import legal_research
+
+    class PypdfPage:
+        def extract_text(self, **kwargs):
+            return "English font-map noise only"
+
+    class PypdfReader:
+        def __init__(self, _stream):
+            self.pages = [PypdfPage()]
+
+    class FitPage:
+        def get_text(self, _kind):
+            return "قانون مجلس الدولة رقم 47 لسنة 1972 وامتناع الإدارة عن اتخاذ القرار"
+
+    class FitDocument:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def __iter__(self):
+            return iter([FitPage()])
+
+    fake_pypdf = types.SimpleNamespace(PdfReader=PypdfReader)
+    fake_fitz = types.SimpleNamespace(open=lambda **_kwargs: FitDocument())
+    monkeypatch.setitem(sys.modules, "pypdf", fake_pypdf)
+    monkeypatch.setitem(sys.modules, "fitz", fake_fitz)
+
+    extracted = legal_research._extract_pdf_text(b"fake-pdf", "https://media.mof.gov.eg/law47.pdf")
+    assert "قانون مجلس الدولة" in extracted
+    assert "امتناع الإدارة" in extracted
