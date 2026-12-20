@@ -623,3 +623,37 @@ def test_editorial_prompt_excludes_women_and_prefers_people_free_scenes():
     assert "Do not depict any woman or girl" in prompt
     assert "adult men only" in prompt
     assert "Prefer a people-free scene" in prompt
+
+
+
+def test_openverse_selection_skips_already_published_exact_image(tmp_path):
+    import hashlib
+
+    duplicate_path = tmp_path / "published-copy.png"
+    unique_path = tmp_path / "new-scene.png"
+    duplicate_path.write_bytes(_valid_image_bytes())
+    unique_buffer = BytesIO()
+    Image.new("RGB", (1024, 1024), "black").save(unique_buffer, format="PNG")
+    unique_path.write_bytes(unique_buffer.getvalue())
+
+    known = {hashlib.sha256(duplicate_path.read_bytes()).hexdigest()}
+    selected_score, selected_path, _metadata = image_generator._select_nonduplicate_image_candidate(
+        [(100, duplicate_path, {"title": "popular duplicate"}), (80, unique_path, {"title": "new scene"})],
+        known,
+    )
+    assert selected_score == 80
+    assert selected_path == unique_path
+
+
+def test_openverse_selection_fails_closed_when_every_candidate_is_duplicate(tmp_path):
+    import hashlib
+
+    duplicate_path = tmp_path / "published-copy.png"
+    duplicate_path.write_bytes(_valid_image_bytes())
+    known = {hashlib.sha256(duplicate_path.read_bytes()).hexdigest()}
+
+    with pytest.raises(image_generator.ImageGenerationError, match="NO_UNIQUE_SCENE_IMAGE"):
+        image_generator._select_nonduplicate_image_candidate(
+            [(100, duplicate_path, {"title": "duplicate"})],
+            known,
+        )
