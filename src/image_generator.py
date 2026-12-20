@@ -744,6 +744,10 @@ def create_legal_image(
                 content_type = image_response.headers.get("content-type", "").lower()
                 if not content_type.startswith("image/"):
                     continue
+                image_digest = hashlib.sha256(image_response.content).hexdigest()
+                if image_digest in known_image_hashes:
+                    print(f"Wikimedia candidate skipped because its exact fingerprint is already published: {scene_title[:120]}")
+                    continue
                 metadata = {
                     "source": "Wikimedia Commons",
                     "title": str(page.get("title", "")),
@@ -762,7 +766,7 @@ def create_legal_image(
             raise ImageGenerationError(f"Wikimedia Commons request error: {exc}") from exc
 
     def _generate_with_pixabay() -> bytes:
-        """Fetch a scene-matched vertical stock photo; never accept unrelated catalog hits."""
+        """Fetch a scene-matched vertical stock photo, skipping already-published fingerprints."""
         nonlocal source_metadata
         pixabay_key = os.getenv("PIXABAY_API_KEY", "").strip()
         if not pixabay_key:
@@ -770,9 +774,10 @@ def create_legal_image(
 
         from free_media import _meaningful_scene_tokens, _scene_metadata_matches_query
 
-        queries = list(dict.fromkeys([_stock_scene_search_query(topic, image_brief, visual_description, post_context), *_pixabay_scene_queries(topic, visual_description)]))
-        selected_hit = None
-        selected_query = ""
+        queries = list(dict.fromkeys([
+            _stock_scene_search_query(topic, image_brief, visual_description, post_context),
+            *_pixabay_scene_queries(topic, visual_description),
+        ]))
         for query in queries:
             response = requests.get(
                 "https://pixabay.com/api/",
@@ -806,46 +811,53 @@ def create_legal_image(
                 observed_tokens = _meaningful_scene_tokens(tags)
                 score = len(requested_tokens & observed_tokens)
                 relevant.append((score, hit))
-            if relevant:
-                relevant.sort(key=lambda item: item[0], reverse=True)
-                selected_hit = relevant[0][1]
-                selected_query = query
-                break
+            relevant.sort(key=lambda item: item[0], reverse=True)
 
-        if not selected_hit:
-            raise ImageGenerationError(
-                "Pixabay returned no metadata-matched scene image for the post-derived subject; "
-                "refusing generic legal/courthouse fallback."
-            )
+            for _score, hit in relevant:
+                image_url = hit.get("largeImageURL") or hit.get("webformatURL")
+                try:
+                    image_response = requests.get(
+                        image_url,
+                        headers={"Accept": "image/*"},
+                        timeout=(10, 45),
+                    )
+                except requests.RequestException as exc:
+                    print(f"Pixabay candidate download skipped: {exc}")
+                    continue
+                if not image_response.ok or not image_response.content:
+                    continue
+                content_type = image_response.headers.get("content-type", "").lower()
+                if not content_type.startswith("image/"):
+                    continue
+                image_digest = hashlib.sha256(image_response.content).hexdigest()
+                if image_digest in known_image_hashes:
+                    print(
+                        "Pixabay candidate skipped because its exact fingerprint is already published: "
+                        f"image_id={hit.get('id', '')}"
+                    )
+                    continue
 
-        image_url = selected_hit.get("largeImageURL") or selected_hit.get("webformatURL")
-        image_response = requests.get(
-            image_url,
-            headers={"Accept": "image/*"},
-            timeout=(10, 45),
+                source_metadata = {
+                    "source": "Pixabay",
+                    "title": str(hit.get("tags", "") or ""),
+                    "source_page": str(hit.get("pageURL", "") or ""),
+                    "source_url": str(image_url),
+                    "license": "Pixabay Content License",
+                    "artist": str(hit.get("user", "") or ""),
+                    "attribution_required": "false",
+                    "search_query": query,
+                    "image_id": str(hit.get("id", "") or ""),
+                }
+                print(
+                    "Pixabay unique scene image selected after metadata relevance check: "
+                    f"image_id={source_metadata['image_id']} query={query!r} tags={source_metadata['title'][:160]!r}"
+                )
+                return image_response.content
+
+        raise ImageGenerationError(
+            "NO_UNIQUE_SCENE_IMAGE: Pixabay returned no metadata-matched image with a fingerprint "
+            "different from previously published posts."
         )
-        if not image_response.ok or not image_response.content:
-            raise ImageGenerationError(f"Pixabay image download failed: HTTP {image_response.status_code}")
-        content_type = image_response.headers.get("content-type", "").lower()
-        if not content_type.startswith("image/"):
-            raise ImageGenerationError(f"Pixabay returned non-image content: {content_type or 'missing'}")
-
-        source_metadata = {
-            "source": "Pixabay",
-            "title": str(selected_hit.get("tags", "") or ""),
-            "source_page": str(selected_hit.get("pageURL", "") or ""),
-            "source_url": str(image_url),
-            "license": "Pixabay Content License",
-            "artist": str(selected_hit.get("user", "") or ""),
-            "attribution_required": "false",
-            "search_query": selected_query,
-            "image_id": str(selected_hit.get("id", "") or ""),
-        }
-        print(
-            "Pixabay scene image selected after metadata relevance check: "
-            f"image_id={source_metadata['image_id']} query={selected_query!r} tags={source_metadata['title'][:160]!r}"
-        )
-        return image_response.content
 
     provider_preference = str(provider or "auto").strip().lower()
     if provider_preference not in {"auto", "cloudflare", "cloudflare_klein", "gemini", "pollinations", "openverse", "wikimedia", "pixabay"}:
