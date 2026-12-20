@@ -2,24 +2,35 @@
   "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, slightly angled view of a modest office desk bathed in soft, natural daylight from a nearby window. On the polished wood surface lies an open, handwritten investigation report, its pages fanned out to show a clear line of typed headings and a space where a signature would be. To the left of the report rests a plain metal lawyer’s badge and a slim leather‑bound notebook, while a black ballpoint pen rests on the report’s margin as if just used. In the background, a muted office chair is slightly pulled back, hinting that a lawyer has just been present. The composition centers on the report and the badge, with shallow depth of field blurring the surrounding shelves, emphasizing the tangible evidence of\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: محضر التحقيق في القضايا الجنائية ليس مجرد أوراق تُملأ، بل هو وثيقة قانونية تعكس مدى التزام سلطة التحقيق بالضمانات التي كفلها القانون للمتهم، وأي إخلال بهذه \nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: ee481cd5c04d",
-  "prompt_sha256": "e850f40525089b6451cea5082b6840499c135cadba10fb0527c1ca013c530a7f",
-  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, rectangular interrogation room with pale plaster walls. In the center, a simple metal table holds an open leather‑bound notebook with handwritten notes and a black ballpoint pen resting on the page. Seated at the table are three figures: a uniformed officer in a dark jacket, a nervous‑looking civilian in plain clothes, and a person in a crisp suit whose open briefcase reveals a legal‑style notepad, indicating the lawyer’s presence. On the wall behind them hangs an analog clock showing the time. The room is illuminated by a single overhead fluorescent light, casting soft, even lighting and gentle shadows. The camera is placed at eye level, slightly to the left of the table, framing the open notebook as\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and res\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: cd311b8c92ac",
+  "prompt_sha256": "f9852865add59106fa826124283c29a03f13d977ff45cc0d6bb1c77e83b280d8",
+  "image_sha256": "3f6772243a4b89f1c866e4c68d4330ad21bf35197341d42b1360ffe65347e800",
   "image_path": "generated/LEGACY-1537433412857144846.jpg",
-  "visual_description": "A close‑up, slightly angled view of a modest office desk bathed in soft, natural daylight from a nearby window. On the polished wood surface lies an open, handwritten investigation report, its pages fanned out to show a clear line of typed headings and a space where a signature would be. To the left of the report rests a plain metal lawyer’s badge and a slim leather‑bound notebook, while a black ballpoint pen rests on the report’s margin as if just used. In the background, a muted office chair is slightly pulled back, hinting that a lawyer has just been present. The composition centers on the report and the badge, with shallow depth of field blurring the surrounding shelves, emphasizing the tangible evidence of legal representation during the interrogation. The lighting is warm and even, casting gentle shadows that highlight the texture of the paper and the metallic sheen of the badge. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Openverse returned no openly licensed scene images for: interrogation police interview criminal investigation evidence بطلان الاستجواب شروط صحة محضر PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A modest, rectangular interrogation room with pale plaster walls. In the center, a simple metal table holds an open leather‑bound notebook with handwritten notes and a black ballpoint pen resting on the page. Seated at the table are three figures: a uniformed officer in a dark jacket, a nervous‑looking civilian in plain clothes, and a person in a crisp suit whose open briefcase reveals a legal‑style notepad, indicating the lawyer’s presence. On the wall behind them hangs an analog clock showing the time. The room is illuminated by a single overhead fluorescent light, casting soft, even lighting and gentle shadows. The camera is placed at eye level, slightly to the left of the table, framing the open notebook as the focal point while keeping all three participants in view. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "crime-scene, body-outline, chalk-outline, forensic, investigation, murder, homicide, detective, evidence, police, victim, death, silhouette, outline, pavement, concrete, brown, staged, mystery, noir",
-    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
-    "source_url": "https://pixabay.com/get/gb435cd74d1d3daa6eca2164365f7e52be5d9125be20006014ea2b329dd1267c0c17af08ae20ed4906fb67ad15a6dbc3a_1280.jpg",
+    "title": "cv, resume, curriculum-vitae, job, application, employment, career, recruitment, hiring, interview, work, business, paper, writing, hand, marker, document, office, copy-space, top-view",
+    "source_page": "https://pixabay.com/photos/resume-cv-curriculum-vitae-work-2445060/",
+    "source_url": "https://pixabay.com/get/g3fbbd7bf0e0b7f376d4de3352e70d8ae9a00c0a1062223a7aa9bde6ebb75e2d2899a68d69e219284695dc6b8b12f31ff703c470f62bc022989af99fdfaa14c47_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "PublicDomainPictures",
+    "artist": "Tumisu",
     "attribution_required": "false",
-    "search_query": "interrogation police interview criminal investigation evidence confession بطلان الاستجواب شروط",
-    "image_id": "20569"
-  }
+    "search_query": "lawyer office interview record documents",
+    "image_id": "2445060"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "The generated image is a total mismatch for the required scene described in the visual brief.",
+    "Contains visible English text ('CV', 'UCH-LINE') which was not requested and is distracting.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "3f6772243a4b89f1c866e4c68d4330ad21bf35197341d42b1360ffe65347e800"
 }
