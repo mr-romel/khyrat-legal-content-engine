@@ -14,7 +14,7 @@ MAX_SOURCE_CHARS=250000
 COURT=("cc.gov.eg","www.cc.gov.eg","sccourt.gov.eg","www.sccourt.gov.eg")
 ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
 OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","serv.aswan.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
-OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg")
+OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg","alamiria.com","www.alamiria.com")
 SECONDARY_LAWS=("manshurat.org","www.manshurat.org","lawhub.info","www.lawhub.info")
 PUBLIC_SOCIAL=("facebook.com","fb.watch","instagram.com","linkedin.com","x.com","twitter.com","youtube.com","youtu.be","t.me","telegram.me")
 LAWS=tuple(set(OFFICIAL_LAWS+SECONDARY_LAWS))
@@ -595,6 +595,7 @@ def research_legal_topic(topic, existing=""):
         f'site:gov.eg "{topic}" قانون OR قرار OR لائحة',
         f'site:elpai.idsc.gov.eg "{topic}" تشريع',
         f'site:moj.gov.eg "{topic}" قانون',
+        f'site:alamiria.com "{topic}" قرار وزارة OR الوقائع المصرية',
         f'site:manshurat.org "{topic}" قانون مصر',
         f'"{topic}" شرح قانوني مصر',
         f'"{topic}" فيسبوك مصر',
@@ -672,11 +673,23 @@ def research_legal_topic(topic, existing=""):
     # still fetched live and must pass the same text/topic evidence checks below.
     normalized_for_seeds = _norm_legal_text(topic)
     seed_urls = []
-    if any(term in normalized_for_seeds for term in ("انتهاء الخدمه", "انتهاء الخدمة", "انتهاء خدمه")):
+    if (
+        any(term in normalized_for_seeds for term in ("انتهاء الخدمه", "انتهاء الخدمة", "انتهاء خدمه"))
+        or ("انتهاء" in normalized_for_seeds and "خدم" in normalized_for_seeds)
+        or ("فصل" in normalized_for_seeds and "موظف" in normalized_for_seeds)
+    ):
         seed_urls.extend([
             (
+                "https://customs.gov.eg/Upload/ECAAdminace/5992cf23-5536-400c-afc0-cb67fa8d3eee.pdf",
+                "مصلحة الجمارك المصرية — دليل رسمي يشرح انتهاء الخدمة بقانون الخدمة المدنية رقم 81 لسنة 2016 واللائحة التنفيذية",
+            ),
+            (
+                "https://www.nosi.gov.eg/ar/Lists/NOSILibrary/قانون%20الخدمة%20المدنية%2081%20لسنة%202016.pdf",
+                "الهيئة القومية للتأمين الاجتماعي — النص المنشور لقانون الخدمة المدنية رقم 81 لسنة 2016",
+            ),
+            (
                 "https://sis.gov.eg/ar/%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D8%A9/%D8%B4%D8%A6%D9%88%D9%86-%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%81%D8%B5%D9%84-%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86-%D8%A8%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%AA%D8%A3%D8%AF%D9%8A%D8%A8%D9%8A/",
-                "الهيئة العامة للاستعلامات — النص الرسمي المنشور لقانون 135 لسنة 2021 المعدل لقانون الخدمة المدنية، وإضافة البند 11 للمادة 69 بشأن الفصل بغير الطريق التأديبي",
+                "الهيئة العامة للاستعلامات — النص المنشور لقانون 135 لسنة 2021 المعدل لقانون الخدمة المدنية",
             ),
             (
                 "https://customs.gov.eg/Upload/ECAAdminace/5992cf23-5536-400c-afc0-cb67fa8d3eee.pdf",
@@ -764,23 +777,22 @@ def research_legal_topic(topic, existing=""):
                 "قانون الخدمة المدنية رقم 81 لسنة 2016 — النص الكامل والمواد المنظمة للتعيين",
             ),
         ])
-    if any(term in normalized_for_seeds for term in ("التراث", "الاسكان", "الاسكان", "المشروعات")):
+    if any(term in normalized_for_seeds for term in ("التراث", "الاسكان", "المشروعات")):
+        # Use the official State Printing Authority's searchable Official Gazette
+        # text pages. The former SIS media mirror intermittently failed TLS
+        # validation in GitHub Actions, blocking otherwise relevant primary law.
         seed_urls.extend([
             (
-                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/121408/WQ37_20260215_3552.pdf?isAllowed=y&sequence=2",
-                "الوقائع المصرية — قرار وزارة الإسكان رقم 59 لسنة 2026 بشأن قيد عقارات بسجلات التراث المعماري",
+                "https://www.alamiria.com/Sec/TashTxt?id=VtecI23%2Fwuk%3D",
+                "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — قرار الإسكان رقم 59 لسنة 2026 بشأن سجلات التراث المعماري",
             ),
             (
-                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/100623/WQ133_20250618_8541.pdf?isAllowed=y&sequence=2",
-                "الوقائع المصرية — قرار وزارة الإسكان رقم 560 لسنة 2025 بشأن التراث المعماري",
+                "https://www.alamiria.com/Sec/TashTxt?id=xMBP8YqQ7og%3D",
+                "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — قرار الإسكان رقم 560 لسنة 2025 بشأن التراث المعماري",
             ),
             (
-                "https://mediadr.sis.gov.eg/bitstream/handle/123456789/104793/WQ150_20250710_9651.pdf?isAllowed=y&sequence=2",
-                "الوقائع المصرية — قرار وزارة الإسكان رقم 518 لسنة 2025 بشأن التراث المعماري",
-            ),
-            (
-                "https://mhuc.gov.eg/",
-                "وزارة الإسكان والمرافق والمجتمعات العمرانية — الموقع الرسمي",
+                "https://www.alamiria.com/Sec/TashTxt?id=JQl1UPhm8LM%3D",
+                "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — قرار الإسكان رقم 518 لسنة 2025 بشأن التراث المعماري",
             ),
         ])
     if any(term in normalized_for_seeds for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
@@ -819,9 +831,9 @@ def research_legal_topic(topic, existing=""):
     # fetched up to 24 candidate URLs; this caused the scheduled pipeline to hit
     # its job timeout without reaching publication. Legal-source verification
     # prioritizes courts, legislation and official Egyptian government sources.
-    preferred_queries = queries[:9] + queries[24:27]
+    preferred_queries = queries[:10] + queries[25:27]
     if any(term in normalized_topic for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
-        preferred_queries = queries[:6] + [
+        preferred_queries = queries[:7] + [
             'site:escc.gov.eg/assets/docs/law-175-2018.pdf "حرمة الحياة الخاصة"',
             'site:register.cc.gov.eg "انتهاك حرمة الحياة الخاصة"',
             'site:register.cc.gov.eg "المادة 25" "القانون 175"',
@@ -830,13 +842,13 @@ def research_legal_topic(topic, existing=""):
             '"انتهاك حرمة الحياة الخاصة" "القانون رقم 175 لسنة 2018" مصر',
         ]
     elif "انتحال" in normalized_topic:
-        preferred_queries = queries[:7] + [
+        preferred_queries = queries[:8] + [
             'site:aca.gov.eg "انتحال صفة" موظف عام',
             'site:cc.gov.eg "انتحال صفة كاذبة"',
             'site:sccourt.gov.eg "انتحال صفة" قانون العقوبات',
         ]
     elif any(term in normalized_topic for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
-        preferred_queries = queries[:7] + [
+        preferred_queries = queries[:8] + [
             'site:nosi.gov.eg "قانون الخدمة المدنية" 81 2016',
             'site:caoa.gov.eg "قانون الخدمة المدنية" التعيين',
             'site:mof.gov.eg "قانون الخدمة المدنية" 81 2016',
