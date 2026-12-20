@@ -198,6 +198,58 @@ def _search(q):
         print(f"Legal research Bing fallback unavailable: {q!r} :: {exc}")
     return results
 
+def _extract_pdf_text(pdf_bytes: bytes, source_url: str = "") -> str:
+    """Extract PDF text using pypdf and PyMuPDF; prefer Arabic-readable output."""
+    candidates = []
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        plain_parts = []
+        layout_parts = []
+        for page in reader.pages:
+            try:
+                plain_parts.append(page.extract_text() or "")
+            except Exception:
+                plain_parts.append("")
+            try:
+                layout_parts.append(page.extract_text(extraction_mode="layout") or "")
+            except Exception:
+                layout_parts.append("")
+        candidates.append(("pypdf", _clean(" ".join(plain_parts))))
+        candidates.append(("pypdf-layout", _clean(" ".join(layout_parts))))
+    except Exception as exc:
+        print(f"Legal PDF pypdf extraction unavailable: {source_url} :: {exc}")
+
+    try:
+        import fitz
+        with fitz.open(stream=pdf_bytes, filetype="pdf") as document:
+            fitz_parts = []
+            for page in document:
+                try:
+                    fitz_parts.append(page.get_text("text"))
+                except Exception:
+                    fitz_parts.append("")
+        candidates.append(("pymupdf", _clean(" ".join(fitz_parts))))
+    except Exception as exc:
+        print(f"Legal PDF PyMuPDF extraction unavailable: {source_url} :: {exc}")
+
+    if not candidates:
+        return ""
+    engine, extracted = max(
+        candidates,
+        key=lambda item: (
+            sum("\u0600" <= char <= "\u06FF" for char in item[1]),
+            len(item[1]),
+        ),
+    )
+    arabic_chars = sum("\u0600" <= char <= "\u06FF" for char in extracted)
+    print(
+        f"Legal PDF extraction completed: engine={engine}; chars={len(extracted)}; "
+        f"arabic_chars={arabic_chars}; url={source_url}"
+    )
+    return extracted[:MAX_SOURCE_CHARS] if arabic_chars else ""
+
+
 def _fetch(u):
     """Fetch source text with bounded retries for transient transport/server failures only."""
     response = None
@@ -228,40 +280,7 @@ def _fetch(u):
         return ""
     content_type = response.headers.get("content-type", "").lower()
     if "pdf" in content_type or urlparse(u).path.lower().endswith(".pdf"):
-        try:
-            from pypdf import PdfReader
-            reader = PdfReader(io.BytesIO(response.content))
-            plain_parts = []
-            layout_parts = []
-            for page in reader.pages:
-                try:
-                    plain_parts.append(page.extract_text() or "")
-                except Exception:
-                    plain_parts.append("")
-                try:
-                    layout_parts.append(page.extract_text(extraction_mode="layout") or "")
-                except Exception:
-                    layout_parts.append("")
-            candidates = [
-                _clean(" ".join(plain_parts)),
-                _clean(" ".join(layout_parts)),
-            ]
-            # Arabic PDFs sometimes expose usable text only through layout extraction.
-            # Prefer the candidate containing the most Arabic code points, not the
-            # longest string, so broken font-map noise cannot win.
-            extracted = max(
-                candidates,
-                key=lambda value: sum("\u0600" <= char <= "\u06FF" for char in value),
-            )
-            arabic_chars = sum("\u0600" <= char <= "\u06FF" for char in extracted)
-            print(
-                f"Legal PDF extraction completed: chars={len(extracted)}; "
-                f"arabic_chars={arabic_chars}; url={u}"
-            )
-            return extracted[:MAX_SOURCE_CHARS]
-        except Exception as pdf_exc:
-            print(f"Legal PDF text extraction unavailable: {u} :: {pdf_exc}")
-            return ""
+        return _extract_pdf_text(response.content, u)
     try:
         parser = _P()
         parser.feed(response.text)
