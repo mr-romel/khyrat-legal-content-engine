@@ -134,6 +134,28 @@ def assert_image_not_duplicate(image_path: str, reference_dir: str = "generated"
             print(f"Duplicate-image reference skipped ({candidate.name}): {exc}")
     return exact_hash
 
+def _select_nonduplicate_image_candidate(candidates, known_image_hashes: set[str] | None = None):
+    """Choose the best scene-matched stock candidate that is not an already-published exact image."""
+    known = {str(value).strip().lower() for value in (known_image_hashes or set()) if str(value).strip()}
+    available = []
+    for score, asset_path, metadata in candidates:
+        try:
+            digest = hashlib.sha256(Path(asset_path).read_bytes()).hexdigest()
+        except OSError as exc:
+            print(f"Stock image candidate skipped because it could not be read: {exc}")
+            continue
+        if digest in known:
+            print(f"Stock image candidate skipped because its exact fingerprint is already published: {Path(asset_path).name}")
+            continue
+        available.append((score, asset_path, metadata))
+    if not available:
+        raise ImageGenerationError(
+            "NO_UNIQUE_SCENE_IMAGE: all scene-matched stock candidates duplicate previously published images."
+        )
+    available.sort(key=lambda item: item[0], reverse=True)
+    return available[0]
+
+
 def build_image_regeneration_brief(original_brief: str, correction_notes: str) -> str:
     """Apply QA corrections without contradicting the original scene requirements."""
     original = " ".join(str(original_brief or "").split()).strip()
@@ -467,6 +489,7 @@ def create_legal_image(
     cloudflare_api_token: str | None = None,
     aspect_ratio: str = "4:5",
     provider: str = "auto",
+    known_image_hashes: set[str] | None = None,
 ) -> str:
     """
     Generate ONE fresh editorial image for every post.
@@ -479,6 +502,7 @@ def create_legal_image(
     api_token = (cloudflare_api_token or "").strip()
     gemini_key = (api_key or os.getenv("GEMINI_API_KEY", "")).strip()
     visual_description = " ".join(str(visual_description or "").split()).strip()
+    known_image_hashes = {str(value).strip().lower() for value in (known_image_hashes or set()) if str(value).strip()}
     if not visual_description:
         raise ImageGenerationError("A post-derived visual description is required.")
 
@@ -630,8 +654,9 @@ def create_legal_image(
                 ]).casefold()
                 overlap = sum(1 for token in scene_tokens if token.casefold() in searchable)
                 candidates.append((overlap, asset, item))
-            candidates.sort(key=lambda item: item[0], reverse=True)
-            _score, selected_path, selected = candidates[0]
+            _score, selected_path, selected = _select_nonduplicate_image_candidate(
+                candidates, known_image_hashes
+            )
             image_bytes = selected_path.read_bytes()
             if not image_bytes:
                 raise ImageGenerationError("Openverse returned an empty scene image.")
