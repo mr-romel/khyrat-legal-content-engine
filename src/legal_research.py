@@ -13,7 +13,7 @@ MAX_RESULTS=5
 MAX_SOURCE_CHARS=250000
 COURT=("cc.gov.eg","www.cc.gov.eg","sccourt.gov.eg","www.sccourt.gov.eg")
 ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
-OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","serv.aswan.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
+OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","serv.aswan.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","urbanharmony.org","www.urbanharmony.org","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
 OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg","alamiria.com","www.alamiria.com")
 SECONDARY_LAWS=("manshurat.org","www.manshurat.org","lawhub.info","www.lawhub.info")
 PUBLIC_SOCIAL=("facebook.com","fb.watch","instagram.com","linkedin.com","x.com","twitter.com","youtube.com","youtu.be","t.me","telegram.me")
@@ -782,6 +782,14 @@ def research_legal_topic(topic, existing=""):
         # text pages. The former SIS media mirror intermittently failed TLS
         # validation in GitHub Actions, blocking otherwise relevant primary law.
         seed_urls.extend([
+            (
+                "https://www.urbanharmony.org/nouh/Upload/Instructions/AttachmentFile/39/rule144for2006.pdf",
+                "الجهاز القومي للتنسيق الحضاري — النص المنشور للقانون رقم 144 لسنة 2006 بشأن الحفاظ على التراث المعماري",
+            ),
+            (
+                "https://www.alamiria.com/Sec/TashTxt?id=Enpy6WpQq34%3D",
+                "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — قرار رئيس مجلس الوزراء رقم 2557 لسنة 2026 بشأن التعويض عن حظر الهدم أو الإضافة للمباني ذات الطراز المعماري المتميز",
+            ),
             (
                 "https://www.alamiria.com/Sec/TashTxt?id=VtecI23%2Fwuk%3D",
                 "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — قرار الإسكان رقم 59 لسنة 2026 بشأن سجلات التراث المعماري",
