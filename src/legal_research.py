@@ -552,11 +552,13 @@ def has_verified_legal_source(packet: str) -> bool:
     for block in blocks[1:]:
         match = re.search(r"(?m)^URL:\s*(https://\S+)", block)
         source_type = re.search(r"(?m)^Type:\s*(\S+)", block)
-        evidence = re.search(r"(?m)^VERIFIED SOURCE TEXT \(retrieved\):\s*(.{30,})$", block)
+        evidence = re.search(r"(?ms)^VERIFIED SOURCE TEXT \(retrieved\):\s*(.+)$", block)
+        evidence_text = " ".join(evidence.group(1).split()) if evidence else ""
         title = re.search(r"(?m)^Title:\s*\S", block)
         if (
             match and source_type and source_type.group(1) in allowed_types
-            and evidence and title and _allowed(match.group(1).rstrip(").,;"))
+            and len(evidence_text) >= 30 and title
+            and _allowed(match.group(1).rstrip(").,;"))
         ):
             return True
     return False
