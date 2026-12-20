@@ -10,7 +10,7 @@ The full live corpus was exported read-only from Blogger. This pass does not rel
 - Posts assigned to semantic intent families: 478.
 - Semantic intent families identified: 37.
 - Candidate merge families marked same/related intent: 29.
-- Provisional old-URL to canonical redirect candidates: 425.
+- Provisional old-URL to canonical redirect candidates: 424.
 - Posts kept in singleton review: 46.
 - Eight additional families are marked for intent review, split-by-intent, or keep-separate rather than automatic consolidation.
 
@@ -19,15 +19,15 @@ This is a candidate classification based on titles, labels, and the existing sou
 ## Key same-intent families found across different titles
 
 - Heritage property development and Ministry of Housing approvals: 57 posts.
-- Employee termination: split into preventive decision safeguards and post-decision invalidity/challenge.
-- Negative administrative decision / refusal to act: 61 posts in the current title/label pass.
+- Employee termination: 32 preventive decision-safeguard posts and 60 post-decision invalidity/challenge posts, separated by search intent.
+- Negative administrative decision / refusal to act: 69 posts.
 - Criminal interrogation: 41 posts.
 - Privacy offence / penalties: 61 posts; pre-publication checklist: 15 posts.
 - Electronic extortion: 12 posts.
 - Fingerprint evidence: 18 posts.
 - Harassment: 11 posts.
 - Jurisdictional competence: 12 posts.
-- Temporary taking of property for public benefit: 8 posts.
+- Temporary taking of property for public benefit: 9 posts.
 - Direct criminal complaint: 4 posts.
 - Contract review before signature: 4 posts.
 - Coercion as a criminal-law defence: 10 posts.
