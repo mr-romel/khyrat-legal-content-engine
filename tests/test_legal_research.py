@@ -908,3 +908,28 @@ VERIFIED SOURCE TEXT (retrieved): نص
 رسمي منشور يشرح الأحكام القانونية والإجراءات المتعلقة بالوظيفة العامة والتعيين في الجهات الإدارية.
 """
     assert has_verified_legal_source(packet)
+
+
+
+def test_administrative_refusal_source_requires_distinct_topic_signals():
+    import legal_research
+
+    topic = "امتناع الإدارة عن اتخاذ القرار"
+    irrelevant = "وزارة المالية تنشر قرارًا إداريًا بشأن تنظيم الإدارة العامة والموظفين."
+    relevant = (
+        "قانون مجلس الدولة رقم 47 لسنة 1972. ويعتبر في حكم القرارات الإدارية "
+        "رفض السلطات الإدارية أو امتناعها عن اتخاذ قرار كان من الواجب عليها اتخاذه."
+    )
+    assert legal_research._source_evidence(irrelevant, topic) == ""
+    assert len(legal_research._source_evidence(relevant, topic)) >= 30
+
+
+def test_civil_service_appointment_source_matches_both_subject_and_action():
+    import legal_research
+
+    topic = "الوظيفة العامة والتعيين"
+    source = (
+        "قانون الخدمة المدنية رقم 81 لسنة 2016. يكون شغل الوظائف عن طريق التعيين "
+        "أو التعاقد أو الترقية أو النقل، مع مراعاة شروط شغل الوظائف والكفاءة والجدارة."
+    )
+    assert len(legal_research._source_evidence(source, topic)) >= 30
