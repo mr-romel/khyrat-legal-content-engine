@@ -626,7 +626,7 @@ def test_editorial_prompt_excludes_women_and_prefers_people_free_scenes():
 
 
 
-def test_openverse_selection_skips_already_published_exact_image(tmp_path):
+def test_openverse_selection_skips_already_published_exact_image(monkeypatch, tmp_path):
     import hashlib
 
     duplicate_path = tmp_path / "published-copy.png"
@@ -646,7 +646,7 @@ def test_openverse_selection_skips_already_published_exact_image(tmp_path):
     assert selected_path == unique_path
 
 
-def test_openverse_selection_fails_closed_when_every_candidate_is_duplicate(tmp_path):
+def test_openverse_selection_fails_closed_when_every_candidate_is_duplicate(monkeypatch, tmp_path):
     import hashlib
 
     duplicate_path = tmp_path / "published-copy.png"
