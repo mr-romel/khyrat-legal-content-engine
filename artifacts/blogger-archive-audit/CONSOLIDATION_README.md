@@ -19,6 +19,17 @@ This is a review map, not an applied redirect list. The `suggested_canonical=YES
 
 No clustered post was deleted, moved to Draft, or rewritten by this audit. The exact-body cleanup workflow only moves a post to Draft after a byte-normalized visible-body equality check, stores the original post JSON, and verifies the resulting Blogger status.
 
+## Semantic intent consolidation (new)
+
+The initial 87 similarity clusters were regrouped by actual legal subject and search intent. The semantic map contains 13 topic families covering all 258 posts in those clusters. It separates preventive employee-termination guidance from challenges to issued decisions, and separates privacy-offence guidance from the pre-publication checklist.
+
+- `semantic_consolidation_plan.json`: 13 intent families and all source post IDs.
+- `semantic_merged_article_drafts.json`: consolidated editorial working drafts.
+- `semantic_redirect_map.csv`: 245 provisional old-URL to canonical-URL mappings.
+- `SEMANTIC_CONSOLIDATION_STATUS.md`: execution state, Search Console limits, and safe migration order.
+
+The merged drafts are not published. Legal citations and deadlines require review, canonical URLs remain provisional, and redirects must be installed and verified before source posts are moved to Draft.
+
 ## Files
 
 - `similarity_clusters.csv`: all 258 posts with the provisional canonical row marked YES.
