@@ -10,11 +10,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from legal_research import has_verified_legal_source, research_legal_topic
 
 
+# Privacy and end-of-service topics passed the preceding live check.
+# Recheck only the two topics that exposed the multiline-evidence gate defect.
 TOPICS = (
     "الوظيفة العامة والتعيين",
     "امتناع الإدارة عن اتخاذ القرار",
-    "انتهاك حرمة الحياة الخاصة",
-    "انتهاء الخدمة",
 )
 
 
