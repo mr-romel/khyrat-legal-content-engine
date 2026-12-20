@@ -19,14 +19,18 @@ This is a review map, not an applied redirect list. The `suggested_canonical=YES
 
 No clustered post was deleted, moved to Draft, or rewritten by this audit. The exact-body cleanup workflow only moves a post to Draft after a byte-normalized visible-body equality check, stores the original post JSON, and verifies the resulting Blogger status.
 
-## Semantic intent consolidation (new)
+## Full-corpus semantic intent consolidation
 
-The initial 87 similarity clusters were regrouped by actual legal subject and search intent. The semantic map contains 13 topic families covering all 258 posts in those clusters. It separates preventive employee-termination guidance from challenges to issued decisions, and separates privacy-offence guidance from the pre-publication checklist.
+A read-only export and semantic review covered all 524 live Blogger posts, including the 266 posts outside the earlier similarity clusters.
 
-- `semantic_consolidation_plan.json`: 13 intent families and all source post IDs.
-- `semantic_merged_article_drafts.json`: consolidated editorial working drafts.
-- `semantic_redirect_map.csv`: 245 provisional old-URL to canonical-URL mappings.
-- `SEMANTIC_CONSOLIDATION_STATUS.md`: execution state, Search Console limits, and safe migration order.
+- `full_live_corpus.json`: all 524 live posts and their content/metadata.
+- `full_semantic_intent_map.json`: 37 candidate families covering 478 posts, plus 46 singleton posts for separate review.
+- `full_semantic_merged_drafts.json`: 29 merged editorial working drafts covering 453 posts.
+- `full_semantic_redirect_candidates.csv`: 424 provisional old-URL to canonical-URL candidates. Not applied.
+- `semantic_canonical_index_status.csv`: Search Console URL-inspection status for the 29 provisional canonical candidates.
+- `SEMANTIC_CONSOLIDATION_STATUS.md`: current execution state and safe migration order.
+
+The 29 merge families distinguish search intent, including preventive employee-termination guidance vs. challenges to issued decisions, privacy offence vs. pre-publication checklists, and administrative refusal vs. annulment deadlines.
 
 The merged drafts are not published. Legal citations and deadlines require review, canonical URLs remain provisional, and redirects must be installed and verified before source posts are moved to Draft.
 
