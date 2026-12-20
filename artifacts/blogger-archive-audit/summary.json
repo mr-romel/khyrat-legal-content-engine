@@ -9,6 +9,7 @@
   "files": [
     "artifacts/blogger-archive-audit/similarity_clusters.csv",
     "artifacts/blogger-archive-audit/similarity_pairs.csv",
-    "artifacts/blogger-archive-audit/editorial_consolidation_source.json"
+    "artifacts/blogger-archive-audit/editorial_consolidation_source.json",
+    "artifacts/blogger-archive-audit/all_live_posts.json"
   ]
-}\n
+}
