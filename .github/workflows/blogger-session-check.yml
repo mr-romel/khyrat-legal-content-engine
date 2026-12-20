@@ -121,6 +121,50 @@ jobs:
           print("Read-only check completed; no posts or settings were changed.")
           PY
 
+      - name: Inspect custom redirect editor fields read-only
+        run: |
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+          raw = base64.b64decode(os.environ["BLOGGER_UI_STORAGE_STATE_B64"], validate=True)
+          path = Path("generated/blogger/redirect-editor-check.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(raw)
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  try:
+                      context = browser.new_context(storage_state=str(path), locale="ar-EG")
+                      page = context.new_page()
+                      page.goto(f"https://www.blogger.com/blog/settings/{os.environ['BLOGGER_BLOG_ID']}", wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          page.wait_for_load_state("networkidle", timeout=12000)
+                      except PlaywrightTimeoutError:
+                          pass
+                      target = page.get_by_text("عمليات إعادة التوجيه المخصصة", exact=False).first
+                      if target.count():
+                          try:
+                              target.click(timeout=4000)
+                              page.wait_for_timeout(800)
+                          except Exception as exc:
+                              print(f"REDIRECT_SECTION_CLICK_NOTE={type(exc).__name__}")
+                      fields = page.locator("input").evaluate_all("""els => els.map(e => ({
+                        type:e.type, aria:e.getAttribute('aria-label'), placeholder:e.getAttribute('placeholder'),
+                        value:e.value, name:e.name
+                      }))""")
+                      buttons = page.locator("button,[role=button]").evaluate_all("""els => els.map(e => ({
+                        text:(e.innerText||'').trim().slice(0,120), aria:e.getAttribute('aria-label')
+                      })).filter(x => x.text || x.aria).slice(0,60)""")
+                      print("REDIRECT_EDITOR_INPUTS=" + json.dumps(fields[:60], ensure_ascii=False))
+                      print("REDIRECT_EDITOR_BUTTONS=" + json.dumps(buttons, ensure_ascii=False))
+                      print("READ_ONLY_REDIRECT_EDITOR_INSPECTION=PASS")
+                  finally:
+                      browser.close()
+          finally:
+              path.unlink(missing_ok=True)
+          PY
+
       - name: Inspect Blogger redirect settings controls read-only
         run: |
           python - <<'PY'
