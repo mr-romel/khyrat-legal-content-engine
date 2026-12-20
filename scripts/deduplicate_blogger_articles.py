@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import os
+from pathlib import Path
 from html.parser import HTMLParser
 
 from blogger_publisher import DEFAULT_BLOG_URL, blog_id, service
@@ -65,29 +67,84 @@ def main() -> int:
     print(f"LIVE_POSTS={len(posts)} EXACT_DUPLICATE_GROUPS={len(duplicate_groups)} SHORT_OR_EMPTY_SKIPPED={skipped_short}")
     drafted = 0
     audit = []
+    backup_root = Path(os.getenv("BLOGGER_DEDUPE_BACKUP_DIR", "artifacts/blogger-exact-duplicate-backups"))
+    backup_root.mkdir(parents=True, exist_ok=True)
+
+    def keeper_rank(post):
+        title = str(post.get("title") or "").strip()
+        content = str(post.get("content") or "")
+        internal_links = len(re.findall(r"""href=["']https?://askmahmoudkhyrat\\.blogspot\\.com""", content, re.I))
+        title_length = len(title)
+        title_shape = 1 if 28 <= title_length <= 65 else 0
+        title_distance = abs(title_length - 48)
+        # Exact-body copies carry identical substance. Prefer the copy with
+        # stronger internal navigation and a search-friendly title, then the
+        # oldest URL as the deterministic tie-breaker.
+        return (-internal_links, -title_shape, title_distance,
+                str(post.get("published") or ""), str(post.get("id") or ""))
+
     for digest, items in duplicate_groups:
-        # Keep the earliest published copy; deterministic tie-breaker by numeric ID.
-        items.sort(key=lambda p: (str(p.get("published") or ""), str(p.get("id") or "")))
+        items.sort(key=keeper_rank)
         keeper = items[0]
-        print(f"KEEP id={keeper.get('id')} title={keeper.get('title')}")
+        keeper_id = str(keeper.get("id") or "").strip()
+        keeper_body = canonical_body(str(keeper.get("content") or ""))
+        print(f"KEEP id={keeper_id} title={keeper.get('title')}")
         for duplicate in items[1:]:
-            # Re-fetch before drafting and re-check exact canonical content to avoid stale-list mistakes.
-            fresh = svc.posts().get(blogId=bid, postId=str(duplicate["id"]), fetchBody=True).execute()
-            fresh_body = canonical_body(str(fresh.get("content") or ""))
-            if fresh_body != canonical_body(str(keeper.get("content") or "")):
-                print(f"SKIP_CHANGED id={duplicate.get('id')} title={duplicate.get('title')}")
+            duplicate_id = str(duplicate.get("id") or "").strip()
+            if not duplicate_id or duplicate_id == keeper_id:
                 continue
-            svc.posts().revert(blogId=bid, postId=str(duplicate["id"])).execute()
+            # Re-fetch both posts before changing status. Exact visible body
+            # equality is mandatory; title similarity alone is never enough.
+            fresh = svc.posts().get(blogId=bid, postId=duplicate_id, fetchBody=True).execute()
+            fresh_keeper = svc.posts().get(blogId=bid, postId=keeper_id, fetchBody=True).execute()
+            fresh_body = canonical_body(str(fresh.get("content") or ""))
+            current_keeper_body = canonical_body(str(fresh_keeper.get("content") or ""))
+            if not fresh_body or fresh_body != current_keeper_body or fresh_body != keeper_body:
+                print(f"SKIP_CHANGED id={duplicate_id} title={duplicate.get('title')}")
+                continue
+
+            backup = {
+                "drafted_id": duplicate_id,
+                "drafted_title": str(fresh.get("title") or ""),
+                "drafted_url": str(fresh.get("url") or ""),
+                "published": str(fresh.get("published") or ""),
+                "original_content": str(fresh.get("content") or ""),
+                "canonical_id": keeper_id,
+                "canonical_title": str(fresh_keeper.get("title") or ""),
+                "canonical_url": str(fresh_keeper.get("url") or ""),
+                "body_sha256": digest,
+            }
+            backup_path = backup_root / f"post-{duplicate_id}.json"
+            backup_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            svc.posts().revert(blogId=bid, postId=duplicate_id).execute()
+            verified = svc.posts().get(blogId=bid, postId=duplicate_id, fetchBody=True).execute()
+            if str(verified.get("status") or "").upper() != "DRAFT":
+                raise RuntimeError(
+                    f"Exact duplicate status change could not be verified for post {duplicate_id}; "
+                    "backup was retained and the workflow stopped."
+                )
             drafted += 1
             audit.append({
-                "drafted_id": str(duplicate.get("id")),
-                "drafted_title": str(duplicate.get("title") or ""),
-                "kept_id": str(keeper.get("id")),
-                "kept_title": str(keeper.get("title") or ""),
+                "drafted_id": duplicate_id,
+                "drafted_title": str(fresh.get("title") or ""),
+                "drafted_url": str(fresh.get("url") or ""),
+                "kept_id": keeper_id,
+                "kept_title": str(fresh_keeper.get("title") or ""),
+                "kept_url": str(fresh_keeper.get("url") or ""),
                 "body_sha256": digest,
+                "backup": str(backup_path),
             })
-            print(f"MOVED_EXACT_DUPLICATE_TO_DRAFT id={duplicate.get('id')} kept={keeper.get('id')} sha256={digest}")
-    print(json.dumps({"moved_to_draft_exact_duplicates": drafted, "groups": len(duplicate_groups), "audit": audit}, ensure_ascii=False))
+            print(f"MOVED_EXACT_DUPLICATE_TO_DRAFT id={duplicate_id} kept={keeper_id} sha256={digest}")
+    report = {
+        "live_posts_scanned": len(posts),
+        "exact_duplicate_groups": len(duplicate_groups),
+        "moved_to_draft_exact_duplicates": drafted,
+        "short_or_empty_skipped": skipped_short,
+        "audit": audit,
+    }
+    report_path = backup_root / "dedupe-report.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False))
     return 0
 
 
