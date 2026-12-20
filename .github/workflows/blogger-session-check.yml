@@ -120,3 +120,40 @@ jobs:
           print(f"Page title: {title[:160]}")
           print("Read-only check completed; no posts or settings were changed.")
           PY
+
+      - name: Inspect Blogger redirect settings controls read-only
+        run: |
+          python - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
+
+          raw = base64.b64decode(os.environ["BLOGGER_UI_STORAGE_STATE_B64"], validate=True)
+          state = json.loads(raw.decode("utf-8"))
+          path = Path("generated/blogger/redirect-settings-check.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_bytes(raw)
+          blog_id = os.environ.get("BLOGGER_BLOG_ID", "").strip()
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  try:
+                      context = browser.new_context(storage_state=str(path), locale="ar-EG")
+                      page = context.new_page()
+                      page.goto(f"https://www.blogger.com/blog/settings/{blog_id}", wait_until="domcontentloaded", timeout=60000)
+                      try:
+                          page.wait_for_load_state("networkidle", timeout=12000)
+                      except PlaywrightTimeoutError:
+                          pass
+                      body = page.locator("body").inner_text(timeout=10000)
+                      print(f"SETTINGS_URL={page.url}")
+                      print(f"SETTINGS_TITLE={page.title()[:160]}")
+                      terms = ("redirect", "تحويل", "إعادة التوجيه", "أخطاء", "custom")
+                      lines = [line.strip() for line in body.splitlines() if any(term in line.casefold() for term in terms)]
+                      print("REDIRECT_RELATED_VISIBLE_TEXT=" + json.dumps(lines[:40], ensure_ascii=False))
+                      print("READ_ONLY_SETTINGS_INSPECTION=PASS")
+                  finally:
+                      browser.close()
+          finally:
+              path.unlink(missing_ok=True)
+          PY
