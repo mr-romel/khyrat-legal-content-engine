@@ -848,3 +848,18 @@ def test_secondary_and_public_context_sources_cannot_satisfy_verified_source_gat
             "VERIFIED SOURCE TEXT (retrieved): سياق عام مرتبط بالموضوع القانوني تم جلبه."
         )
         assert not has_verified_legal_source(packet)
+
+
+
+def test_legal_research_uses_bounded_query_budget(monkeypatch):
+    import legal_research
+
+    queries = []
+    monkeypatch.setattr(
+        legal_research,
+        "_search",
+        lambda query: queries.append(query) or [],
+    )
+    packet = legal_research.research_legal_topic("التزام التاجر بتنفيذ العقد التجاري")
+    assert len(queries) <= 12
+    assert "No sufficiently topic-matched public source" in packet
