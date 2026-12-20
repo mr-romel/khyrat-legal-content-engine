@@ -72,6 +72,18 @@ Canonical selection therefore remains provisional. It must be checked against hi
 - The Blogger custom redirect editor was inspected read-only. It exposes source and destination fields and a permanent redirect toggle.
 - No live post content, title, labels, status, or redirect setting has been changed by this consolidation work.
 
+## Related legal-source pipeline repair
+
+The separate legal-source retrieval blocker was also repaired. Scanned Arabic PDFs now use a bounded Tesseract Arabic OCR fallback when embedded text extraction contains no Arabic glyphs.
+
+The live no-publishing source check now passes:
+- Public appointment / Civil Service Law topic: 4 topic-matched public-source records verified.
+- Negative administrative decision / refusal-to-act topic: 1 topic-matched public-source record verified from the Ministry of Finance-hosted Council of State Law 47/1972 PDF.
+- The live source verification workflow completed successfully.
+- The full repository Quality Check completed successfully after the OCR fallback change.
+
+This repairs source retrieval; it does not itself authorize publication of the merged legal drafts.
+
 ## Safe live migration order
 
 1. Review body content, headings, FAQs, and search intent for each of the 29 candidate merge families.
