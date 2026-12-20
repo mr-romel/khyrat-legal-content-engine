@@ -509,14 +509,6 @@
       "next_retry_at": "2026-12-18T17:25:07.599630+00:00"
     },
     {
-      "id": "3738692353509247336",
-      "title": "التراث العقاري في مصر: خطوات مشروعك وفق قرارات وزارة الإسكان",
-      "error": "All configured text AI providers failed or could not support this request. Gemini: ServerError (504) | groq: RuntimeError (413) | openrouter: RuntimeError (no HTTP status)",
-      "attempts": 1,
-      "failed_at": "2026-12-18T12:48:12.141250+00:00",
-      "next_retry_at": "2026-12-18T18:48:12.141250+00:00"
-    },
-    {
       "id": "9216636853557406739",
       "title": "تأثير قرارات وزارة الإسكان على المشروعات التراثية في مصر",
       "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون 106 لسنة 1976",
@@ -627,6 +619,46 @@
       "attempts": 1,
       "failed_at": "2026-12-20T17:22:39.841750+00:00",
       "next_retry_at": "2026-12-20T23:22:39.841750+00:00"
+    },
+    {
+      "id": "6001633171376243145",
+      "title": "كيف تؤثر قرارات وزارة الإسكان على مشاريع التراث في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-20T21:36:53.819855+00:00",
+      "next_retry_at": "2026-12-21T03:36:53.819855+00:00"
+    },
+    {
+      "id": "1311815244894057488",
+      "title": "قرارات وزارة الإسكان لمشاريع التراث في مصر: دليل المستثمر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-20T21:37:08.213584+00:00",
+      "next_retry_at": "2026-12-21T03:37:08.213584+00:00"
+    },
+    {
+      "id": "2876092186181111241",
+      "title": "3 ثغرات قانونية تُبطل قرار إنهاء خدمة الموظف العام في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-20T21:37:10.119660+00:00",
+      "next_retry_at": "2026-12-21T03:37:10.119660+00:00"
+    },
+    {
+      "id": "7366667388125681834",
+      "title": "الأثر القانوني لقرارات وزارة الإسكان على تطوير العقارات التراثية بمصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2026-12-20T21:37:23.267557+00:00",
+      "next_retry_at": "2026-12-21T03:37:23.267557+00:00"
+    },
+    {
+      "id": "3738692353509247336",
+      "title": "التراث العقاري في مصر: خطوات مشروعك وفق قرارات وزارة الإسكان",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: heritage building historic building preservation housing project urban planning ترخيص البناء; Wikimedia=Wikimedia Commons returned no scene matches for: heritage building historic building preservation housing project urban planning ترخيص البناء; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 2,
+      "failed_at": "2026-12-20T21:38:15.425953+00:00",
+      "next_retry_at": "2026-12-21T09:38:15.425953+00:00"
     }
   ],
   "last_batch_success_count": 0,
