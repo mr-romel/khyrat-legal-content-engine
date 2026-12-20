@@ -275,6 +275,33 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         encoding="utf-8",
     )
 
+    # Export every live post, including posts that did not enter a title/body
+    # similarity cluster. Semantic consolidation must inspect all live URLs;
+    # otherwise different-title pages with the same search intent are missed.
+    all_live_path = OUTPUT_DIR / "all_live_posts.json"
+    all_live_posts = [
+        {
+            "id": str(post.get("id", "")),
+            "title": str(post.get("title", "")),
+            "url": str(post.get("url", "")),
+            "content_html": str(post.get("content", "")),
+            "labels": list(post.get("labels", []) or []),
+            "published": str(post.get("published", "")),
+            "updated": str(post.get("updated", "")),
+            "quality_score": prepared[index]["_quality"],
+            "word_count": prepared[index]["_word_count"],
+            "internal_links": len(re.findall(
+                r"""href=["']https?://askmahmoudkhyrat\.blogspot\.com""",
+                str(post.get("content", "")), re.I
+            )),
+        }
+        for index, post in enumerate(posts)
+    ]
+    all_live_path.write_text(
+        json.dumps(all_live_posts, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+
     summary = {
         "live_posts_scanned": len(posts),
         "candidate_pairs": len(pairs),
@@ -283,7 +310,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         "draft_actions_taken": 0,
         "live_post_mutations": 0,
         "canonical_selection": "provisional quality heuristic only; final choice requires Search Console performance and legal-intent review",
-        "files": [str(cluster_path), str(pair_path), str(editorial_path)],
+        "files": [str(cluster_path), str(pair_path), str(editorial_path), str(all_live_path)],
     }
     (OUTPUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return summary
