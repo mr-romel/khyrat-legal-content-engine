@@ -71,8 +71,12 @@ def compare_posts(left: dict, right: dict) -> dict:
     left_title = normalize_arabic(left.get("title", ""))
     right_title = normalize_arabic(right.get("title", ""))
     title_ratio = difflib.SequenceMatcher(None, left_title, right_title).ratio()
-    title_jaccard = jaccard(tokens(left_title), tokens(right_title))
-    body_jaccard = jaccard(tokens(left.get("_text", "")), tokens(right.get("_text", "")))
+    left_title_tokens = left.get("_title_tokens") or tokens(left_title)
+    right_title_tokens = right.get("_title_tokens") or tokens(right_title)
+    left_body_tokens = left.get("_tokens") or tokens(left.get("_text", ""))
+    right_body_tokens = right.get("_tokens") or tokens(right.get("_text", ""))
+    title_jaccard = jaccard(left_title_tokens, right_title_tokens)
+    body_jaccard = jaccard(left_body_tokens, right_body_tokens)
     # Conservative thresholds: generic legal vocabulary must not connect
     # unrelated intents (e.g. administrative refusal, appointment, and dismissal).
     # A candidate needs strong title+body agreement, or near-identical body text.
@@ -116,6 +120,7 @@ def prepare_post(post: dict) -> dict:
     item = dict(post)
     item["_text"] = extract_text(str(post.get("content", "") or ""))
     item["_tokens"] = tokens(item["_text"])
+    item["_title_tokens"] = tokens(str(post.get("title", "") or ""))
     item["_quality"] = quality_score(item)
     item["_word_count"] = len(WORD_RE.findall(item["_text"]))
     return item
