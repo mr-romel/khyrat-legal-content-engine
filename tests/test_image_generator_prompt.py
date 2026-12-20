@@ -636,10 +636,11 @@ def test_openverse_selection_skips_already_published_exact_image(tmp_path):
     Image.new("RGB", (1024, 1024), "black").save(unique_buffer, format="PNG")
     unique_path.write_bytes(unique_buffer.getvalue())
 
-    known = {hashlib.sha256(duplicate_path.read_bytes()).hexdigest()}
+    monkeypatch.setattr(image_generator, "brand_published_image", lambda path: path)
+    known = {image_generator._published_image_fingerprint(duplicate_path.read_bytes(), 576, 1024)}
     selected_score, selected_path, _metadata = image_generator._select_nonduplicate_image_candidate(
         [(100, duplicate_path, {"title": "popular duplicate"}), (80, unique_path, {"title": "new scene"})],
-        known,
+        known, 576, 1024,
     )
     assert selected_score == 80
     assert selected_path == unique_path
@@ -650,12 +651,13 @@ def test_openverse_selection_fails_closed_when_every_candidate_is_duplicate(tmp_
 
     duplicate_path = tmp_path / "published-copy.png"
     duplicate_path.write_bytes(_valid_image_bytes())
-    known = {hashlib.sha256(duplicate_path.read_bytes()).hexdigest()}
+    monkeypatch.setattr(image_generator, "brand_published_image", lambda path: path)
+    known = {image_generator._published_image_fingerprint(duplicate_path.read_bytes(), 576, 1024)}
 
     with pytest.raises(image_generator.ImageGenerationError, match="NO_UNIQUE_SCENE_IMAGE"):
         image_generator._select_nonduplicate_image_candidate(
             [(100, duplicate_path, {"title": "duplicate"})],
-            known,
+            known, 576, 1024,
         )
 
 
@@ -669,7 +671,8 @@ def test_pixabay_skips_previously_published_exact_image_and_uses_next_match(monk
     unique_buffer = BytesIO()
     Image.new("RGB", (1024, 1024), "black").save(unique_buffer, format="PNG")
     unique_bytes = unique_buffer.getvalue()
-    known_hashes = {hashlib.sha256(duplicate_bytes).hexdigest()}
+    monkeypatch.setattr(image_generator, "brand_published_image", lambda path: path)
+    known_hashes = {image_generator._published_image_fingerprint(duplicate_bytes, 576, 1024)}
     calls = []
 
     class SearchResponse(FakeResponse):
