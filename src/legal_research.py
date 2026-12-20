@@ -13,7 +13,7 @@ MAX_RESULTS=5
 MAX_SOURCE_CHARS=250000
 COURT=("cc.gov.eg","www.cc.gov.eg","sccourt.gov.eg","www.sccourt.gov.eg")
 ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
-OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","serv.aswan.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","urbanharmony.org","www.urbanharmony.org","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
+OFFICIAL_GOVERNMENT=("aca.gov.eg","www.aca.gov.eg","sis.gov.eg","www.sis.gov.eg","serv.aswan.gov.eg","mhuc.gov.eg","www.mhuc.gov.eg","urbanharmony.org","www.urbanharmony.org","gothi.gov.eg","www.gothi.gov.eg","caoa.gov.eg","www.caoa.gov.eg","escc.gov.eg","www.escc.gov.eg","cbe.org.eg","www.cbe.org.eg")
 OFFICIAL_LAWS=("fra.gov.eg","mof.gov.eg","elpai.idsc.gov.eg","gafi.gov.eg","eta.gov.eg","nosi.gov.eg","moi.gov.eg","cabinet.gov.eg","presidency.eg","moj.gov.eg","labour.gov.eg","parliament.gov.eg","mfa.gov.eg","mohp.gov.eg","moa.gov.eg","customs.gov.eg","esa.gov.eg","mcit.gov.eg","mti.gov.eg","moss.gov.eg","mohesr.gov.eg","moe.gov.eg","mld.gov.eg","mped.gov.eg","cairo.gov.eg","mwri.gov.eg","drc.gov.eg","alamiria.com","www.alamiria.com")
 SECONDARY_LAWS=("manshurat.org","www.manshurat.org","lawhub.info","www.lawhub.info")
 PUBLIC_SOCIAL=("facebook.com","fb.watch","instagram.com","linkedin.com","x.com","twitter.com","youtube.com","youtu.be","t.me","telegram.me")
@@ -308,6 +308,8 @@ def _research_topic_terms(topic: str) -> list[str]:
         "قبل", "بعد", "اتخاذ", "عملي", "عملية", "قائمة", "فحص",
         "checklist", "جديدة", "زاوية", "مختلفة", "عن", "في", "من", "على",
         "الى", "إلى", "و", "او", "أو", "مع", "هل", "كيف", "متى",
+        "الاداره", "اداره", "القرار", "قرار", "اداري", "الاداري",
+        "العامه", "عامه",
     }
     terms = []
     for token in re.findall(r"[\u0621-\u064A]{3,}", normalized):
@@ -381,6 +383,19 @@ def _source_evidence(text: str, topic: str) -> str:
     terms = _topic_evidence_terms(topic)
     if not value or not terms:
         return ""
+    core_terms = _research_topic_terms(topic)
+    core_matches = sum(1 for term in core_terms if _matching_source_words([term], value))
+    alias_terms = [term for term in terms if term not in core_terms]
+    alias_matches = sum(1 for term in alias_terms if _matching_source_words([term], value))
+    # Generic words such as "قرار" or "إدارة" cannot make an unrelated
+    # government page look topic-relevant. Require two core matches, or one
+    # core match plus a distinct legal synonym/alias.
+    if len(core_terms) >= 2:
+        if core_matches < 2:
+            return ""
+    elif core_matches < 1 or alias_matches < 1:
+        return ""
+
     windows = []
     for matched_word, position in _matching_source_words(terms, value):
         start = max(0, position - 900)
@@ -708,6 +723,10 @@ def research_legal_topic(topic, existing=""):
     if "امتناع" in normalized_for_seeds and "الادارة" in normalized_for_seeds:
         seed_urls.extend([
             (
+                "https://media.mof.gov.eg/mof-prd/1152_c9cd45dd74.pdf",
+                "وزارة المالية — النص المنشور لقانون مجلس الدولة رقم 47 لسنة 1972، بما في ذلك حكم امتناع الإدارة عن إصدار القرار الواجب",
+            ),
+            (
                 "https://esc.gov.eg/service/%D8%A7%D9%84%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A/",
                 "مجلس الدولة المصري — اختصاص القضاء الإداري وحكم الامتناع عن اتخاذ القرار",
             ),
@@ -722,6 +741,18 @@ def research_legal_topic(topic, existing=""):
         ])
     if any(term in normalized_for_seeds for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
         seed_urls.extend([
+            (
+                "https://www.alamiria.com/Sec/TashTxt?id=MPlhtscJ0oA%3D",
+                "الوقائع المصرية عبر الهيئة العامة لشئون المطابع الأميرية — نص تشريعي يبين شغل الوظائف العامة عن طريق التعيين والتعاقد وشروط المسابقات",
+            ),
+            (
+                "https://gothi.gov.eg/documents/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9-%D8%B1%D9%82%D9%85-81-%D9%84%D8%B3%D9%86%D8%A9-2016",
+                "الهيئة العامة للمستشفيات والمعاهد التعليمية — نطاق تطبيق قانون الخدمة المدنية رقم 81 لسنة 2016 على الوظائف الحكومية",
+            ),
+            (
+                "https://mof.gov.eg/ar/legislation/legislation-5fe868ed7bfc600007cbeec5",
+                "وزارة المالية — قانون الخدمة المدنية رقم 81 لسنة 2016 وحالته المنشورة سارية",
+            ),
             (
                 "https://www.mwri.gov.eg/wp-content/uploads/2019/12/Civil-Service-Law.pdf",
                 "الجريدة الرسمية — قانون الخدمة المدنية رقم 81 لسنة 2016، نسخة منشورة على موقع وزارة الموارد المائية والري",
