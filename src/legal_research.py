@@ -221,8 +221,8 @@ def _extract_pdf_text(pdf_bytes: bytes, source_url: str = "") -> str:
         print(f"Legal PDF pypdf extraction unavailable: {source_url} :: {exc}")
 
     try:
-        import fitz
-        with fitz.open(stream=pdf_bytes, filetype="pdf") as document:
+        import pymupdf
+        with pymupdf.open(stream=pdf_bytes, filetype="pdf") as document:
             fitz_parts = []
             for page in document:
                 try:
