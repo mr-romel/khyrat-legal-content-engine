@@ -1,0 +1,1 @@
+Trigger the read-only Blogger saved-session verification workflow. This file contains no credentials.
