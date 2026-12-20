@@ -73,7 +73,7 @@ def main() -> int:
     def keeper_rank(post):
         title = str(post.get("title") or "").strip()
         content = str(post.get("content") or "")
-        internal_links = len(re.findall(r"""href=["']https?://askmahmoudkhyrat\\.blogspot\\.com""", content, re.I))
+        internal_links = len(re.findall(r"""href=["']https?://askmahmoudkhyrat\.blogspot\\.com""", content, re.I))
         title_length = len(title)
         title_shape = 1 if 28 <= title_length <= 65 else 0
         title_distance = abs(title_length - 48)
@@ -115,7 +115,7 @@ def main() -> int:
                 "body_sha256": digest,
             }
             backup_path = backup_root / f"post-{duplicate_id}.json"
-            backup_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            backup_path.write_text(json.dumps(backup, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             svc.posts().revert(blogId=bid, postId=duplicate_id).execute()
             verified = svc.posts().get(blogId=bid, postId=duplicate_id, fetchBody=True).execute()
             if str(verified.get("status") or "").upper() != "DRAFT":
@@ -143,7 +143,7 @@ def main() -> int:
         "audit": audit,
     }
     report_path = backup_root / "dedupe-report.json"
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
     return 0
 
