@@ -872,3 +872,24 @@ def test_official_state_printing_authority_is_accepted_as_primary_source():
     assert legal_research._allowed(
         "https://www.alamiria.com/Sec/TashTxt?id=VtecI23%2Fwuk%3D"
     )
+
+
+
+def test_heritage_topics_use_official_egyptian_gazette_records(monkeypatch):
+    import legal_research
+
+    fetched = []
+    monkeypatch.setattr(legal_research, "_search", lambda _query: [])
+
+    def fake_fetch(url):
+        fetched.append(url)
+        return (
+            "الوقائع المصرية. قرار وزارة الإسكان والمرافق والمجتمعات العمرانية. "
+            "القانون رقم 144 لسنة 2006 بشأن الحفاظ على التراث المعماري. "
+            "يتعلق القرار بالعقارات والمشروعات التراثية وسجلات المباني ذات الطراز المعماري المتميز."
+        )
+
+    monkeypatch.setattr(legal_research, "_fetch", fake_fetch)
+    packet = legal_research.research_legal_topic("المشروعات التراثية في مصر")
+    assert any("alamiria.com/Sec/TashTxt" in url for url in fetched)
+    assert legal_research.has_verified_legal_source(packet)
