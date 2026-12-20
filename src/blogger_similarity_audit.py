@@ -298,7 +298,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         for index, post in enumerate(posts)
     ]
     all_live_path.write_text(
-        json.dumps(all_live_posts, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(all_live_posts, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -312,7 +312,7 @@ def write_report(posts: list[dict], clusters: list[list[int]], pairs: list[dict]
         "canonical_selection": "provisional quality heuristic only; final choice requires Search Console performance and legal-intent review",
         "files": [str(cluster_path), str(pair_path), str(editorial_path), str(all_live_path)],
     }
-    (OUTPUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (OUTPUT_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
 
 
