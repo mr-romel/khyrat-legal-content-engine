@@ -756,7 +756,8 @@
           "quality_score": 59.38,
           "word_count": 557
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "termination_challenge",
@@ -1799,7 +1800,8 @@
           "word_count": 582,
           "internal_links": 7
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "termination_preventive",
@@ -2357,7 +2359,8 @@
           "word_count": 442,
           "internal_links": 7
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "negative_admin",
@@ -3627,7 +3630,8 @@
           "word_count": 482,
           "internal_links": 6
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "admin_deadlines",
@@ -3694,7 +3698,8 @@
           "word_count": 618,
           "internal_links": 7
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "admin_reasoning",
@@ -3735,7 +3740,8 @@
           "quality_score": 66.18,
           "word_count": 863
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "admin_discretion",
@@ -3776,7 +3782,8 @@
           "quality_score": 54.2,
           "word_count": 774
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Crawled - currently not indexed"
     },
     {
       "id": "admin_delegation",
@@ -3882,7 +3889,8 @@
           "quality_score": 53.4,
           "word_count": 963
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Crawled - currently not indexed"
     },
     {
       "id": "admin_investigation",
@@ -3923,7 +3931,8 @@
           "quality_score": 43.96,
           "word_count": 448
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "disciplinary_sanctions",
@@ -3963,7 +3972,8 @@
           "quality_score": 54.69,
           "word_count": 931
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "public_appointment",
@@ -4205,7 +4215,8 @@
           "quality_score": 51.02,
           "word_count": 766
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "employment_rights",
@@ -4898,7 +4909,8 @@
           "quality_score": 60.27,
           "word_count": 597
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "criminal_confession",
@@ -5043,7 +5055,8 @@
           "quality_score": 45.71,
           "word_count": 527
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "harassment",
@@ -5206,7 +5219,8 @@
           "quality_score": 44.02,
           "word_count": 541
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "privacy_prepublication",
@@ -5429,7 +5443,8 @@
           "quality_score": 60.16,
           "word_count": 682
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "privacy_offense",
@@ -6251,7 +6266,8 @@
           "quality_score": 53.64,
           "word_count": 974
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "extortion",
@@ -6427,7 +6443,8 @@
           "quality_score": 45.31,
           "word_count": 509
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Crawled - currently not indexed"
     },
     {
       "id": "cyber_payment_cards",
@@ -6468,7 +6485,8 @@
           "quality_score": 62.82,
           "word_count": 712
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "cyber_wallets",
@@ -6507,7 +6525,8 @@
           "quality_score": 45.87,
           "word_count": 624
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "cyber_bank_fraud",
@@ -6804,7 +6823,8 @@
           "quality_score": 58.93,
           "word_count": 537
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "direct_complaint",
@@ -6872,7 +6892,8 @@
           "quality_score": 44.96,
           "word_count": 493
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "jurisdiction",
@@ -7017,7 +7038,8 @@
           "quality_score": 45.89,
           "word_count": 535
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "temporary_taking",
@@ -7165,7 +7187,8 @@
           "word_count": 602,
           "internal_links": 4
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "inheritance",
@@ -7205,7 +7228,8 @@
           "quality_score": 48.27,
           "word_count": 642
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "contract_review",
@@ -7268,7 +7292,8 @@
           "quality_score": 45.82,
           "word_count": 532
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     },
     {
       "id": "currency_contracts",
@@ -7389,7 +7414,8 @@
           "quality_score": 48.62,
           "word_count": 658
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Submitted and indexed"
     },
     {
       "id": "kindergarten_cameras",
@@ -7442,7 +7468,8 @@
           "quality_score": 53.98,
           "word_count": 899
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Crawled - currently not indexed"
     },
     {
       "id": "legal_checklist",
@@ -7527,7 +7554,8 @@
           "quality_score": 46.4,
           "word_count": 558
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "Discovered - currently not indexed"
     },
     {
       "id": "customs_import",
@@ -7568,7 +7596,8 @@
           "quality_score": 62.91,
           "word_count": 806
         }
-      ]
+      ],
+      "gsc_canonical_inspection": "URL is unknown to Google"
     }
   ],
   "singleton_review": [
