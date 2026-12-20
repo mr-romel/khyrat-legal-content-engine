@@ -8,6 +8,7 @@ import hashlib
 import tempfile
 from urllib.parse import quote
 from pathlib import Path
+from io import BytesIO
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from typing import Any
@@ -134,18 +135,40 @@ def assert_image_not_duplicate(image_path: str, reference_dir: str = "generated"
             print(f"Duplicate-image reference skipped ({candidate.name}): {exc}")
     return exact_hash
 
-def _select_nonduplicate_image_candidate(candidates, known_image_hashes: set[str] | None = None):
-    """Choose the best scene-matched stock candidate that is not an already-published exact image."""
+def _published_image_fingerprint(image_bytes: bytes, width: int, height: int) -> str:
+    """Fingerprint a candidate after the exact crop, JPEG encoding and branding used for publication."""
+    with tempfile.TemporaryDirectory(prefix="khyrat-image-fingerprint-") as temp_dir:
+        candidate_path = Path(temp_dir) / "candidate.jpg"
+        with Image.open(BytesIO(image_bytes)) as generated:
+            portrait = ImageOps.fit(
+                generated.convert("RGB"),
+                (width, height),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.45),
+            )
+            portrait.save(candidate_path, format="JPEG", quality=94, optimize=True)
+        brand_published_image(str(candidate_path))
+        return hashlib.sha256(candidate_path.read_bytes()).hexdigest()
+
+
+def _select_nonduplicate_image_candidate(
+    candidates,
+    known_image_hashes: set[str] | None = None,
+    width: int = 576,
+    height: int = 1024,
+):
+    """Choose the best scene-matched stock candidate after checking its final published fingerprint."""
     known = {str(value).strip().lower() for value in (known_image_hashes or set()) if str(value).strip()}
     available = []
     for score, asset_path, metadata in candidates:
         try:
-            digest = hashlib.sha256(Path(asset_path).read_bytes()).hexdigest()
-        except OSError as exc:
-            print(f"Stock image candidate skipped because it could not be read: {exc}")
+            image_bytes = Path(asset_path).read_bytes()
+            digest = _published_image_fingerprint(image_bytes, width, height) if known else ""
+        except Exception as exc:
+            print(f"Stock image candidate skipped because it could not be fingerprinted: {exc}")
             continue
-        if digest in known:
-            print(f"Stock image candidate skipped because its exact fingerprint is already published: {Path(asset_path).name}")
+        if digest and digest in known:
+            print(f"Stock image candidate skipped because its final published fingerprint is already used: {Path(asset_path).name}")
             continue
         available.append((score, asset_path, metadata))
     if not available:
@@ -655,7 +678,7 @@ def create_legal_image(
                 overlap = sum(1 for token in scene_tokens if token.casefold() in searchable)
                 candidates.append((overlap, asset, item))
             _score, selected_path, selected = _select_nonduplicate_image_candidate(
-                candidates, known_image_hashes
+                candidates, known_image_hashes, width, height
             )
             image_bytes = selected_path.read_bytes()
             if not image_bytes:
@@ -744,9 +767,9 @@ def create_legal_image(
                 content_type = image_response.headers.get("content-type", "").lower()
                 if not content_type.startswith("image/"):
                     continue
-                image_digest = hashlib.sha256(image_response.content).hexdigest()
-                if image_digest in known_image_hashes:
-                    print(f"Wikimedia candidate skipped because its exact fingerprint is already published: {scene_title[:120]}")
+                image_digest = _published_image_fingerprint(image_response.content, width, height) if known_image_hashes else ""
+                if image_digest and image_digest in known_image_hashes:
+                    print(f"Wikimedia candidate skipped because its final published fingerprint is already used: {scene_title[:120]}")
                     continue
                 metadata = {
                     "source": "Wikimedia Commons",
@@ -829,10 +852,10 @@ def create_legal_image(
                 content_type = image_response.headers.get("content-type", "").lower()
                 if not content_type.startswith("image/"):
                     continue
-                image_digest = hashlib.sha256(image_response.content).hexdigest()
-                if image_digest in known_image_hashes:
+                image_digest = _published_image_fingerprint(image_response.content, width, height) if known_image_hashes else ""
+                if image_digest and image_digest in known_image_hashes:
                     print(
-                        "Pixabay candidate skipped because its exact fingerprint is already published: "
+                        "Pixabay candidate skipped because its final published fingerprint is already used: "
                         f"image_id={hit.get('id', '')}"
                     )
                     continue
