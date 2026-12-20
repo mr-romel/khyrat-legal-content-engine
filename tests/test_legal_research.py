@@ -893,3 +893,18 @@ def test_heritage_topics_use_official_egyptian_gazette_records(monkeypatch):
     packet = legal_research.research_legal_topic("المشروعات التراثية في مصر")
     assert any("alamiria.com/Sec/TashTxt" in url for url in fetched)
     assert legal_research.has_verified_legal_source(packet)
+
+
+
+def test_verified_source_gate_accepts_multiline_retrieved_text():
+    from legal_research import has_verified_legal_source
+
+    packet = """LEGAL RESEARCH PACKET — VERIFIED WEB SOURCES ONLY
+SOURCE 1
+Type: official_government_source
+Title: وزارة المالية — تشريع متعلق بالوظيفة العامة
+URL: https://mof.gov.eg/ar/legislation/test
+VERIFIED SOURCE TEXT (retrieved): نص
+رسمي منشور يشرح الأحكام القانونية والإجراءات المتعلقة بالوظيفة العامة والتعيين في الجهات الإدارية.
+"""
+    assert has_verified_legal_source(packet)
