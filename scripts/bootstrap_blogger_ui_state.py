@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import base64
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 OUTPUT = Path("generated/blogger/browser-state.json")
 BLOGGER_POSTS_URL = "https://www.blogger.com/blog/posts"
-BLOGGER_POSTS_PREFIX = "https://www.blogger.com/blog/posts"
 
 
 def _page_info(page) -> tuple[str, str]:
@@ -23,18 +23,29 @@ def _page_info(page) -> tuple[str, str]:
 
 
 def _is_blogger_posts_url(url: str) -> bool:
-    value = str(url or "")
-    return value == BLOGGER_POSTS_PREFIX or value.startswith(BLOGGER_POSTS_PREFIX + "/")
+    """Accept Blogger's normal and draft dashboard hosts after Google redirects."""
+    try:
+        parsed = urlsplit(str(url or ""))
+        host = (parsed.hostname or "").lower()
+        path = parsed.path.rstrip("/")
+    except Exception:
+        return False
+
+    is_blogger_host = host == "blogger.com" or host.endswith(".blogger.com")
+    is_posts_path = path == "/blog/posts" or path.startswith("/blog/posts/")
+    return is_blogger_host and is_posts_path
 
 
 def _goto_blogger_posts(page) -> None:
     try:
         page.goto(BLOGGER_POSTS_URL, wait_until="commit", timeout=60000)
     except Exception as exc:
+        # Blogger may redirect www.blogger.com to draft.blogger.com while
+        # the original navigation is still being committed. That is expected.
         url, _ = _page_info(page)
         if not _is_blogger_posts_url(url):
             raise
-        print(f"Blogger dashboard navigation continued after redirect: {exc!r}")
+        print(f"Blogger dashboard navigation continued after an accepted redirect: {exc!r}")
 
     try:
         page.wait_for_load_state("domcontentloaded", timeout=30000)
