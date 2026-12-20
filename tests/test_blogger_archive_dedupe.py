@@ -59,3 +59,12 @@ def test_same_title_and_same_body_moves_newer_copy_to_draft():
     assert dedupe_blogger_topics(svc, "blog", []) == 1
     assert svc.posts().reverted == ["new"]
     assert svc.posts().deleted == []
+
+
+
+def test_canonical_body_ignores_html_formatting_and_script_noise():
+    from deduplicate_blogger_articles import canonical_body
+
+    first = "<article><p>نص قانوني مهم.</p><script>secret()</script></article>"
+    second = "<div><p>نص   قانوني مهم.</p><style>.x{display:none}</style></div>"
+    assert canonical_body(first) == canonical_body(second)
