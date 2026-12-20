@@ -7,9 +7,9 @@ from html.parser import HTMLParser
 from urllib.parse import parse_qs, unquote, urlparse
 import requests
 
-TIMEOUT=15
+TIMEOUT=8
 CURRENT_YEAR=datetime.now(timezone.utc).year
-MAX_RESULTS=8
+MAX_RESULTS=5
 MAX_SOURCE_CHARS=250000
 COURT=("cc.gov.eg","www.cc.gov.eg","sccourt.gov.eg","www.sccourt.gov.eg")
 ADMIN=("esc.gov.eg","www.esc.gov.eg","stg.esc.gov.eg")
@@ -814,14 +814,20 @@ def research_legal_topic(topic, existing=""):
             "Legal research: prioritizing topic-specific official source seeds; "
             f"keeping public-web fallback enabled ({len(seed_urls)} seed(s))."
         )
-    # Apply the same balanced discovery mix to every topic, including topics
-    # without hard-coded seed URLs. This avoids an oversized search burst while
-    # still sampling authority, social, practitioner, academic, news and forums.
-    preferred_queries = queries[:5] + queries[10:18] + queries[18:21]
-    # Preserve generic administrative-law discovery even when the balanced slice
-    # is adjusted; these queries are useful for topics outside the seeded bank.
+    # Keep live research within a predictable runtime budget. Earlier versions
+    # queried social networks, forums and news pages for every legal topic, then
+    # fetched up to 24 candidate URLs; this caused the scheduled pipeline to hit
+    # its job timeout without reaching publication. Legal-source verification
+    # prioritizes courts, legislation and official Egyptian government sources.
+    preferred_queries = queries[:9] + queries[24:27]
+    if any(term in normalized_topic for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
+        preferred_queries.extend(queries[27:33])
+    elif "انتحال" in normalized_topic:
+        preferred_queries.extend(queries[33:36])
+    elif any(term in normalized_topic for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
+        preferred_queries.extend(queries[36:39])
     preferred_queries.extend([f'site:gov.eg "{topic}"', f'"{topic}" قرار إداري لائحة'])
-    queries = list(dict.fromkeys(preferred_queries))
+    queries = list(dict.fromkeys(preferred_queries))[:12]
     for query in queries:
         found = _search(query)
         search_result_count += len(found)
@@ -843,7 +849,8 @@ def research_legal_topic(topic, existing=""):
     )
 
     records = []
-    fetch_limit = max(MAX_RESULTS, 24)
+    # Seeded topics may carry several official PDFs; cap all live fetches to 12.
+    fetch_limit = min(12, max(8, len(seed_urls)))
     for item in candidates[:fetch_limit]:
         url = item["url"]
         body = _fetch(url)
