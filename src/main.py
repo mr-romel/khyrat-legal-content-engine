@@ -745,6 +745,7 @@ def _generate_if_needed(*, service, config, sheet_name, row_number, row, current
                     cloudflare_api_token=config["cloudflare_api_token"],
                     api_key=config.get("gemini_api_key", ""),
                     provider=image_provider,
+                    known_image_hashes=known_image_hashes,
                 )
                 image_sha256 = assert_image_not_duplicate(str(image_path), reference_dir=str(GENERATED_DIR), known_hashes=known_image_hashes)
             except Exception as generation_exc:
