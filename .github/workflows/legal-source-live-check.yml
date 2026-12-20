@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: khyrat-live-legal-source-check
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   live-source-check:
