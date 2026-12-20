@@ -14,7 +14,7 @@ The full live corpus was exported read-only from Blogger. This pass does not rel
 - Posts kept in singleton review: 47.
 - Six additional families are marked for intent review, split-by-intent, or keep-separate rather than automatic consolidation.
 
-This is a candidate classification based on titles, labels, and the existing source audit. The 32 merge families still require detailed body/FAQ review and legal verification before any old URL is redirected. The generated merged drafts are editorial working material, not publish-ready copy. The 46 singleton posts are not assumed to be unique forever; they need a second semantic pass where their subject overlaps with other topics.
+This is a candidate classification based on titles, labels, and the existing source audit. The 32 merge families still require detailed body/FAQ review and legal verification before any old URL is redirected. The generated merged drafts are editorial working material, not publish-ready copy. The 47 singleton posts are not assumed to be unique forever; they need a second semantic pass where their subject overlaps with other topics.
 
 ## Key same-intent families found across different titles
 
@@ -47,8 +47,9 @@ Some categories remain marked for manual intent review rather than being merged 
 ## Current artifacts
 
 - `full_live_corpus.json`: all 524 live posts, including posts outside previous similarity clusters.
-- `full_semantic_intent_map.json`: complete 524-post map, 37 candidate families, and singleton review list.
-- `full_semantic_redirect_candidates.csv`: 425 provisional old-URL to canonical-URL candidates. Not applied.
+- `full_semantic_intent_map.json`: complete 524-post map, 38 candidate families, and singleton review list.
+- `full_semantic_redirect_candidates.csv`: 431 provisional old-URL to canonical-URL candidates. Not applied.
+- `full_semantic_merged_drafts.json`: 32 working drafts covering 463 posts; not published.
 - `semantic_consolidation_plan.json`: earlier 258-post first-pass plan; superseded by the full-corpus map.
 - `semantic_merged_article_drafts.json`: first-pass editorial drafts for the earlier 258-post subset; not a complete final set.
 - `SEMANTIC_CONSOLIDATION_STATUS.md`: this execution record.
