@@ -1,63 +1,86 @@
 # Semantic Blogger Consolidation — Execution Status
 
-Date: 2026-12-20
+Date: 2026-12-20.
 
-## Scope and method
+## Full-corpus audit
 
-This is an intent-based editorial consolidation, not a title-similarity cleanup.
+The full live corpus was exported read-only from Blogger. This pass does not rely on the previous title-similarity clusters alone.
 
-- Live Blogger posts scanned in the source audit: 524.
-- Similarity clusters in the source audit: 87.
-- Posts in those clusters: 258.
-- Re-grouped semantic families: 13.
-- Provisional old-URL to canonical redirect candidates: 245.
-- Consolidated editorial drafts: 13.
+- Live Blogger posts scanned: 524.
+- Posts assigned to semantic intent families: 478.
+- Semantic intent families identified: 37.
+- Candidate merge families marked same/related intent: 29.
+- Provisional old-URL to canonical redirect candidates: 425.
+- Posts kept in singleton review: 46.
+- Eight additional families are marked for intent review, split-by-intent, or keep-separate rather than automatic consolidation.
 
-The grouping separates different search intents where necessary:
-- Public-employee termination before the decision vs. challenging a decision after issuance.
-- Privacy-offence/penalties vs. a pre-publication privacy checklist.
+This is a candidate classification based on titles, labels, and the existing source audit. The 29 merge families still require body/FAQ review before any old URL is redirected. The 46 singleton posts are not assumed to be unique forever; they need a second semantic pass where their subject overlaps with other topics.
 
-Other families combine complementary legal angles into one reference article: heritage property development, criminal interrogation, negative administrative decisions, fingerprint evidence, harassment, jurisdiction, public appointment, general legal preparation, and temporary taking for public benefit.
+## Key same-intent families found across different titles
+
+- Heritage property development and Ministry of Housing approvals: 57 posts.
+- Employee termination: split into preventive decision safeguards and post-decision invalidity/challenge.
+- Negative administrative decision / refusal to act: 61 posts in the current title/label pass.
+- Criminal interrogation: 41 posts.
+- Privacy offence / penalties: 61 posts; pre-publication checklist: 15 posts.
+- Electronic extortion: 12 posts.
+- Fingerprint evidence: 18 posts.
+- Harassment: 11 posts.
+- Jurisdictional competence: 12 posts.
+- Temporary taking of property for public benefit: 8 posts.
+- Direct criminal complaint: 4 posts.
+- Contract review before signature: 4 posts.
+- Coercion as a criminal-law defence: 10 posts.
+- Additional families include administrative deadlines, administrative grievances, administrative investigations, disciplinary sanctions, public appointment, employment dispute checklists, payment-card fraud, electronic wallets, sports publishing/IP, kindergarten camera requirements, and customs/import rules.
+
+## Search intent separation
+
+The classification explicitly keeps separate:
+- Preventive guidance before an employee-termination decision vs. challenging a decision after issuance.
+- The privacy offence and its penalties vs. a practical pre-publication checklist.
+- Electronic extortion vs. unauthorized payment-card transactions vs. electronic-wallet compromise.
+- Administrative refusal/negative decision vs. procedural deadlines for annulment actions.
+- General public appointment vs. other employment rights and labour procedures.
+
+Some categories remain marked for manual intent review rather than being merged automatically.
 
 ## Current artifacts
 
-- `semantic_consolidation_plan.json`: family membership, source post IDs, candidate canonical URLs, and source metrics.
-- `semantic_merged_article_drafts.json`: 13 intent-led merged editorial drafts with section manifests.
-- `semantic_redirect_map.csv`: 245 provisional old URL to candidate canonical URL mappings.
-- `provisional_redirect_candidates.csv`: earlier cluster-level redirect candidates.
+- `full_live_corpus.json`: all 524 live posts, including posts outside previous similarity clusters.
+- `full_semantic_intent_map.json`: complete 524-post map, 37 candidate families, and singleton review list.
+- `full_semantic_redirect_candidates.csv`: 425 provisional old-URL to canonical-URL candidates. Not applied.
+- `semantic_consolidation_plan.json`: earlier 258-post first-pass plan; superseded by the full-corpus map.
+- `semantic_merged_article_drafts.json`: first-pass editorial drafts for the earlier 258-post subset; not a complete final set.
+- `SEMANTIC_CONSOLIDATION_STATUS.md`: this execution record.
 
 ## Search Console evidence
 
-The connected Search Console data read is limited to the last 30 days on the current plan. The available page-performance extract returned 10 rows and zero clicks, so it is insufficient to choose all canonical URLs by clicks/impressions.
+The connected Search Console data read is limited to the last 30 days on the current plan. The available page-performance extract returned 10 rows and zero clicks, so it is insufficient to select all canonical URLs by historical clicks/impressions.
 
-Index inspection of the 13 provisional family canonicals found:
-- 2 submitted and indexed.
+Index inspection of the 13 first-pass provisional family canonicals found:
+- 2 indexed.
 - 1 crawled but currently not indexed.
 - 3 discovered but currently not indexed.
 - 7 unknown to Google.
 
-Therefore the current canonical choices are provisional content-quality candidates, not a final performance-based decision. A full URL-level GSC comparison is still required when the relevant historical data is available.
+Canonical selection therefore remains provisional. It must be checked against historical page/query performance and URL history before redirecting.
 
-## Live-write safety
+## Blogger access and redirect readiness
 
-- Saved Blogger session opened the exact dashboard successfully in read-only mode.
-- Blogger API read/create-draft/delete-test-draft permission check passed.
-- No live article content, status, title, label, or redirect setting has been changed by this consolidation work.
+- Saved Blogger browser session opened the exact blog dashboard successfully in read-only mode.
+- Blogger API write access passed a temporary draft create/read/delete test.
+- The Blogger custom redirect editor was inspected read-only. It exposes source and destination fields and a permanent redirect toggle.
+- No live post content, title, labels, status, or redirect setting has been changed by this consolidation work.
 
-## Why live consolidation is still gated
+## Safe live migration order
 
-The 245 old URLs must not be moved to Draft or deleted before their permanent redirects are installed and verified. Otherwise, old links may become 404s and lose accumulated signals.
+1. Review body content, headings, FAQs, and search intent for each of the 29 candidate merge families.
+2. Refine the merged article content and check legal citations, statutes, article numbers, and deadlines.
+3. Confirm canonical URLs using Search Console evidence and URL history.
+4. Back up all affected live posts.
+5. Add the required permanent redirects in Blogger and verify the redirect responses.
+6. Update the selected canonical posts with the merged content, title, labels, description, and internal links.
+7. Move only successfully redirected source posts to Draft; do not delete them or their backups.
+8. Reinspect indexing and monitor page/query overlap after Google recrawls.
 
-The merged drafts are editorial working drafts assembled from existing source content. They still require legal verification for statutes, article numbers, procedural deadlines, and claims that may conflict across source posts. They must not be published as-is.
-
-## Safe execution order
-
-1. Complete legal review and refine the 13 merged drafts.
-2. Confirm final canonical URLs using the available Search Console/index evidence and URL history.
-3. Add the 245 required custom 301 redirects in Blogger and verify representative redirects.
-4. Back up every source post and update the 13 canonical posts.
-5. Move only successfully redirected source posts to Draft; never delete the backups.
-6. Rebuild internal links, labels, search descriptions, and service/contact CTAs.
-7. Reinspect indexing and monitor query/page overlap after Google recrawls.
-
-No mass deletion or draft conversion is authorized by this report.
+No live article has been merged or moved to Draft yet. This avoids losing old URLs before their 301 redirects are confirmed and avoids publishing unreviewed legal text.
