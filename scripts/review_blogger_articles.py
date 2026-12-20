@@ -215,9 +215,23 @@ def main() -> int:
                 article=article,
             )
             labels = normalize_blogger_labels(["قانون مصر", "اسأل محمود", *(article.get("keywords") or [])])
+            # Preserve the complete live version before any editorial rewrite.
+            backup_dir = OUTPUT_DIR / "backups"
+            backup_dir.mkdir(parents=True, exist_ok=True)
+            backup_path = backup_dir / f"post-{post_id}.json"
+            backup_path.write_text(
+                json.dumps({
+                    "post_id": post_id,
+                    "original_title": old_title,
+                    "original_url": str(current.get("url", "") or ""),
+                    "original_content": old_html,
+                    "replacement_title": title,
+                }, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
             svc.posts().patch(
                 blogId=bid, postId=post_id,
-                body={"title": title, "content": article_html},
+                body={"title": title, "content": article_html, "labels": labels},
             ).execute()
             verify = svc.posts().get(blogId=bid, postId=post_id, fetchBody=True).execute()
             verify_html = str(verify.get("content", "") or "")
