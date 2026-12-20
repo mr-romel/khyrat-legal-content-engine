@@ -69,3 +69,59 @@ def test_canonical_body_ignores_html_formatting_and_script_noise():
     first = "<article><p>نص قانوني مهم.</p><script>secret()</script></article>"
     second = "<div><p>نص   قانوني مهم.</p><style>.x{display:none}</style></div>"
     assert canonical_body(first) == canonical_body(second)
+
+
+
+def test_exact_duplicate_cleanup_backs_up_and_verifies_draft_transition(monkeypatch, tmp_path):
+    import json
+    import deduplicate_blogger_articles as dedupe
+
+    body = "<article><p>" + ("محتوى قانوني متطابق ومفصل يشرح القاعدة والإجراءات والضوابط المصرية. " * 12) + "</p></article>"
+    items = [
+        {"id": "100", "title": "عنوان قانوني موحد للمقالة الأولى", "content": body, "published": "2026-01-01", "url": "https://example.test/old"},
+        {"id": "200", "title": "عنوان قانوني موحد للمقالة الثانية", "content": body, "published": "2026-01-02", "url": "https://example.test/new"},
+    ]
+
+    class Request:
+        def __init__(self, value):
+            self.value = value
+
+        def execute(self):
+            return self.value
+
+    class Posts:
+        def __init__(self):
+            self.status = {"100": "LIVE", "200": "LIVE"}
+
+        def list(self, **kwargs):
+            return Request({"items": [dict(item, status=self.status[item["id"]]) for item in items if self.status[item["id"]] == "LIVE"]})
+
+        def get(self, **kwargs):
+            post_id = str(kwargs["postId"])
+            item = next(item for item in items if item["id"] == post_id)
+            return Request(dict(item, status=self.status[post_id]))
+
+        def revert(self, **kwargs):
+            self.status[str(kwargs["postId"])] = "DRAFT"
+            return Request({})
+
+    class Service:
+        def __init__(self):
+            self._posts = Posts()
+
+        def posts(self):
+            return self._posts
+
+    service = Service()
+    monkeypatch.setattr(dedupe, "service", lambda: service)
+    monkeypatch.setattr(dedupe, "blog_id", lambda *_args: "blog")
+    monkeypatch.setenv("BLOGGER_DEDUPE_BACKUP_DIR", str(tmp_path / "backups"))
+
+    assert dedupe.main() == 0
+    assert service.posts().status["100"] == "LIVE"
+    assert service.posts().status["200"] == "DRAFT"
+    backup = tmp_path / "backups" / "post-200.json"
+    assert backup.is_file()
+    saved = json.loads(backup.read_text(encoding="utf-8"))
+    assert saved["original_content"] == body
+    assert saved["canonical_id"] == "100"
