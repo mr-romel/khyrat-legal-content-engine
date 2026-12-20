@@ -7,14 +7,14 @@ Date: 2026-12-20.
 The full live corpus was exported read-only from Blogger. This pass does not rely on the previous title-similarity clusters alone.
 
 - Live Blogger posts scanned: 524.
-- Posts assigned to semantic intent families: 478.
-- Semantic intent families identified: 37.
-- Candidate merge families marked same/related intent: 29 (453 posts).
-- Provisional old-URL to canonical redirect candidates: 424.
-- Posts kept in singleton review: 46.
-- Eight additional families are marked for intent review, split-by-intent, or keep-separate rather than automatic consolidation.
+- Posts assigned to semantic intent families: 477.
+- Semantic intent families identified: 38.
+- Candidate merge families marked same/related intent: 32 (463 posts).
+- Provisional old-URL to canonical redirect candidates: 431.
+- Posts kept in singleton review: 47.
+- Six additional families are marked for intent review, split-by-intent, or keep-separate rather than automatic consolidation.
 
-This is a candidate classification based on titles, labels, and the existing source audit. The 29 merge families still require detailed body/FAQ review and legal verification before any old URL is redirected. The generated merged drafts are editorial working material, not publish-ready copy. The 46 singleton posts are not assumed to be unique forever; they need a second semantic pass where their subject overlaps with other topics.
+This is a candidate classification based on titles, labels, and the existing source audit. The 32 merge families still require detailed body/FAQ review and legal verification before any old URL is redirected. The generated merged drafts are editorial working material, not publish-ready copy. The 46 singleton posts are not assumed to be unique forever; they need a second semantic pass where their subject overlaps with other topics.
 
 ## Key same-intent families found across different titles
 
