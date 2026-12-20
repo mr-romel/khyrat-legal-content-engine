@@ -2,24 +2,36 @@
   "topic": "أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑day office scene viewed from a slightly elevated, eye‑level angle. A government‑style wooden desk is centered, bathed in soft natural light streaming from a window on the left. Spread across the desk are several official‑looking papers: an open thick personnel file with a stamped “Termination Decision” page, a separate investigation report with a highlighted paragraph, and a stack of blank forms. A black ball‑point pen rests on the termination page, and a hand with a neutral‑tone sleeve is poised to write a note on the margin. To the right, a coffee mug and a small desk lamp add everyday detail. In the background, a closed filing cabinet and a wall clock suggest a typical civil service office. The composi\nLEGAL TOPIC: أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء يخضع لرقابة القضاء الإداري للتأكد من مشروعيته، فإذا صدر القرار مشوباً بعيب في الشكل أو الإجراءا\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: dffebf008a4e",
-  "prompt_sha256": "fd2c292fdeb561b09297d21808bfdeb0cc217193fcd7edbad48d065afa96d126",
-  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet government office scene shot from a slightly elevated eye‑level angle. On a wooden desk sits an open official file folder with a thick, plain‑paper decision document spread out; the top page shows a stamped red seal and a highlighted paragraph, but no readable text. A large brass magnifying glass rests on the document, its lens centered over the highlighted area, emphasizing close scrutiny. Beside the folder, a coffee mug, a closed notebook, and a simple desktop lamp cast soft, natural light from a window behind the desk, creating gentle shadows that suggest a methodical review. The composition focuses on the folder and magnifying glass as the central elements, conveying the careful judicial examination\nLEGAL TOPIC: أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and re\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: a0234d98191d",
+  "prompt_sha256": "05c143375294f118d3bd2adb86fe877b1d286ded74bec1631c4ecce5eed0de7d",
+  "image_sha256": "28380987ba9398676f8d0cbc7d90dead5335a4659584b97263d6e3d08fcf24a8",
   "image_path": "generated/LEGACY-7035291724590162185.jpg",
-  "visual_description": "A mid‑day office scene viewed from a slightly elevated, eye‑level angle. A government‑style wooden desk is centered, bathed in soft natural light streaming from a window on the left. Spread across the desk are several official‑looking papers: an open thick personnel file with a stamped “Termination Decision” page, a separate investigation report with a highlighted paragraph, and a stack of blank forms. A black ball‑point pen rests on the termination page, and a hand with a neutral‑tone sleeve is poised to write a note on the margin. To the right, a coffee mug and a small desk lamp add everyday detail. In the background, a closed filing cabinet and a wall clock suggest a typical civil service office. The composition emphasizes the act of scrutinizing the termination documents for procedural correctness. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Visual scene description is generic. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A quiet government office scene shot from a slightly elevated eye‑level angle. On a wooden desk sits an open official file folder with a thick, plain‑paper decision document spread out; the top page shows a stamped red seal and a highlighted paragraph, but no readable text. A large brass magnifying glass rests on the document, its lens centered over the highlighted area, emphasizing close scrutiny. Beside the folder, a coffee mug, a closed notebook, and a simple desktop lamp cast soft, natural light from a window behind the desk, creating gentle shadows that suggest a methodical review. The composition focuses on the folder and magnifying glass as the central elements, conveying the careful judicial examination of a termination decision. No people, logos, or text are visible. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "crime-scene, body-outline, chalk-outline, forensic, investigation, murder, homicide, detective, evidence, police, victim, death, silhouette, outline, pavement, concrete, brown, staged, mystery, noir",
-    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
-    "source_url": "https://pixabay.com/get/gb3c382c72cf80e2e7e2433794ffa3cb7bd4fc46442c8d89f019373be2e9ec4b0b5cde69cb4bce844d73145875a5eb97c_1280.jpg",
+    "title": "tax, accountant, figurine, caricature, office, binder, document, paperwork, bureaucracy, business, work, desk-job, humor, funny, suit, mug, coffee, stack, file, taxation",
+    "source_page": "https://pixabay.com/photos/tax-consultant-office-files-funny-1149300/",
+    "source_url": "https://pixabay.com/get/g2b4f823d93223b5638d0b63178bdba3609b7fe43f83e063937915fdc59a1aea1dd0d3b7800dffbd2aeb2efca53f74307f2cb3af1c3456a309857a6e3718622f7_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "PublicDomainPictures",
+    "artist": "Alexas_Fotos",
     "attribution_required": "false",
-    "search_query": "criminal investigation evidence public employee dismissal employment termination",
-    "image_id": "20569"
-  }
+    "search_query": "legal investigation record office paperwork documents government office personnel file",
+    "image_id": "1149300"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "The image is a complete failure to follow the visual brief.",
+    "Inappropriate subject (caricature) for professional legal content.",
+    "Prominent generated text 'I LOVE TAX' which is not relevant to the prompt.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "28380987ba9398676f8d0cbc7d90dead5335a4659584b97263d6e3d08fcf24a8"
 }
