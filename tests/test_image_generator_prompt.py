@@ -657,3 +657,74 @@ def test_openverse_selection_fails_closed_when_every_candidate_is_duplicate(tmp_
             [(100, duplicate_path, {"title": "duplicate"})],
             known,
         )
+
+
+
+def test_pixabay_skips_previously_published_exact_image_and_uses_next_match(monkeypatch, tmp_path):
+    import hashlib
+    import json
+
+    monkeypatch.setenv("PIXABAY_API_KEY", "test-key")
+    duplicate_bytes = _valid_image_bytes()
+    unique_buffer = BytesIO()
+    Image.new("RGB", (1024, 1024), "black").save(unique_buffer, format="PNG")
+    unique_bytes = unique_buffer.getvalue()
+    known_hashes = {hashlib.sha256(duplicate_bytes).hexdigest()}
+    calls = []
+
+    class SearchResponse(FakeResponse):
+        def json(self):
+            return {
+                "hits": [
+                    {
+                        "id": 1,
+                        "tags": "water treatment plant municipal tanks",
+                        "largeImageURL": "https://example.test/duplicate.jpg",
+                        "pageURL": "https://pixabay.com/photos/duplicate",
+                        "user": "First Artist",
+                    },
+                    {
+                        "id": 2,
+                        "tags": "water treatment plant municipal filtration",
+                        "largeImageURL": "https://example.test/unique.jpg",
+                        "pageURL": "https://pixabay.com/photos/unique",
+                        "user": "Second Artist",
+                    },
+                ]
+            }
+
+    class ImageResponse(FakeResponse):
+        headers = {"content-type": "image/jpeg"}
+
+        def __init__(self, content):
+            self.content = content
+
+    def fake_get(url, **kwargs):
+        calls.append(url)
+        if url == "https://pixabay.com/api/":
+            return SearchResponse()
+        if url.endswith("/duplicate.jpg"):
+            return ImageResponse(duplicate_bytes)
+        if url.endswith("/unique.jpg"):
+            return ImageResponse(unique_bytes)
+        raise AssertionError(f"Unexpected Pixabay URL: {url}")
+
+    monkeypatch.setattr(image_generator.requests, "get", fake_get)
+    monkeypatch.setattr(image_generator, "brand_published_image", lambda path: path)
+
+    output = tmp_path / "pixabay-unique.jpg"
+    image_generator.create_legal_image(
+        topic="المرفق العام الاقتصادي",
+        image_brief="A modern municipal water treatment plant with filtration tanks.",
+        visual_description="A modern municipal water treatment plant with filtration tanks.",
+        post_context="The post explains municipal water treatment facilities.",
+        output_path=str(output),
+        aspect_ratio="9:16",
+        provider="pixabay",
+        known_image_hashes=known_hashes,
+    )
+
+    provenance = json.loads((tmp_path / "pixabay-unique.jpg.provenance.json").read_text(encoding="utf-8"))
+    assert provenance["source_metadata"]["image_id"] == "2"
+    assert "https://example.test/duplicate.jpg" in calls
+    assert "https://example.test/unique.jpg" in calls
