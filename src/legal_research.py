@@ -594,8 +594,8 @@ def research_legal_topic(topic, existing=""):
         f'site:aca.gov.eg "{topic}"',
         f'site:gov.eg "{topic}" قانون OR قرار OR لائحة',
         f'site:elpai.idsc.gov.eg "{topic}" تشريع',
-        f'site:moj.gov.eg "{topic}" قانون',
         f'site:alamiria.com "{topic}" قرار وزارة OR الوقائع المصرية',
+        f'site:moj.gov.eg "{topic}" قانون',
         f'site:manshurat.org "{topic}" قانون مصر',
         f'"{topic}" شرح قانوني مصر',
         f'"{topic}" فيسبوك مصر',
@@ -831,15 +831,13 @@ def research_legal_topic(topic, existing=""):
     # fetched up to 24 candidate URLs; this caused the scheduled pipeline to hit
     # its job timeout without reaching publication. Legal-source verification
     # prioritizes courts, legislation and official Egyptian government sources.
-    preferred_queries = queries[:10] + queries[25:27]
+    preferred_queries = queries[:9] + queries[25:27]
     if any(term in normalized_topic for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
         preferred_queries = queries[:7] + [
             'site:escc.gov.eg/assets/docs/law-175-2018.pdf "حرمة الحياة الخاصة"',
             'site:register.cc.gov.eg "انتهاك حرمة الحياة الخاصة"',
-            'site:register.cc.gov.eg "المادة 25" "القانون 175"',
             'site:fra.gov.eg "حرمة الحياة الخاصة" "قانون 175 لسنة 2018"',
             'site:cc.gov.eg "309 مكرر" "حرمة الحياة الخاصة"',
-            '"انتهاك حرمة الحياة الخاصة" "القانون رقم 175 لسنة 2018" مصر',
         ]
     elif "انتحال" in normalized_topic:
         preferred_queries = queries[:8] + [
@@ -853,7 +851,7 @@ def research_legal_topic(topic, existing=""):
             'site:caoa.gov.eg "قانون الخدمة المدنية" التعيين',
             'site:mof.gov.eg "قانون الخدمة المدنية" 81 2016',
         ]
-    preferred_queries.extend([f'site:gov.eg "{topic}"', f'"{topic}" قرار إداري لائحة'])
+    preferred_queries.append(f'site:gov.eg "{topic}" OR "{topic}" قرار إداري لائحة')
     queries = list(dict.fromkeys(preferred_queries))[:12]
     for query in queries:
         found = _search(query)
