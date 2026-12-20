@@ -821,11 +821,26 @@ def research_legal_topic(topic, existing=""):
     # prioritizes courts, legislation and official Egyptian government sources.
     preferred_queries = queries[:9] + queries[24:27]
     if any(term in normalized_topic for term in ("الحياة الخاصة", "انتهاك حرمة", "خصوصية")):
-        preferred_queries.extend(queries[27:33])
+        preferred_queries = queries[:6] + [
+            'site:escc.gov.eg/assets/docs/law-175-2018.pdf "حرمة الحياة الخاصة"',
+            'site:register.cc.gov.eg "انتهاك حرمة الحياة الخاصة"',
+            'site:register.cc.gov.eg "المادة 25" "القانون 175"',
+            'site:fra.gov.eg "حرمة الحياة الخاصة" "قانون 175 لسنة 2018"',
+            'site:cc.gov.eg "309 مكرر" "حرمة الحياة الخاصة"',
+            '"انتهاك حرمة الحياة الخاصة" "القانون رقم 175 لسنة 2018" مصر',
+        ]
     elif "انتحال" in normalized_topic:
-        preferred_queries.extend(queries[33:36])
+        preferred_queries = queries[:7] + [
+            'site:aca.gov.eg "انتحال صفة" موظف عام',
+            'site:cc.gov.eg "انتحال صفة كاذبة"',
+            'site:sccourt.gov.eg "انتحال صفة" قانون العقوبات',
+        ]
     elif any(term in normalized_topic for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
-        preferred_queries.extend(queries[36:39])
+        preferred_queries = queries[:7] + [
+            'site:nosi.gov.eg "قانون الخدمة المدنية" 81 2016',
+            'site:caoa.gov.eg "قانون الخدمة المدنية" التعيين',
+            'site:mof.gov.eg "قانون الخدمة المدنية" 81 2016',
+        ]
     preferred_queries.extend([f'site:gov.eg "{topic}"', f'"{topic}" قرار إداري لائحة'])
     queries = list(dict.fromkeys(preferred_queries))[:12]
     for query in queries:
