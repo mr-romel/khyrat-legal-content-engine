@@ -24,9 +24,9 @@ No clustered post was deleted, moved to Draft, or rewritten by this audit. The e
 A read-only export and semantic review covered all 524 live Blogger posts, including the 266 posts outside the earlier similarity clusters.
 
 - `full_live_corpus.json`: all 524 live posts and their content/metadata.
-- `full_semantic_intent_map.json`: 37 candidate families covering 478 posts, plus 46 singleton posts for separate review.
-- `full_semantic_merged_drafts.json`: 29 merged editorial working drafts covering 453 posts.
-- `full_semantic_redirect_candidates.csv`: 424 provisional old-URL to canonical-URL candidates. Not applied.
+- `full_semantic_intent_map.json`: 38 candidate families covering 477 posts, plus 47 singleton posts for separate review.
+- `full_semantic_merged_drafts.json`: 32 merged editorial working drafts covering 463 posts.
+- `full_semantic_redirect_candidates.csv`: 431 provisional old-URL to canonical-URL candidates. Not applied.
 - `semantic_canonical_index_status.csv`: Search Console URL-inspection status for the 29 provisional canonical candidates.
 - `SEMANTIC_CONSOLIDATION_STATUS.md`: current execution state and safe migration order.
 
