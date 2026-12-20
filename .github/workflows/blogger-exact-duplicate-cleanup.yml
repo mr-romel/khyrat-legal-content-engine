@@ -6,23 +6,27 @@ on:
     branches: [main]
     paths:
       - ".github/BLOGGER_DEDUPLICATE_RUN_NOW.md"
+      - "scripts/deduplicate_blogger_articles.py"
+      - ".github/workflows/blogger-exact-duplicate-cleanup.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: blogger-exact-duplicate-cleanup-v1
+  # Serialize all Blogger writes with the publisher and review workflows.
+  group: blogger-publication-v3
   cancel-in-progress: false
 
 jobs:
   exact-duplicate-cleanup:
-    if: ${{ false }} # Disabled: exact duplicates must be merged into the canonical article, never drafted automatically.
+    name: Back up and draft exact-content duplicates only
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     env:
       BLOGGER_URL: ${{ secrets.BLOGGER_URL || 'https://askmahmoudkhyrat.blogspot.com/' }}
-      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID || '4778471220497253678' }}
       BLOGGER_OAUTH_JSON: ${{ secrets.BLOGGER_OAUTH_JSON }}
+      BLOGGER_DEDUPE_BACKUP_DIR: artifacts/blogger-exact-duplicate-backups
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,7 +37,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-worker.txt
-      - name: Compile duplicate cleanup worker
-        run: python -m compileall -q src scripts/deduplicate_blogger_articles.py
-      - name: Archive cleanup intentionally disabled pending content merge and redirect plan
-        run: echo 'No Blogger posts changed. Reviewed canonical merge is required.'
+      - name: Validate and consolidate exact duplicate bodies
+        run: |
+          python -m compileall -q src scripts/deduplicate_blogger_articles.py
+          PYTHONPATH=src python scripts/deduplicate_blogger_articles.py
+      - name: Upload complete backups and deduplication report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blogger-exact-duplicate-backups
+          path: artifacts/blogger-exact-duplicate-backups/
+          if-no-files-found: warn
+          retention-days: 90
