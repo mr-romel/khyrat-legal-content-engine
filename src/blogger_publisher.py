@@ -173,8 +173,38 @@ def _persist_refreshed_blogger_credentials(credentials: Credentials) -> None:
 def _credentials() -> Credentials:
     raw = os.getenv("BLOGGER_OAUTH_JSON", "").strip()
     if not raw: raise BloggerPublishError("BLOGGER_OAUTH_JSON is missing.")
-    try: info = json.loads(raw)
-    except json.JSONDecodeError as exc: raise BloggerPublishError("BLOGGER_OAUTH_JSON is not valid JSON.") from exc
+    # Accept the common GitHub-secret representations without ever logging
+    # the secret: raw JSON, a JSON-quoted string, or base64-encoded JSON.
+    info = None
+    candidates = [raw]
+    if raw.startswith('"') and raw.endswith('"'):
+        try:
+            unwrapped = json.loads(raw)
+            if isinstance(unwrapped, str):
+                candidates.insert(0, unwrapped.strip())
+        except json.JSONDecodeError:
+            pass
+    try:
+        decoded = base64.b64decode(raw, validate=True).decode("utf-8").strip()
+        if decoded:
+            candidates.append(decoded)
+    except Exception:
+        pass
+    for candidate in candidates:
+        try:
+            parsed = json.loads(candidate)
+            if isinstance(parsed, str):
+                parsed = json.loads(parsed)
+            if isinstance(parsed, dict):
+                info = parsed
+                break
+        except (json.JSONDecodeError, TypeError):
+            continue
+    if info is None:
+        raise BloggerPublishError(
+            "BLOGGER_OAUTH_JSON must contain authorized-user OAuth JSON, either raw, "
+            "JSON-quoted, or base64-encoded. Secret value was not logged."
+        )
     try: c = Credentials.from_authorized_user_info(info, scopes=[BLOGGER_SCOPE])
     except Exception as exc: raise BloggerPublishError(f"Invalid Blogger OAuth credentials: {exc}") from exc
     if c.expired and c.refresh_token:
