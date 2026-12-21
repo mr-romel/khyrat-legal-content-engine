@@ -177,6 +177,13 @@ def _credentials() -> Credentials:
     # the secret: raw JSON, a JSON-quoted string, or base64-encoded JSON.
     info = None
     candidates = [raw]
+    # Some secret-entry paths preserve a leading shell escape or escaped JSON.
+    stripped_escapes = raw.lstrip("\\\\").lstrip("\\ufeff").strip()
+    if stripped_escapes and stripped_escapes != raw:
+        candidates.append(stripped_escapes)
+    unescaped_json = raw.replace('\\\\"', '"').replace("\\\\n", "\\n").strip()
+    if unescaped_json and unescaped_json != raw:
+        candidates.append(unescaped_json)
     if raw.startswith('"') and raw.endswith('"'):
         try:
             unwrapped = json.loads(raw)
