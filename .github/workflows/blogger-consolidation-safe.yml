@@ -1,0 +1,50 @@
+name: Blogger Consolidation Safe Dry Run
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/BLOGGER_CONSOLIDATION_RUN_NOW.md"
+      - "src/blogger_consolidation_plan.py"
+      - ".github/workflows/blogger-consolidation-safe.yml"
+  schedule:
+    - cron: "15 3 * * 2"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger-consolidation-safe-dry-run
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLOGGER_OAUTH_JSON: \${{ secrets.BLOGGER_OAUTH_JSON }}
+      BLOGGER_URL: \${{ secrets.BLOGGER_URL || 'https://askmahmoudkhyrat.blogspot.com/' }}
+      BLOGGER_BLOG_ID: \${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --retries 5 --timeout 60 --upgrade pip
+          python -m pip install --disable-pip-version-check --prefer-binary --retries 5 --timeout 60 -r requirements.txt
+      - name: Build read-only consolidation plan and full backups
+        run: PYTHONPATH=src python src/blogger_consolidation_plan.py
+      - name: Upload consolidation plan and backups
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: blogger-consolidation-safe-dry-run
+          path: artifacts/blogger-consolidation/
+          if-no-files-found: error
+          retention-days: 90
