@@ -2,37 +2,35 @@
   "topic": "بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet government office bathed in soft natural light from a side window. At a wooden desk sits an open personnel file with a thick red‑tab folder; the opened file reveals a printed page with a bold heading, and beside it a blank white sheet where the heading line is left empty, indicating a missing investigation report. A hand holding a red ball‑point pen hovers over the printed page, as if about to sign or annotate. A steaming coffee mug rests on the right edge of the desk, and a wall clock shows mid‑afternoon. The camera is positioned at eye level, slightly angled toward the desk, using a shallow depth of field that keeps the open file and the empty sheet sharply in focus while the background blurs, emphasi\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: قرار إنهاء خدمة الموظف العام ليس مجرد ورقة إدارية، بل هو إجراء قانوني دقيق يخضع لرقابة قضائية صارمة، وأي خلل في أركانه قد يؤدي إلى بطلانه بالكامل. في الواقع العملي، يق\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 6d30d848d018",
-  "prompt_sha256": "8c2babd2de0ec6f3848bad91750a3a7117aa37e1afd57a29268bd9f84b1700ab",
-  "image_sha256": "01b0d76203c33df98e9e764085182625da75b20b6f23535619f6d245127c18c8",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot of a civil servant sitting at a modest wooden desk in a plain government office. The employee, dressed in a simple button‑down shirt, holds a thick white envelope labeled “Termination Notice” in his left hand while his right hand points to a printed performance‑evaluation sheet that bears a large red “REJECTED” stamp. Next to the papers lies an open file folder titled “Performance Report” with a visible red stamp reading “Not Approved by Authority.” A small desk lamp casts soft warm light from the right, and muted daylight filters through a frosted window on the left, creating gentle shadows across the desk. The background shows an unadorned wall with a generic bulletin board holding a calendar, emph\nLEGAL TOPIC: بطلان قرار إنهاء خدمة الموظف العام: 3 ثغرات قانونية\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respectf\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: c8b1adbc951d",
+  "prompt_sha256": "b09cc9b30f98a4eedf91ec86cdcc0a1e2f6b11655177ddbac3e4923177b1a350",
+  "image_sha256": "72362c8bb0f0e489332ef6945415cb68f4df7a995dc34767743f1022ddaa3d55",
   "image_path": "generated/LEGACY-1103278469805996846.jpg",
-  "visual_description": "A quiet government office bathed in soft natural light from a side window. At a wooden desk sits an open personnel file with a thick red‑tab folder; the opened file reveals a printed page with a bold heading, and beside it a blank white sheet where the heading line is left empty, indicating a missing investigation report. A hand holding a red ball‑point pen hovers over the printed page, as if about to sign or annotate. A steaming coffee mug rests on the right edge of the desk, and a wall clock shows mid‑afternoon. The camera is positioned at eye level, slightly angled toward the desk, using a shallow depth of field that keeps the open file and the empty sheet sharply in focus while the background blurs, emphasizing the absence of the crucial investigative document. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Pollinations image request failed: HTTP 402 - {\"success\":false,\"error\":{\"message\":\"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"INSUFFICIENT_BALANCE\",\"timestamp\":\"2026-12-18T05:01:41.568Z\",\"fixUrl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402} PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A mid‑shot of a civil servant sitting at a modest wooden desk in a plain government office. The employee, dressed in a simple button‑down shirt, holds a thick white envelope labeled “Termination Notice” in his left hand while his right hand points to a printed performance‑evaluation sheet that bears a large red “REJECTED” stamp. Next to the papers lies an open file folder titled “Performance Report” with a visible red stamp reading “Not Approved by Authority.” A small desk lamp casts soft warm light from the right, and muted daylight filters through a frosted window on the left, creating gentle shadows across the desk. The background shows an unadorned wall with a generic bulletin board holding a calendar, emphasizing an everyday bureaucratic setting. The camera is positioned at eye level, slightly angled to capture both the employee’s concerned expression and the highlighted documents on the desk. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Pollinations image request failed: HTTP 402 - {\"success\":false,\"error\":{\"message\":\"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"INSUFFICIENT_BALANCE\",\"timestamp\":\"2026-12-18T02:20:02.621Z\",\"fixUrl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402} PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "woman, office, worker, yawn, tired, fatigue, exhausted, stress, overwork, paperwork, folder, document, file, burden, busy, glasses, standing, white-background, job, workload",
-    "source_page": "https://pixabay.com/photos/business-career-depressed-employee-19156/",
-    "source_url": "https://pixabay.com/get/gc7d95f3219d76bb4502987e4d92e9b0898a8619fb152a56e67d29133c16326bf9b58e57135b02cf0e54cb6b93779f842_1280.jpg",
+    "title": "president, ronald-reagan, usa, american-flag, portrait, man, suit, tie, formal, smile, politician, leader, statesman, government, official, headshot, patriotic, white-pocket-square, dark-background, office",
+    "source_page": "https://pixabay.com/photos/president-usa-ronald-reagan-67550/",
+    "source_url": "https://pixabay.com/get/g93b180f4acb297e6fed3f6decd2500d296a1eddfac3f7f0c4dfb0ff5b9add70d215f48962cd816c1c6690d0253f87b95_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "PublicDomainPictures",
+    "artist": "WikiImages",
     "attribution_required": "false",
-    "search_query": "legal investigation record office paperwork documents government office personnel file",
-    "image_id": "19156"
+    "search_query": "government office personnel file employment records official letter بطلان قرار انهاء خدمة",
+    "image_id": "67550"
   },
   "qa_model": "gemini-3.1-flash-lite",
   "qa_overall_score": 1,
   "qa_relevance_score": 1,
   "qa_issues": [
-    "The generated image is a total departure from the visual brief.",
-    "The scene does not communicate the legal topic.",
-    "Missing all specified props and the office setting.",
+    "Subject mismatch",
+    "Failure to follow visual brief",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "01b0d76203c33df98e9e764085182625da75b20b6f23535619f6d245127c18c8"
+  "qa_checked_image_sha256": "72362c8bb0f0e489332ef6945415cb68f4df7a995dc34767743f1022ddaa3d55"
 }

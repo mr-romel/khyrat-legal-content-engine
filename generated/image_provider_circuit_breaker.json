@@ -11,9 +11,9 @@
       "reason": "429 resource_exhausted. {'error': {'code': 429, 'message': 'you exceeded your current quota, please check your plan and billing details. for more information on this error, head to: https://aistudio.google.com/docs/rate-limits. to monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content input tokens per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\nplease retry in 8h58m17.227015389s.', 'stat"
     },
     "pollinations": {
-      "blocked_through": "2026-12-20",
-      "blocked_at": "2026-12-20T00:02:00+02:00",
-      "reason": "HTTP 402: {\"success\":false,\"error\":{\"message\":\"this request needs $0.0020 available. one balance must cover it. complete a quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"insufficient_balance\",\"timestamp\":\"2026-12-19t22:02:00.749z\",\"fixurl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402}"
+      "blocked_through": "2026-12-21",
+      "blocked_at": "2026-12-21T09:01:58+02:00",
+      "reason": "HTTP 402: {\"success\":false,\"error\":{\"message\":\"this request needs $0.0020 available. one balance must cover it. complete a quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"insufficient_balance\",\"timestamp\":\"2026-12-21t07:01:58.387z\",\"fixurl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402}"
     }
   },
   "version": 1
