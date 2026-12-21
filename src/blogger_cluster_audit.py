@@ -90,8 +90,8 @@ def article_record(item: dict[str, Any]) -> dict[str, Any]:
         "text": text,
         "title_tokens": tokens(title),
         "body_tokens": tokens(text[:5000]),
-        "canonical_present_in_content": bool(re.search(r"""<link\\b[^>]*\\brel\\s*=\\s*(['"])canonical\\1""", content, re.I)),
-        "meta_description_present_in_content": bool(re.search(r"""<meta\\b[^>]*\\bname\\s*=\\s*(['"])description\\1""", content, re.I)),
+        "canonical_present_in_content": bool(re.search(r"""<link\b[^>]*\brel\s*=\s*(['"])canonical\1""", content, re.I)),
+        "meta_description_present_in_content": bool(re.search(r"""<meta\b[^>]*\bname\s*=\s*(['"])description\1""", content, re.I)),
         "h1_count": len(re.findall(r"<h1\b", content, re.I)),
         "h2_count": len(re.findall(r"<h2\b", content, re.I)),
     }
