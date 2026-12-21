@@ -117,7 +117,7 @@ def choose_candidate_primary(records: list[dict[str, Any]]) -> dict[str, Any]:
     ))
 
 
-def build_report(items: list[dict[str, Any]]) -> dict[str, Any]:
+def build_report(items: list[dict[str, Any]], blog_url: str = DEFAULT_BLOG_URL) -> dict[str, Any]:
     records = [article_record(x) for x in items if _clean(x.get("id")) and _clean(x.get("title"))]
     parent = list(range(len(records)))
 
@@ -217,7 +217,7 @@ def main() -> int:
     svc = service()
     bid = blog_id(svc, blog_url)
     items = _list_blogger_posts(svc, bid)
-    report = build_report(items)
+    report = build_report(items, blog_url=blog_url)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     with (OUT / "clusters.csv").open("w", newline="", encoding="utf-8-sig") as f:
