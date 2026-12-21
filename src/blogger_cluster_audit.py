@@ -3,8 +3,8 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
 import re
-import sys
 import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -27,11 +27,11 @@ STOP = {
 
 def normalize(value: str) -> str:
     text = html.unescape(str(value or "")).casefold()
-    text = re.sub(r"<(script|style)\\b[^>]*>.*?</\\1>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", text, flags=re.I | re.S)
     text = re.sub(r"<[^>]+>", " ", text)
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"[إأآٱ]", "ا", text).replace("ى", "ي").replace("ة", "ه")
-    text = re.sub(r"[^\\w\\u0600-\\u06ff ]+", " ", text)
+    text = re.sub(r"[^\w\u0600-\u06ff ]+", " ", text)
     return " ".join(text.split())
 
 
@@ -90,10 +90,10 @@ def article_record(item: dict[str, Any]) -> dict[str, Any]:
         "text": text,
         "title_tokens": tokens(title),
         "body_tokens": tokens(text[:5000]),
-        "canonical_present": bool(re.search(r'<link[^>]+rel=["\\\']canonical["\\\']', content, re.I)),
-        "meta_description_present": bool(re.search(r'<meta[^>]+name=["\\\']description["\\\']', content, re.I)),
-        "h1_count": len(re.findall(r"<h1\\b", content, re.I)),
-        "h2_count": len(re.findall(r"<h2\\b", content, re.I)),
+        "canonical_present": bool(re.search(r'<link[^>]+rel=["\\']canonical["\\']', content, re.I)),
+        "meta_description_present": bool(re.search(r'<meta[^>]+name=["\\']description["\\']', content, re.I)),
+        "h1_count": len(re.findall(r"<h1\b", content, re.I)),
+        "h2_count": len(re.findall(r"<h2\b", content, re.I)),
     }
 
 
@@ -192,7 +192,7 @@ def build_report(items: list[dict[str, Any]]) -> dict[str, Any]:
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "blog_url": DEFAULT_BLOG_URL,
+        "blog_url": blog_url,
         "articles_scanned": len(records),
         "exact_duplicate_groups": exact_groups,
         "near_duplicate_clusters": clusters,
@@ -213,8 +213,9 @@ def build_report(items: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def main() -> int:
+    blog_url = os.getenv("BLOGGER_URL", DEFAULT_BLOG_URL).strip() or DEFAULT_BLOG_URL
     svc = service()
-    bid = blog_id(svc, DEFAULT_BLOG_URL)
+    bid = blog_id(svc, blog_url)
     items = _list_blogger_posts(svc, bid)
     report = build_report(items)
     OUT.mkdir(parents=True, exist_ok=True)
