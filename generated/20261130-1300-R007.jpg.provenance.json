@@ -1,0 +1,24 @@
+{
+  "topic": "تمييز العقد الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: Eye‑level view of a modern office desk bathed in soft natural light from a nearby window. A hand rests on an open contract sheet; a red official seal is visible in the upper left corner of the paper. Beside the contract lie a government‑issued identification card and a business‑card‑style credential of the other contracting party, both clearly showing a photo and a chip‑like emblem. A pen is laid across a separate sheet that displays a short checklist with three ticked boxes, suggesting the reviewer is confirming key warning signs. A sleek laptop sits to the right, its screen showing a spreadsheet with rows of document names, hinting at a broader file review. The composition centers on the contract and the ID, \nLEGAL TOPIC: تمييز العقد الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natura\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: b7804853dd77",
+  "prompt_sha256": "d9558a0901ac89c2dac641fcc9aee37eb2f6a9e3a604d97c3cd56c21239ad0b8",
+  "image_sha256": "0e83d1f596d69b10bdeb72784c308f18de3e364de09c1bfee8c0a6b9656c8f2c",
+  "image_path": "generated/20261130-1300-R007.jpg",
+  "visual_description": "Eye‑level view of a modern office desk bathed in soft natural light from a nearby window. A hand rests on an open contract sheet; a red official seal is visible in the upper left corner of the paper. Beside the contract lie a government‑issued identification card and a business‑card‑style credential of the other contracting party, both clearly showing a photo and a chip‑like emblem. A pen is laid across a separate sheet that displays a short checklist with three ticked boxes, suggesting the reviewer is confirming key warning signs. A sleek laptop sits to the right, its screen showing a spreadsheet with rows of document names, hinting at a broader file review. The composition centers on the contract and the ID, highlighting the act of verifying the parties’ legal status before proceeding. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Wikimedia Commons returned no scene matches for: contract agreement signed documents تمييز العقد الاداري زاوية جديدة علامات PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {},
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 10,
+  "qa_relevance_score": 10,
+  "qa_issues": [
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "0e83d1f596d69b10bdeb72784c308f18de3e364de09c1bfee8c0a6b9656c8f2c"
+}
