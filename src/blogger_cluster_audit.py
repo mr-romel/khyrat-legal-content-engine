@@ -90,8 +90,8 @@ def article_record(item: dict[str, Any]) -> dict[str, Any]:
         "text": text,
         "title_tokens": tokens(title),
         "body_tokens": tokens(text[:5000]),
-        "canonical_present": bool(re.search(r'<link[^>]+rel=["\\']canonical["\\']', content, re.I)),
-        "meta_description_present": bool(re.search(r'<meta[^>]+name=["\\']description["\\']', content, re.I)),
+        "canonical_present_in_content": bool(re.search(r"""<link\\b[^>]*\\brel\\s*=\\s*(['"])canonical\\1""", content, re.I)),
+        "meta_description_present_in_content": bool(re.search(r"""<meta\\b[^>]*\\bname\\s*=\\s*(['"])description\\1""", content, re.I)),
         "h1_count": len(re.findall(r"<h1\b", content, re.I)),
         "h2_count": len(re.findall(r"<h2\b", content, re.I)),
     }
@@ -167,8 +167,8 @@ def build_report(items: list[dict[str, Any]], blog_url: str = DEFAULT_BLOG_URL) 
                 "id": x["id"], "title": x["title"], "url": x["url"],
                 "status": x["status"], "published": x["published"],
                 "labels": x["labels"], "content_chars": x["content_chars"],
-                "canonical_present_in_content": x["canonical_present"],
-                "meta_description_present_in_content": x["meta_description_present"],
+                "canonical_present_in_content": x["canonical_present_in_content"],
+                "meta_description_present_in_content": x["meta_description_present_in_content"],
                 "h1_count": x["h1_count"], "h2_count": x["h2_count"],
             } for x in sorted(members, key=lambda x: (x["published"], x["title"]))],
         })
