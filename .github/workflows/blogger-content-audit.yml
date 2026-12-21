@@ -1,0 +1,42 @@
+name: Blogger Content Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger-content-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLOGGER_OAUTH_JSON: ${{ secrets.BLOGGER_OAUTH_JSON }}
+      BLOGGER_URL: ${{ secrets.BLOGGER_URL || 'https://askmahmoudkhyrat.blogspot.com/' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run read-only Blogger audit
+        run: PYTHONPATH=src python src/blogger_cluster_audit.py
+      - name: Upload audit report
+        uses: actions/upload-artifact@v6
+        with:
+          name: blogger-content-audit
+          path: artifacts/blogger-content-audit/
+          if-no-files-found: error
+          retention-days: 30

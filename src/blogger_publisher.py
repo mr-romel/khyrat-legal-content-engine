@@ -527,8 +527,8 @@ def _canonical_blog_content(value: str) -> str:
     return text
 
 
-def cleanup_duplicate_blogger_posts(svc, bid: str) -> int:
-    """Delete exact duplicate automation posts, keeping the newest copy."""
+def _list_blogger_posts(svc, bid: str) -> list[dict]:
+    """Read all Blogger posts without mutating published content."""
     all_items = []
     token = None
     while True:
@@ -539,40 +539,44 @@ def cleanup_duplicate_blogger_posts(svc, bid: str) -> int:
         all_items.extend(data.get("items", []) or [])
         token = data.get("nextPageToken")
         if not token:
-            break
+            return all_items
+
+
+def cleanup_duplicate_blogger_posts(svc, bid: str) -> int:
+    """Audit exact duplicate posts; never delete or alter a live URL automatically."""
     groups = {}
-    for item in all_items:
+    for item in _list_blogger_posts(svc, bid):
         title = _canonical_blog_content(item.get("title", ""))
         body = _canonical_blog_content(item.get("content", ""))
         if not title and not body:
             continue
-        key = hashlib.sha256((title + "\n" + body).encode("utf-8")).hexdigest()
+        key = hashlib.sha256((title + "\\n" + body).encode("utf-8")).hexdigest()
         groups.setdefault(key, []).append(item)
-    deleted = 0
-    for items in groups.values():
-        if len(items) < 2:
+    duplicate_count = sum(max(0, len(items) - 1) for items in groups.values())
+    print(
+        "Blogger duplicate audit: "
+        f"{duplicate_count} exact duplicate candidate(s); no posts deleted or URLs changed."
+    )
+    return duplicate_count
+
+
+def _find_existing_exact_post(svc, bid: str, title: str, content: str) -> dict | None:
+    """Reuse an already-live exact article after an uncertain publish/retry."""
+    target_title = _canonical_blog_content(title)
+    target_body = _canonical_blog_content(content)
+    if not target_title or not target_body:
+        return None
+    for item in _list_blogger_posts(svc, bid):
+        if str(item.get("status", "")).upper() != "LIVE":
             continue
-        items.sort(key=lambda x: str(x.get("published", "")), reverse=True)
-        keep = items[0]
-        for duplicate in items[1:]:
-            pid = _clean(duplicate.get("id"))
-            if not pid or pid == _clean(keep.get("id")):
-                continue
-            try:
-                svc.posts().delete(blogId=bid, postId=pid).execute()
-                deleted += 1
-                print(f"Blogger duplicate cleanup: deleted post {pid}; kept {_clean(keep.get("id"))}")
-            except Exception as exc:
-                print(f"Blogger duplicate cleanup: could not delete {pid}: {exc}")
-    if deleted:
-        print(f"Blogger duplicate cleanup removed {deleted} exact duplicate post(s).")
-    else:
-        print("Blogger duplicate cleanup: no exact duplicate posts found.")
-    return deleted
+        if _canonical_blog_content(item.get("title", "")) != target_title:
+            continue
+        if _canonical_blog_content(item.get("content", "")) == target_body:
+            return item
+    return None
 
 def publish_article(*,topic:str,post:str,image_url:str="",image_path:str="",legal_sources:str="",labels:list[str]|None=None,output_dir:str="generated/blogger") -> dict[str,str]:
     svc=service(); bid=blog_id(svc,os.getenv("BLOGGER_URL",DEFAULT_BLOG_URL).strip())
-    cleanup_duplicate_blogger_posts(svc, bid)
     if image_path:
         image_url = upload_blogger_image(image_path)
         print(f"Blogger image uploaded to native storage: {image_url}")
@@ -601,6 +605,26 @@ def publish_article(*,topic:str,post:str,image_url:str="",image_path:str="",lega
     keyword_labels = [str(x).strip() for x in (article.get("keywords", []) if isinstance(article.get("keywords"), list) else []) if str(x).strip()]
     labs=normalize_blogger_labels([*(labels or []),*keyword_labels,"قانون مصر"])
     body=build_blogger_post_payload(title, content, labs)
+
+    # Blogger insert is not an idempotent API. Before retrying a potentially
+    # successful earlier request, reuse the exact already-live article instead
+    # of creating a second public URL.
+    existing = _find_existing_exact_post(svc, bid, title, content)
+    if existing:
+        existing_id = _clean(existing.get("id"))
+        existing_url = _clean(existing.get("url"))
+        if existing_id and existing_url:
+            print(f"Blogger idempotency: exact LIVE article already exists; reusing {existing_url}")
+            return {
+                "blog_id": bid,
+                "post_id": existing_id,
+                "post_url": existing_url,
+                "title": title,
+                "search_query": search_query,
+                "search_candidates": json.dumps(candidates, ensure_ascii=False),
+                "meta_description": str(article.get("meta_description", "")).strip()[:180],
+            }
+
     # Blogger API v3 publishes by default when isDraft is omitted.
     try:
         result = svc.posts().insert(blogId=bid, body=body).execute()
