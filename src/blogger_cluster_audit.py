@@ -185,8 +185,8 @@ def build_report(items: list[dict[str, Any]], blog_url: str = DEFAULT_BLOG_URL) 
     seo = [{
         "id": x["id"], "title": x["title"], "url": x["url"], "status": x["status"],
         "content_chars": x["content_chars"], "labels": x["labels"],
-        "canonical_present_in_content": x["canonical_present"],
-        "meta_description_present_in_content": x["meta_description_present"],
+        "canonical_present_in_content": x["canonical_present_in_content"],
+        "meta_description_present_in_content": x["meta_description_present_in_content"],
         "h1_count": x["h1_count"], "h2_count": x["h2_count"],
     } for x in records]
 
