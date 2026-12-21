@@ -2,6 +2,11 @@ name: Blogger Content Audit
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/blogger_cluster_audit.py"
+      - ".github/workflows/blogger-content-audit.yml"
   schedule:
     - cron: "30 2 * * 1"
 
