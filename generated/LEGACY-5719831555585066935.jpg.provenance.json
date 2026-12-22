@@ -2,35 +2,36 @@
   "topic": "بطلان محضر الاستجواب في القانون المصري: 4 ضوابط إجرائية لحماية المتهم",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A top‑down flat‑lay of a simple wooden desk. In the center lies an open notebook with neatly typed lines, representing an interrogation transcript. To the left of the notebook is a classic analog wall clock with only the hour and minute hands visible, no numerals. To the right, a blank calendar page with a single square lightly shaded to indicate the date, but without any printed numbers or text. In front of the notebook rests a smartphone displaying a generic incoming‑call silhouette (a simple green circle with a white phone‑icon), no readable information. Soft natural daylight streams from a nearby window, casting gentle, even illumination across the items and creating subtle shadows that give depth. The comp\nLEGAL TOPIC: بطلان محضر الاستجواب في القانون المصري: 4 ضوابط إجرائية لحماية المتهم\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 7e7caaadc66f",
-  "prompt_sha256": "83cd7f0e99be8420a3ab48adc6c29c32c60af5be4f4572bfbf6a338e9c16dfd5",
-  "image_sha256": "35071e67f8952c36b684d4c3d09c63ed3a3664b7ef1fbc6a197b82218f1aa80b",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest, well‑lit interrogation room with pale gray walls. At a simple wooden table sit three people: a middle‑aged man in casual clothing, his hands resting on the table as he signs a paper; directly across from him, a lawyer in a dark blazer and tie watches attentively, one hand poised over a legal pad; standing beside the table, a uniformed police officer in a navy shirt holds an open notebook. Behind the participants, a small analog wall clock shows the exact time, and a narrow window lets in soft daylight that creates gentle shadows across the scene. The camera is positioned at eye level, slightly off‑center to capture the three figures, the clock, and the open document on the table, with the lighting bal\nLEGAL TOPIC: بطلان محضر الاستجواب في القانون المصري: 4 ضوابط إجرائية لحماية المتهم\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with n\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 05f46bf91109",
+  "prompt_sha256": "971e7eca5247028c184847bc88231f8292cf40fc121e3efa173921c76da4c61e",
+  "image_sha256": "dbdba1ede5e5f337660c19ccec9f6df62c4e78ccd8106dc6106b18a93a824e07",
   "image_path": "generated/LEGACY-5719831555585066935.jpg",
-  "visual_description": "A top‑down flat‑lay of a simple wooden desk. In the center lies an open notebook with neatly typed lines, representing an interrogation transcript. To the left of the notebook is a classic analog wall clock with only the hour and minute hands visible, no numerals. To the right, a blank calendar page with a single square lightly shaded to indicate the date, but without any printed numbers or text. In front of the notebook rests a smartphone displaying a generic incoming‑call silhouette (a simple green circle with a white phone‑icon), no readable information. Soft natural daylight streams from a nearby window, casting gentle, even illumination across the items and creating subtle shadows that give depth. The composition is clean and focused, emphasizing the transcript, the precise time, the documented date, and the presence of a counsel‑contact cue. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A modest, well‑lit interrogation room with pale gray walls. At a simple wooden table sit three people: a middle‑aged man in casual clothing, his hands resting on the table as he signs a paper; directly across from him, a lawyer in a dark blazer and tie watches attentively, one hand poised over a legal pad; standing beside the table, a uniformed police officer in a navy shirt holds an open notebook. Behind the participants, a small analog wall clock shows the exact time, and a narrow window lets in soft daylight that creates gentle shadows across the scene. The camera is positioned at eye level, slightly off‑center to capture the three figures, the clock, and the open document on the table, with the lighting balanced between the natural light from the window and the warm overhead lamp. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): WOMEN_DETECTED | RELEVANCE_MISMATCH | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
+  "qa_decision": "PASS",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "businesswoman, job interview, meeting, office, candidate, interviewer, professional, career, manager, conversation, discussion, communication, workplace, conference room, corporate, leadership, recruitment, negotiation, attentive, business",
-    "source_page": "https://pixabay.com/photos/business-woman-professional-meeting-10486917/",
-    "source_url": "https://pixabay.com/get/g81c0ccd3c8104b15633232da206482ff8092d3ed5282f7a8f3e927efe2d6b7fa38786ba221180b2ecc5a25adf48d806d6f7c510b29b676f0edaf0738bf8d52b1_1280.jpg",
+    "title": "binder, file-binder, ring-binder, archive, filing, document, office, organization, administration, record, registry, folder, spine, close-up, row, yellow, green, beige, storage, sorting",
+    "source_page": "https://pixabay.com/photos/folder-federal-folder-filing-626331/",
+    "source_url": "https://pixabay.com/get/g263ad0ccd47b3d2549be6372beb523f407ff4ee7f77f7e0d4037fed4956f507145e02e9699d28c01a589cbc75bacacc4ef1b591ed0a71e695150319ad5777455_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "erwinbosman",
+    "artist": "422737",
     "attribution_required": "false",
-    "search_query": "lawyer interview room written statement legal record confession بطلان محضر الاستجواب اجرائية",
-    "image_id": "10486917"
+    "search_query": "lawyer office interview record documents document",
+    "image_id": "626331"
   },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
+  "qa_overall_score": 20,
+  "qa_relevance_score": 20,
   "qa_issues": [
-    "WRONG_SCENE",
-    "WOMAN_DETECTED",
+    "RELEVANCE_MISMATCH",
+    "MISSING_REQUIRED_SUBJECTS",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "35071e67f8952c36b684d4c3d09c63ed3a3664b7ef1fbc6a197b82218f1aa80b"
+  "qa_checked_image_sha256": "dbdba1ede5e5f337660c19ccec9f6df62c4e78ccd8106dc6106b18a93a824e07"
 }
