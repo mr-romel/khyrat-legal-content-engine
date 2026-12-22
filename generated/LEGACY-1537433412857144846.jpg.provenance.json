@@ -1,25 +1,38 @@
 {
   "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
-  "provider": "DIRECT_CLOUDFLARE",
-  "model": "@cf/black-forest-labs/flux-2-dev",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet office scene viewed from a slightly elevated angle: a wooden desk bathed in soft natural light from a window on the left. Spread across the desk is an open, plain notebook with thick lined pages; a fountain pen rests on the page, its nib touching a highlighted line. Next to the notebook lies a steaming coffee mug and a pair of reading glasses. A hand wearing a simple leather watch and a cuffed sleeve leans over the notebook, index finger pointing to the highlighted text as if scrutinizing the wording. In the background, a closed laptop and a small stack of blank folders suggest a case file. The composition centers on the notebook and the pointing hand, emphasizing careful examination of a written invest\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respec\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: fac4d44bb088",
-  "prompt_sha256": "d5a8d2314963ff960732a9eb80bd4ec29d87a98f467cad11621ab56a2bfd45fc",
-  "image_sha256": "8ce6801de365c121501bf90da36c803dfcfb866d4a090e6772dcf40d5b41712a",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest interrogation office bathed in soft, diffused ceiling light. A dark‑suited lawyer sits at a plain wooden table, leaning forward with his right hand holding a black ballpoint pen poised over the top page of an open, thick paper dossier titled “interrogation record.” His left hand rests on the file, indicating careful review. Across the table, a uniformed police officer in a light‑blue shirt stands, one hand holding a small digital voice recorder placed beside a half‑filled coffee mug. The camera is positioned at a slight high angle, looking down the length of the table to frame the lawyer’s focused expression, the open file, the pen, and the recorder as the central visual elements. Even illumination hig\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respec\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4d1c033b9e71",
+  "prompt_sha256": "aaeedf5dd79bad468b44c96dc34a03f695bea2429fbe92053da12f41b0b444c6",
+  "image_sha256": "294ec125b7ba34f7a4483e4c22663eabe29dde1733aaf17f6f2fb873d8a09143",
   "image_path": "generated/LEGACY-1537433412857144846.jpg",
-  "visual_description": "A quiet office scene viewed from a slightly elevated angle: a wooden desk bathed in soft natural light from a window on the left. Spread across the desk is an open, plain notebook with thick lined pages; a fountain pen rests on the page, its nib touching a highlighted line. Next to the notebook lies a steaming coffee mug and a pair of reading glasses. A hand wearing a simple leather watch and a cuffed sleeve leans over the notebook, index finger pointing to the highlighted text as if scrutinizing the wording. In the background, a closed laptop and a small stack of blank folders suggest a case file. The composition centers on the notebook and the pointing hand, emphasizing careful examination of a written investigation record. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A modest interrogation office bathed in soft, diffused ceiling light. A dark‑suited lawyer sits at a plain wooden table, leaning forward with his right hand holding a black ballpoint pen poised over the top page of an open, thick paper dossier titled “interrogation record.” His left hand rests on the file, indicating careful review. Across the table, a uniformed police officer in a light‑blue shirt stands, one hand holding a small digital voice recorder placed beside a half‑filled coffee mug. The camera is positioned at a slight high angle, looking down the length of the table to frame the lawyer’s focused expression, the open file, the pen, and the recorder as the central visual elements. Even illumination highlights the papers and faces, while gentle shadows fall under the chairs, giving the scene a quiet, procedural atmosphere. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): The generated image is a total mismatch for the required scene described in the visual brief. | Contains visible English text ('CV', 'UCH-LINE') which was not requested and is distracting. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
   "qa_decision": "PASS",
-  "source_metadata": {},
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "binder, folder, file, office, organizer, storage, document, archive, filing, stationery, black, yellow, standing, row, order, organization, business, closeup, isolated, ring-binder",
+    "source_page": "https://pixabay.com/photos/binder-folder-binders-office-order-428299/",
+    "source_url": "https://pixabay.com/get/gd3f1ea57bf94456130477b321dd736044e45da3f1520615df6cd3572704f31f73d083a39cb19743623066b3c9ec09662fb13627caa507788257400b14e461661_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "jarmoluk",
+    "attribution_required": "false",
+    "search_query": "lawyer office interview record documents file",
+    "image_id": "428299"
+  },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 10,
+  "qa_overall_score": 15,
   "qa_relevance_score": 10,
   "qa_issues": [
-    "The generated gibberish text on the notebook page is present, but it is sufficiently indistinct and serves as a placeholder for writing rather than distracting or damaging text.",
+    "Content Mismatch",
+    "Missing required subjects (lawyer, police officer)",
+    "Visible brand/text 'VauPe' on products",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "8ce6801de365c121501bf90da36c803dfcfb866d4a090e6772dcf40d5b41712a"
+  "qa_checked_image_sha256": "294ec125b7ba34f7a4483e4c22663eabe29dde1733aaf17f6f2fb873d8a09143"
 }
