@@ -2,24 +2,36 @@
   "topic": "تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modern office desk bathed in soft natural light from a nearby window. From a slightly elevated 45‑degree angle, the view shows a person (gender‑neutral, professional attire) seated and focused on a laptop. The laptop screen displays a digital document: a clean PDF page with a faint blue electronic‑signature stamp in the lower right corner and a small overlay panel indicating metadata fields. To the right of the laptop lie a forensic USB capture device and a compact external hard drive, both plugged into the laptop. In front of the laptop, a printed copy of the same document rests under a transparent protective sleeve, and a handheld magnifying glass is placed on the paper, emphasizing careful examination. The\nLEGAL TOPIC: تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\nSHORT SOURCE CONTEXT: تزوير المحررات الإلكترونية مش مجرد خطأ تقني أو تلاعب في بيانات، ده فعل بيغير المركز القانوني للمستندات اللي بتعتمد عليها في تعاملاتك اليومية \nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 1fe88c4c01f2",
-  "prompt_sha256": "9445d603e1b4a3c35f87525993752d554efe1e7cd6d30f997c6a792b98409d41",
-  "image_sha256": "7d31fc2b22bf8bf5fd5cec0d145d175b27061c5a11ac790bf881e85ef1b5f47d",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: Photorealistic contemporary editorial close-up of an identity verification scene: a neutral unbranded identity card with all lettering deliberately blurred, a clear fingerprint evidence impression on a transparent forensic sheet, and a magnifying glass inspecting the identity photo area. A secure document sleeve and evidence tags sit on a clean desk. The dominant action is checking whether an identity document belongs to the person presenting it. No readable text, no police uniform, no handcuffs, no courthouse, no scales of justice, no logos. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously pu\nLEGAL TOPIC: تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with \nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 63667b68c983",
+  "prompt_sha256": "89e36e4f65c9d5aeb32ea989cb772314bab9862cea217f63b38524d0bf0b8638",
+  "image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8",
   "image_path": "generated/20261218-1600-R018.jpg",
-  "visual_description": "A modern office desk bathed in soft natural light from a nearby window. From a slightly elevated 45‑degree angle, the view shows a person (gender‑neutral, professional attire) seated and focused on a laptop. The laptop screen displays a digital document: a clean PDF page with a faint blue electronic‑signature stamp in the lower right corner and a small overlay panel indicating metadata fields. To the right of the laptop lie a forensic USB capture device and a compact external hard drive, both plugged into the laptop. In front of the laptop, a printed copy of the same document rests under a transparent protective sleeve, and a handheld magnifying glass is placed on the paper, emphasizing careful examination. The composition keeps the workspace tidy, with subtle shadows and a warm, evenly diffused lighting that highlights the screen and the printed page without any visible text, numbers, or logos.",
+  "visual_description": "Photorealistic contemporary editorial close-up of an identity verification scene: a neutral unbranded identity card with all lettering deliberately blurred, a clear fingerprint evidence impression on a transparent forensic sheet, and a magnifying glass inspecting the identity photo area. A secure document sleeve and evidence tags sit on a clean desk. The dominant action is checking whether an identity document belongs to the person presenting it. No readable text, no police uniform, no handcuffs, no courthouse, no scales of justice, no logos. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "crime-scene, body-outline, chalk-outline, forensic, investigation, murder, homicide, detective, evidence, police, victim, death, silhouette, outline, pavement, concrete, brown, staged, mystery, noir",
-    "source_page": "https://pixabay.com/photos/body-crime-criminal-dead-human-20569/",
-    "source_url": "https://pixabay.com/get/g446fdffa5a78622b772360313f993ba4abfdf2265b9474bdcf91c5898def0a4f950613b52cd9b8afd9e8659fe237bc59_1280.jpg",
+    "title": "divorce, wedding ring, gold ring, separation, breakup, marriage, relationship, legal document, law, contract, annulment, marital, dissolution, paperwork, close-up, macro, gold, wedding, printed text, symbolism",
+    "source_page": "https://pixabay.com/photos/divorce-separation-breakup-9826062/",
+    "source_url": "https://pixabay.com/get/g44a414a86099e5d328e38ec12991da9f09ebd9092f5c518d7c0efbe4127d4ade63219d3c94ccaa62e0fd21720cba801ecd063ac1c487bd4db8afa5b907d6bb2b_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "PublicDomainPictures",
+    "artist": "thedivorcelawfirm",
     "attribution_required": "false",
-    "search_query": "criminal investigation evidence document forgery forensic document examination تزوير المحررات",
-    "image_id": "20569"
-  }
+    "search_query": "legal investigation record office paperwork documents identity theft impersonation",
+    "image_id": "9826062"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "TOPIC_MISMATCH",
+    "GENERATED_TEXT_INCLUDED",
+    "FAILED_TO_FOLLOW_VISUAL_BRIEF",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8"
 }
