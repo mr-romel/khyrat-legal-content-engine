@@ -2,24 +2,36 @@
   "topic": "حدود سلطة الضبط الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A middle‑aged Egyptian man sits at a modest kitchen table, his hands holding an official‑looking sealed envelope with a red government stamp. In front of him are three small, differently colored folders (light blue, pale green, soft orange) neatly arranged side by side, each suggesting a separate check he must consider. A steaming cup of tea and an open laptop display a blank spreadsheet, indicating he is reviewing the details. Sunlight streams through a nearby window, casting soft, natural light across the scene and creating gentle shadows on the table. The camera is positioned at eye level, slightly angled over his right shoulder, so the viewer can see the envelope, the three folders, and his thoughtful expre\nLEGAL TOPIC: حدود سلطة الضبط الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult m\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 151d7b0f0cfa",
-  "prompt_sha256": "32bcfa7b24f89f6bb344a945cfe718b4faccde813a5b73ae5ac4afd9b555be20",
-  "image_sha256": "743ba1cc19444867a31c75a0c98fa28ddd9a335da3ac3dc80dadf2bc476f25be",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a modest government office interior. At a wooden desk sits a plain‑clothed civil servant (gender ambiguous) who is holding a thick, official‑looking decision notice stamped with a red seal; the notice is turned slightly toward the camera so its size and weight are evident, but no readable text is shown. In the foreground, beside the notice, rests a tiny, clearly broken water faucet leaking a single small drip, symbolizing a minor risk. The employee’s other hand holds a red pen and points toward the large notice, highlighting the disproportionate response. Soft natural light streams through a window on the left, casting gentle shadows across the desk, while filing cabinets line the \nLEGAL TOPIC: حدود سلطة الضبط الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, w\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: af70cbc5e544",
+  "prompt_sha256": "e726eac46085b1b862e7debaf92c99ebbc3082feb1d6f4a1a1a4894c2f5b32e2",
+  "image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8",
   "image_path": "generated/20261215-1300-R015.jpg",
-  "visual_description": "A middle‑aged Egyptian man sits at a modest kitchen table, his hands holding an official‑looking sealed envelope with a red government stamp. In front of him are three small, differently colored folders (light blue, pale green, soft orange) neatly arranged side by side, each suggesting a separate check he must consider. A steaming cup of tea and an open laptop display a blank spreadsheet, indicating he is reviewing the details. Sunlight streams through a nearby window, casting soft, natural light across the scene and creating gentle shadows on the table. The camera is positioned at eye level, slightly angled over his right shoulder, so the viewer can see the envelope, the three folders, and his thoughtful expression as he pauses before making a decision. The kitchen background is simple—a few hanging pots, a tiled floor, and a modest wall clock—keeping the focus on the administrative notice and the man’s careful examination. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A mid‑shot, eye‑level view of a modest government office interior. At a wooden desk sits a plain‑clothed civil servant (gender ambiguous) who is holding a thick, official‑looking decision notice stamped with a red seal; the notice is turned slightly toward the camera so its size and weight are evident, but no readable text is shown. In the foreground, beside the notice, rests a tiny, clearly broken water faucet leaking a single small drip, symbolizing a minor risk. The employee’s other hand holds a red pen and points toward the large notice, highlighting the disproportionate response. Soft natural light streams through a window on the left, casting gentle shadows across the desk, while filing cabinets line the background, emphasizing an everyday administrative setting. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PENDING",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "smart phone, documents, paperwork, office desk, workspace, work setup, desk setup, paperwork, paperwork, paperwork, paperwork, paperwork",
-    "source_page": "https://pixabay.com/photos/smart-phone-documents-paperwork-7091494/",
-    "source_url": "https://pixabay.com/get/g7a7ad86a057037bba9393756af0540ac06ab17a52f680437cc3e14965aa0d54b28806a6fab60cabf0cb95fb1de7efec52457dcc9840192d05edc91a35edeb265_1280.jpg",
+    "title": "divorce, wedding ring, gold ring, separation, breakup, marriage, relationship, legal document, law, contract, annulment, marital, dissolution, paperwork, close-up, macro, gold, wedding, printed text, symbolism",
+    "source_page": "https://pixabay.com/photos/divorce-separation-breakup-9826062/",
+    "source_url": "https://pixabay.com/get/g759e8bf5937fce8140d409dcaaee3b1aba63307ca2a644de94a9a07f7a9c9f1bf2e9284400ee2bce3dbd1348f880d9781b46b88af4c9ed1ef83ff97d3aa46052_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "LUNEMax",
+    "artist": "thedivorcelawfirm",
     "attribution_required": "false",
     "search_query": "legal investigation record office paperwork documents حدود سلطة الضبط الاداري زاوية جديدة",
-    "image_id": "7091494"
-  }
+    "image_id": "9826062"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "TOPIC_MISMATCH: The image provided is entirely irrelevant to the provided legal brief regarding administrative decision-making.",
+    "MISSING_ELEMENTS: No civil servant, desk, or administrative props as requested.",
+    "GENERATED_TEXT: The word 'Divorce' is clearly legible.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8"
 }
