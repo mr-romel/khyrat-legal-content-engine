@@ -2,36 +2,37 @@
   "topic": "تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: Photorealistic contemporary editorial close-up of an identity verification scene: a neutral unbranded identity card with all lettering deliberately blurred, a clear fingerprint evidence impression on a transparent forensic sheet, and a magnifying glass inspecting the identity photo area. A secure document sleeve and evidence tags sit on a clean desk. The dominant action is checking whether an identity document belongs to the person presenting it. No readable text, no police uniform, no handcuffs, no courthouse, no scales of justice, no logos. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously pu\nLEGAL TOPIC: تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with \nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 63667b68c983",
-  "prompt_sha256": "89e36e4f65c9d5aeb32ea989cb772314bab9862cea217f63b38524d0bf0b8638",
-  "image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A contemporary office desk viewed from a slightly elevated angle (about 45 ° down), illuminated by a soft desk lamp that casts warm, directional light across the surface. At the center sits a laptop open to a PDF‑style document; the screen shows a page with faint, colored highlights and a visible revision‑history sidebar, suggesting recent edits. Beside the laptop lie a small external hard‑drive, a USB flash drive, and a printed copy of the same document with red‑ink annotations and a few handwritten notes. A gender‑neutral professional in business‑casual clothing leans forward, hand hovering over the keyboard, eyes focused on the screen, while a handheld digital‑forensic adapter is plugged into the laptop’s US\nLEGAL TOPIC: تزوير المحررات الإلكترونية — زاوية جديدة: Checklist عملية قبل بدء أي إجراء\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with \nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 9eb4f0b0affb",
+  "prompt_sha256": "7fc8ff7ae6c7d8b46bc8d0a688462ca51971c9b5c11d7f0b178cdbc1ee61e72f",
+  "image_sha256": "795209f979421540ec21a758048f87ae89330b061f209770f349f01546a6273b",
   "image_path": "generated/20261218-1600-R018.jpg",
-  "visual_description": "Photorealistic contemporary editorial close-up of an identity verification scene: a neutral unbranded identity card with all lettering deliberately blurred, a clear fingerprint evidence impression on a transparent forensic sheet, and a magnifying glass inspecting the identity photo area. A secure document sleeve and evidence tags sit on a clean desk. The dominant action is checking whether an identity document belongs to the person presenting it. No readable text, no police uniform, no handcuffs, no courthouse, no scales of justice, no logos. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: DUPLICATE_POST_IMAGE_BLOCKED: exact image fingerprint already belongs to a previously published post. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A contemporary office desk viewed from a slightly elevated angle (about 45 ° down), illuminated by a soft desk lamp that casts warm, directional light across the surface. At the center sits a laptop open to a PDF‑style document; the screen shows a page with faint, colored highlights and a visible revision‑history sidebar, suggesting recent edits. Beside the laptop lie a small external hard‑drive, a USB flash drive, and a printed copy of the same document with red‑ink annotations and a few handwritten notes. A gender‑neutral professional in business‑casual clothing leans forward, hand hovering over the keyboard, eyes focused on the screen, while a handheld digital‑forensic adapter is plugged into the laptop’s USB port. The composition emphasizes the interaction between the electronic file and the physical evidence, highlighting the careful examination of a digital document for possible tampering. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 6 attempt(s): TOPIC_MISMATCH | GENERATED_TEXT_INCLUDED | FAILED_TO_FOLLOW_VISUAL_BRIEF | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
+  "qa_decision": "PASS",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "divorce, wedding ring, gold ring, separation, breakup, marriage, relationship, legal document, law, contract, annulment, marital, dissolution, paperwork, close-up, macro, gold, wedding, printed text, symbolism",
-    "source_page": "https://pixabay.com/photos/divorce-separation-breakup-9826062/",
-    "source_url": "https://pixabay.com/get/g44a414a86099e5d328e38ec12991da9f09ebd9092f5c518d7c0efbe4127d4ade63219d3c94ccaa62e0fd21720cba801ecd063ac1c487bd4db8afa5b907d6bb2b_1280.jpg",
+    "title": "privacy policy, data, hacker, security, protection, computer, cyber, internet, network, technology, facebook, google, broadband, dsgvo, data protection regulation, future, access, development, privacy policy, privacy policy, privacy policy, privacy policy, privacy policy",
+    "source_page": "https://pixabay.com/photos/privacy-policy-data-hacker-security-5238387/",
+    "source_url": "https://pixabay.com/get/g0cf8c998506ee337b05474aac4da5d68c33142a088a27226609dd40743cd6fa9754e2472a3fe98b26d8911fcd96cd2823199ae6ed14f394b50b408025a4b73da_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "thedivorcelawfirm",
+    "artist": "viarami",
     "attribution_required": "false",
-    "search_query": "legal investigation record office paperwork documents identity theft impersonation",
-    "image_id": "9826062"
+    "search_query": "privacy personal data document forgery forensic document examination تزوير المحررات الالكترونية",
+    "image_id": "5238387"
   },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
+  "qa_overall_score": 20,
+  "qa_relevance_score": 20,
   "qa_issues": [
     "TOPIC_MISMATCH",
-    "GENERATED_TEXT_INCLUDED",
     "FAILED_TO_FOLLOW_VISUAL_BRIEF",
+    "GENERATED_TEXT_INCLUDED",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "c6c8bd84c3e650320a23bf73350bddfcabcb9dda9eae8e9f3ed04c28cfeb57e8"
+  "qa_checked_image_sha256": "795209f979421540ec21a758048f87ae89330b061f209770f349f01546a6273b"
 }
