@@ -6,14 +6,14 @@
       "reason": "HTTP 429: {'errors': [{'message': \"aierror: aierror: you have used up your daily free allocation of 10,000 neurons, please upgrade to cloudflare's workers paid plan if you would like to continue usage. (c3ec5c71-be23-40ab-9403-e7a6a182b675)\", 'code': 4006}], 'success': false, 'result': {}, 'messages': []}"
     },
     "gemini": {
-      "blocked_through": "2026-12-22",
-      "blocked_at": "2026-12-22T00:02:20+02:00",
-      "reason": "429 resource_exhausted. {'error': {'code': 429, 'message': 'you exceeded your current quota, please check your plan and billing details. for more information on this error, head to: https://aistudio.google.com/docs/rate-limits. to monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content input tokens per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\nplease retry in 9h57m39.562705916s.', 'stat"
+      "blocked_through": "2026-12-23",
+      "blocked_at": "2026-12-23T03:01:45+02:00",
+      "reason": "429 resource_exhausted. {'error': {'code': 429, 'message': 'you exceeded your current quota, please check your plan and billing details. for more information on this error, head to: https://aistudio.google.com/docs/rate-limits. to monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content input tokens per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per minute limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\n* quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-flash-preview-image, description: generate content requests per day limit exceeded on free tier. see https://aistudio.google.com/docs/rate-limits.\\nplease retry in 6h58m14.22891798s.', 'statu"
     },
     "pollinations": {
-      "blocked_through": "2026-12-22",
-      "blocked_at": "2026-12-22T00:02:20+02:00",
-      "reason": "HTTP 402: {\"success\":false,\"error\":{\"message\":\"this request needs $0.0020 available. one balance must cover it. complete a quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"insufficient_balance\",\"timestamp\":\"2026-12-21t22:02:20.245z\",\"fixurl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402}"
+      "blocked_through": "2026-12-23",
+      "blocked_at": "2026-12-23T03:01:52+02:00",
+      "reason": "HTTP 402: {\"success\":false,\"error\":{\"message\":\"this request needs $0.0020 available. one balance must cover it. complete a quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"insufficient_balance\",\"timestamp\":\"2026-12-23t01:01:52.072z\",\"fixurl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402}"
     }
   },
   "version": 1
