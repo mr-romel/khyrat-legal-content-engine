@@ -2,34 +2,37 @@
   "topic": "رقابة الملاءمة الإدارية — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A mid‑shot, eye‑level view of a modest office desk bathed in soft natural light from a window on the left. A middle‑aged Egyptian small‑business owner sits at the desk, his hands holding a printed government decision letter that dominates the foreground. Directly in front of the letter lie three brightly colored sticky notes (red, yellow, green), each bearing a simple icon—a check‑mark, an exclamation point, and a balance‑scale silhouette—without any readable text. The person leans slightly forward, eyebrows raised, studying the document and the icons, conveying careful evaluation. The background shows a blurred bookshelf and a potted plant, keeping focus on the decision paper and the three warning‑sign notes. \nLEGAL TOPIC: رقابة الملاءمة الإدارية — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with na\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 931a637800e2",
-  "prompt_sha256": "09e350f02a12bf9e8be25a6e0439d82729ce3f38a998ff4b094fa638445e3201",
-  "image_sha256": "67fcf0c636afe25f57a7255f1f2137ffb9c90d4f24e7b2f509003660da183ef1",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up of a modest home office desk bathed in soft natural light from a nearby window. Centered on the desk is an official‑looking government decision letter, its top edge bearing a faint embossed seal and a formal header pattern, but no readable text. To the right of the letter rests a clipboard holding a simple sheet with three checkbox rows; two of the boxes are ticked with a black pen, symbolizing the three warning signs described in the post. A black ball‑point pen lies diagonally across the clipboard, its tip touching the paper. The camera is positioned slightly above and to the side, looking down at a 45‑degree angle, keeping the letter and clipboard in sharp focus while the background—a blurred offi\nLEGAL TOPIC: رقابة الملاءمة الإدارية — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with na\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 5fb461fbee20",
+  "prompt_sha256": "924f5e301240d3cbba0bf72f5e046c8a5a7af830fc66e6c267de8804de9a8074",
+  "image_sha256": "c08198a29533fae568a0185b24c7925ed25d5e3c189c9f3570c7587766b8dd55",
   "image_path": "generated/20261219-2100-R019.jpg",
-  "visual_description": "A mid‑shot, eye‑level view of a modest office desk bathed in soft natural light from a window on the left. A middle‑aged Egyptian small‑business owner sits at the desk, his hands holding a printed government decision letter that dominates the foreground. Directly in front of the letter lie three brightly colored sticky notes (red, yellow, green), each bearing a simple icon—a check‑mark, an exclamation point, and a balance‑scale silhouette—without any readable text. The person leans slightly forward, eyebrows raised, studying the document and the icons, conveying careful evaluation. The background shows a blurred bookshelf and a potted plant, keeping focus on the decision paper and the three warning‑sign notes. The lighting creates gentle shadows on the desk surface, emphasizing the texture of the paper and the sticky notes. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Cloudflare image provider failed; try the next scene-specific provider: HTTP 429 - {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (bf05b23b-72a9-4195-aaa3-9c6c86317297)\", 'code': 4006}], 'success': False, 'result': {}, 'messages': []} PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A close‑up of a modest home office desk bathed in soft natural light from a nearby window. Centered on the desk is an official‑looking government decision letter, its top edge bearing a faint embossed seal and a formal header pattern, but no readable text. To the right of the letter rests a clipboard holding a simple sheet with three checkbox rows; two of the boxes are ticked with a black pen, symbolizing the three warning signs described in the post. A black ball‑point pen lies diagonally across the clipboard, its tip touching the paper. The camera is positioned slightly above and to the side, looking down at a 45‑degree angle, keeping the letter and clipboard in sharp focus while the background—a blurred office chair and a potted plant—softly recedes. The lighting is warm and even, highlighting the texture of the paper, the clip, and the wood grain of the desk. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): The image fails on every count: it depicts the wrong scene, the wrong gender composition, missing all key legal props, and includes legible brand text ('slack'). | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
+  "qa_decision": "PASS",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "overhead view, office, teamwork, business meeting, coworker, collaboration, laptop, tablet, document, paperwork, coffee cup, wooden table, workspace, productivity, planning, report, technology, high angle, workplace, top view",
-    "source_page": "https://pixabay.com/photos/overhead-documentation-focused-work-10224653/",
-    "source_url": "https://pixabay.com/get/g7a680aa9638c44f72392c9d0b35988cb494d08de4b4ebe1e65e60de5bd3a384206d0ca818e28816a30465b4a52bd0918164de6e0e7bd5c6420206e1db4ab3677_1280.jpg",
+    "title": "clipboard, blank paper, stationery, marker, pen, office, workspace, desk, flat lay, cactus, potted plant, succulent, candle, minimalism, neutral background, copy space, overhead view, writing, organization, white paper",
+    "source_page": "https://pixabay.com/photos/stationery-clipboard-flatlay-office-6897984/",
+    "source_url": "https://pixabay.com/get/g8fb7086ab2e1e27ce0d2007a62ca949ae7ec321128e70460c82395d708ebfdbccb370e94594fa52ff8d1e586113d2eda92f6ee0c28f5e816dc46569a2072290e_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "geralt",
+    "artist": "yanai92",
     "attribution_required": "false",
-    "search_query": "legal investigation record office paperwork documents workplace employment رقابة الملاءمة",
-    "image_id": "10224653"
+    "search_query": "office desk government clipboard plant",
+    "image_id": "6897984"
   },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
+  "qa_overall_score": 30,
+  "qa_relevance_score": 30,
   "qa_issues": [
-    "The image fails on every count: it depicts the wrong scene, the wrong gender composition, missing all key legal props, and includes legible brand text ('slack').",
+    "Legible brand text on pens.",
+    "Missing primary legal props (official document, checklist).",
+    "Incorrect perspective (top-down vs requested 45-degree angle).",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60."
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
   ],
-  "qa_checked_image_sha256": "67fcf0c636afe25f57a7255f1f2137ffb9c90d4f24e7b2f509003660da183ef1"
+  "qa_checked_image_sha256": "c08198a29533fae568a0185b24c7925ed25d5e3c189c9f3570c7587766b8dd55"
 }
