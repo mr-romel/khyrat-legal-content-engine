@@ -94,13 +94,14 @@ def _service_account_info() -> dict:
 
 
 def _sheet_id() -> str:
-    direct = _optional("GOOGLE_SHEET_ID")
-    if direct:
+    # Strip accidental leading shell escapes preserved in existing GitHub secrets.
+    direct = _optional("GOOGLE_SHEET_ID").lstrip("\\").strip().strip('"').strip("'")
+    if direct and re.fullmatch(r"[A-Za-z0-9_-]+", direct):
         return direct
 
     # The verified connection test uses the Sheet URL. Accept it directly so
     # production does not require a second secret containing the same ID.
-    sheet_url = _optional("GOOGLE_SHEET_URL")
+    sheet_url = _optional("GOOGLE_SHEET_URL").lstrip("\\").strip().strip('"').strip("'")
     if not sheet_url:
         raise ConfigError(
             "Missing Google Sheet identifier: set GOOGLE_SHEET_ID or the verified "
@@ -172,7 +173,7 @@ def load_reel_config() -> dict:
 
 def _complete_queue_range() -> str:
     """Always include appended operational columns, even when an older range secret is configured."""
-    raw = _optional("GOOGLE_SHEET_RANGE", "Content!A:CB")
+    raw = _optional("GOOGLE_SHEET_RANGE", "Content!A:CB").lstrip("\\").strip().strip('"').strip("'")
     sheet, separator, cells = raw.partition("!")
     if not separator:
         sheet, cells = "Content", raw
