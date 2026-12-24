@@ -229,8 +229,11 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
         managed_reel_ids.add(str(managed.get("Reel Facebook ID", "")).strip())
     manual_events = [event for event in _page_feed_events(cfg) if event[1] not in managed_post_ids and event[1] not in managed_reel_ids]
     manual_events.extend(event for event in _manual_reel_events(cfg) if event[1] not in managed_reel_ids)
-    events.extend(manual_events)
-    return events[:MAX_SOURCES_PER_RUN]
+    events.extend(event for event in manual_events if seed_cutoff <= event[6] <= current_time)
+    deduplicated = {}
+    for event in events:
+        deduplicated[(event[0], event[1])] = event
+    return list(deduplicated.values())[:MAX_SOURCES_PER_RUN]
 
 
 def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
@@ -249,7 +252,7 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
                 "scheduled_at": scheduled.isoformat(), "status": "QUEUED",
                 "attempts": "0", "updated_at": _now().isoformat(),
                 "comment_scheduled_at": (published_at + timedelta(minutes=20)).isoformat(),
-                "comment_status": "QUEUED", "comment_attempts": "0",
+                "comment_status": "QUEUED" if story_number == 1 else "NOT_APPLICABLE", "comment_attempts": "0",
             }
             pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
