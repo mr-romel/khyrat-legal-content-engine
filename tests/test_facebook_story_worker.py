@@ -105,3 +105,24 @@ def test_page_feed_keeps_text_only_posts_for_branded_story(monkeypatch):
     assert len(events) == 1
     assert events[0][1] == "page_103"
     assert events[0][5] == ""
+
+
+
+def test_story_uses_branded_background_when_source_image_is_missing(monkeypatch, tmp_path):
+    import requests
+    import facebook_story_worker as worker
+
+    def missing_image(*args, **kwargs):
+        raise requests.HTTPError("404 Not Found")
+
+    monkeypatch.setattr(worker.requests, "get", missing_image)
+    monkeypatch.setattr(worker, "OUTPUT_DIR", tmp_path)
+    output = worker._render_story(
+        "https://raw.githubusercontent.com/example/repo/main/missing.jpg",
+        "حقوق العامل",
+        "ما الإجراء الصحيح؟",
+        1,
+        "POST",
+    )
+    assert output.exists()
+    assert output.stat().st_size > 10_000
