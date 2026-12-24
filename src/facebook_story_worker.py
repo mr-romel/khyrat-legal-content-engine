@@ -173,30 +173,6 @@ def _page_feed_events(cfg: dict):
     return events
 
 
-def _manual_reel_events(cfg: dict):
-    # Best-effort read-only discovery. Meta's Page Feed documentation points to
-    # this edge, but some Graph versions reject reads; fail closed if unavailable.
-    page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
-    try:
-        payload = _graph_get(version, f"{page_id}/video_reels", token, {
-            "limit": 30, "fields": "id,description,created_time,permalink_url,thumbnails",
-        })
-    except Exception as exc:
-        print(f"MANUAL_REEL_DISCOVERY_UNAVAILABLE: {str(exc)[:700]}")
-        return []
-    events = []
-    for reel in payload.get("data", []):
-        reel_id = str(reel.get("id", "")).strip()
-        published_at = _parse_datetime(reel.get("created_time", ""))
-        thumbs = reel.get("thumbnails", {}).get("data", [])
-        image_url = str((thumbs[0].get("uri") if thumbs else "") or "").strip()
-        if not reel_id or not published_at:
-            continue
-        topic = _normalize_topic(reel.get("description", "") or "ريل قانوني")
-        events.append(("MANUAL_REEL", reel_id, 0, reel_id, topic, image_url, published_at))
-    return events
-
-
 def _source_events(service, spreadsheet_id: str, cfg: dict):
     # Seed only newly published sources during the first two hours after rollout.
     # This prevents a first deployment from backfilling old posts and blasting 3 overdue Stories at once.
@@ -227,7 +203,11 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
         managed = row_to_dict(raw, headers)
         managed_post_ids.add(str(managed.get("Facebook Post ID", "")).strip())
         managed_reel_ids.add(str(managed.get("Reel Facebook ID", "")).strip())
-    manual_events = [event for event in _page_feed_events(cfg) if event[1] not in managed_post_ids and event[1] not in managed_reel_ids]
+    try:
+        manual_events = [event for event in _page_feed_events(cfg) if event[1] not in managed_post_ids and event[1] not in managed_reel_ids]
+    except Exception as exc:
+        print(f"MANUAL_PAGE_FEED_DISCOVERY_UNAVAILABLE: {str(exc)[:900]}")
+        manual_events = []
     events.extend(event for event in manual_events if seed_cutoff <= event[6] <= current_time)
     deduplicated = {}
     for event in events:
