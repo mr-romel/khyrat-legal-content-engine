@@ -19,7 +19,7 @@ QUEUE_SHEET = "Facebook Story Queue"
 QUEUE_HEADERS = [
     "event_key", "source_type", "source_id", "source_row", "topic", "image_url",
     "published_at", "story_number", "scheduled_at", "status", "story_id",
-    "photo_id", "attempts", "last_error", "updated_at",
+    "photo_id", "attempts", "last_error", "updated_at", "comment_scheduled_at", "comment_status", "comment_id", "comment_attempts", "comment_error",
 ]
 GRAPH_VERSION = os.getenv("FACEBOOK_GRAPH_VERSION", "26.0").strip().lstrip("v")
 STORY_OFFSETS_HOURS = (2, 6, 10)
@@ -90,25 +90,25 @@ def _queue_sheet(service, spreadsheet_id: str):
             spreadsheetId=spreadsheet_id,
             body={"requests": [{"addSheet": {"properties": {"title": QUEUE_SHEET}}}]},
         ).execute()
-    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:O1")
+    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:T1")
     if not current or current[0][:len(QUEUE_HEADERS)] != QUEUE_HEADERS:
         service.spreadsheets().values().update(
             spreadsheetId=spreadsheet_id,
-            range=f"'{QUEUE_SHEET}'!A1:O1",
+            range=f"'{QUEUE_SHEET}'!A1:T1",
             valueInputOption="RAW",
             body={"values": [QUEUE_HEADERS]},
         ).execute()
 
 
 def _read_queue(service, spreadsheet_id: str):
-    values = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:O")
+    values = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:T")
     return [dict(zip(QUEUE_HEADERS, (list(row) + [""] * len(QUEUE_HEADERS))[:len(QUEUE_HEADERS)])) for row in values[1:]]
 
 
 def _append_queue(service, spreadsheet_id: str, item: dict):
     service.spreadsheets().values().append(
         spreadsheetId=spreadsheet_id,
-        range=f"'{QUEUE_SHEET}'!A:O",
+        range=f"'{QUEUE_SHEET}'!A:T",
         valueInputOption="RAW",
         insertDataOption="INSERT_ROWS",
         body={"values": [[item.get(k, "") for k in QUEUE_HEADERS]]},
@@ -116,7 +116,7 @@ def _append_queue(service, spreadsheet_id: str, item: dict):
 
 
 def _update_queue(service, spreadsheet_id: str, row_number: int, item: dict):
-    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A{row_number}:O{row_number}")
+    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A{row_number}:T{row_number}")
     row = list(current[0]) if current else []
     row += [""] * (len(QUEUE_HEADERS) - len(row))
     for key, value in item.items():
@@ -124,13 +124,77 @@ def _update_queue(service, spreadsheet_id: str, row_number: int, item: dict):
             row[QUEUE_HEADERS.index(key)] = str(value or "")
     service.spreadsheets().values().update(
         spreadsheetId=spreadsheet_id,
-        range=f"'{QUEUE_SHEET}'!A{row_number}:O{row_number}",
+        range=f"'{QUEUE_SHEET}'!A{row_number}:T{row_number}",
         valueInputOption="RAW",
         body={"values": [row]},
     ).execute()
 
 
-def _source_events(service, spreadsheet_id: str):
+def _graph_get(version: str, path: str, token: str, params: dict | None = None):
+    query = dict(params or {})
+    query["access_token"] = token
+    response = requests.get(f"https://graph.facebook.com/v{version}/{path.lstrip('/')}", params=query, timeout=60)
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = {"raw": response.text[:800]}
+    if not response.ok or payload.get("error"):
+        error = payload.get("error", {})
+        raise RuntimeError(f"GRAPH_GET_FAILED HTTP {response.status_code} code={error.get('code')} subcode={error.get('error_subcode')} message={error.get('message') or payload}")
+    return payload
+
+
+def _page_feed_events(cfg: dict):
+    page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
+    payload = _graph_get(version, f"{page_id}/feed", token, {
+        "limit": 50,
+        "fields": "id,message,created_time,permalink_url,is_published,full_picture,attachments{media_type,type,url,title,description,media,target,subattachments}",
+    })
+    events = []
+    for post in payload.get("data", []):
+        if post.get("is_published") is False:
+            continue
+        post_id = str(post.get("id", "")).strip()
+        published_at = _parse_datetime(post.get("created_time", ""))
+        if not post_id or not published_at:
+            continue
+        attachment = (post.get("attachments", {}).get("data") or [{}])[0]
+        media = attachment.get("media") or {}
+        image = media.get("image") or {}
+        image_url = str(image.get("src") or post.get("full_picture") or "").strip()
+        if not image_url.startswith("https://"):
+            continue
+        message = str(post.get("message", "") or "")
+        topic = _normalize_topic(message[:160] or attachment.get("title") or attachment.get("description") or "منشور قانوني")
+        events.append(("MANUAL_POST", post_id, 0, post_id, topic, image_url, published_at))
+    return events
+
+
+def _manual_reel_events(cfg: dict):
+    # Best-effort read-only discovery. Meta's Page Feed documentation points to
+    # this edge, but some Graph versions reject reads; fail closed if unavailable.
+    page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
+    try:
+        payload = _graph_get(version, f"{page_id}/video_reels", token, {
+            "limit": 30, "fields": "id,description,created_time,permalink_url,thumbnails",
+        })
+    except Exception as exc:
+        print(f"MANUAL_REEL_DISCOVERY_UNAVAILABLE: {str(exc)[:700]}")
+        return []
+    events = []
+    for reel in payload.get("data", []):
+        reel_id = str(reel.get("id", "")).strip()
+        published_at = _parse_datetime(reel.get("created_time", ""))
+        thumbs = reel.get("thumbnails", {}).get("data", [])
+        image_url = str((thumbs[0].get("uri") if thumbs else "") or "").strip()
+        if not reel_id or not published_at or not image_url.startswith("https://"):
+            continue
+        topic = _normalize_topic(reel.get("description", "") or "ريل قانوني")
+        events.append(("MANUAL_REEL", reel_id, 0, reel_id, topic, image_url, published_at))
+    return events
+
+
+def _source_events(service, spreadsheet_id: str, cfg: dict):
     # Seed only newly published sources during the first two hours after rollout.
     # This prevents a first deployment from backfilling old posts and blasting 3 overdue Stories at once.
     seed_cutoff = _now() - timedelta(hours=2)
@@ -157,13 +221,15 @@ def _source_events(service, spreadsheet_id: str):
             published_at = _parse_datetime(row.get("Reel Published At", ""))
             if reel_id and published_at and seed_cutoff <= published_at <= current_time:
                 events.append(("REEL", reel_id, row_number, source_id, topic, image_url, published_at))
+    events.extend(_page_feed_events(cfg))
+    events.extend(_manual_reel_events(cfg))
     return events[:MAX_SOURCES_PER_RUN]
 
 
-def _seed_queue(service, spreadsheet_id: str, existing: list[dict]):
+def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     known = {str(x.get("event_key", "")) for x in existing}
     pending = []
-    for source_type, source_id, source_row, source_key, topic, image_url, published_at in _source_events(service, spreadsheet_id):
+    for source_type, source_id, source_row, source_key, topic, image_url, published_at in _source_events(service, spreadsheet_id, cfg):
         for story_number, offset in enumerate(STORY_OFFSETS_HOURS, start=1):
             event_key = hashlib.sha256(f"{source_type}|{source_id}|{story_number}".encode("utf-8")).hexdigest()[:24]
             if event_key in known:
@@ -175,13 +241,15 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict]):
                 "published_at": published_at.isoformat(), "story_number": story_number,
                 "scheduled_at": scheduled.isoformat(), "status": "QUEUED",
                 "attempts": "0", "updated_at": _now().isoformat(),
+                "comment_scheduled_at": (published_at + timedelta(minutes=20)).isoformat(),
+                "comment_status": "QUEUED", "comment_attempts": "0",
             }
             pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
     if pending:
         service.spreadsheets().values().append(
             spreadsheetId=spreadsheet_id,
-            range=f"'{QUEUE_SHEET}'!A:O",
+            range=f"'{QUEUE_SHEET}'!A:T",
             valueInputOption="RAW",
             insertDataOption="INSERT_ROWS",
             body={"values": pending},
@@ -284,7 +352,7 @@ def run():
     spreadsheet_id = cfg["sheet_id"]
     _queue_sheet(service, spreadsheet_id)
     queue = _read_queue(service, spreadsheet_id)
-    _seed_queue(service, spreadsheet_id, queue)
+    _seed_queue(service, spreadsheet_id, queue, cfg)
     queue = _read_queue(service, spreadsheet_id)
     now = _now()
     processed = 0
