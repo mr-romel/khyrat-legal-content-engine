@@ -215,6 +215,10 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
     return list(deduplicated.values())[:MAX_SOURCES_PER_RUN]
 
 
+def _comment_status_for_story(story_number: int) -> str:
+    return "QUEUED" if int(story_number) == 1 else "NOT_APPLICABLE"
+
+
 def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     known = {str(x.get("event_key", "")) for x in existing}
     pending = []
@@ -231,7 +235,7 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
                 "scheduled_at": scheduled.isoformat(), "status": "QUEUED",
                 "attempts": "0", "updated_at": _now().isoformat(),
                 "comment_scheduled_at": (published_at + timedelta(minutes=20)).isoformat(),
-                "comment_status": "QUEUED" if story_number == 1 else "NOT_APPLICABLE", "comment_attempts": "0",
+                "comment_status": _comment_status_for_story(story_number), "comment_attempts": "0",
             }
             pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
