@@ -5,6 +5,7 @@ on:
     - cron: "30 12 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - ".github/REEL_CATCH_UP_NOW.md"
       - ".github/REEL_DAILY_RETRY_NOW.md"
