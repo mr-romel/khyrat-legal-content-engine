@@ -68,6 +68,8 @@ jobs:
           python -m pytest -q tests/test_blogger_labels.py
       - name: Verify mandatory social image publishing gate
         run: python -m pytest -q tests/test_mandatory_social_image.py
+      - name: Verify Facebook contextual engagement CTA
+        run: python -m pytest -q tests/test_facebook_engagement_cta.py
       - name: Verify social engagement strategy tests
         run: |
           python -m pytest -q tests/test_engagement_strategy.py tests/test_linkedin_engagement.py tests/test_linkedin_publisher.py
