@@ -202,10 +202,10 @@ def _duplicate_score(topic: str, bank_rows: list[dict[str, str]]) -> tuple[float
 def _publication_text_key(value: str) -> str:
     """Normalize a social post body for exact cross-row duplicate detection."""
     text = unicodedata.normalize("NFKC", str(value or ""))
-    text = re.sub(r"https?://\\S+", " ", text, flags=re.I)
-    text = re.sub(r"#[\\w\\u0600-\\u06FF_]+", " ", text)
-    text = re.sub(r"[\\u064B-\\u065F\\u0670\\u0640]", "", text)
-    text = re.sub(r"[^\\w\\u0600-\\u06FF]+", " ", text, flags=re.UNICODE)
+    text = re.sub(r"https?://\S+", " ", text, flags=re.I)
+    text = re.sub(r"#[\w\u0600-\u06FF_]+", " ", text)
+    text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text)
+    text = re.sub(r"[^\w\u0600-\u06FF]+", " ", text, flags=re.UNICODE)
     return " ".join(text.casefold().split())
 
 
