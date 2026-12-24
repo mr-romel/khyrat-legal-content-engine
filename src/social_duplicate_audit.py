@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from config import load_config
+from config import _complete_queue_range, _service_account_info, _sheet_id
 from sheets import create_service, get_values, row_to_dict
 from post_bank import BANK_HEADERS
 from utils import sheet_name_from_range
@@ -72,10 +72,13 @@ def compact_row(number: int, row: dict[str, str]) -> dict:
 
 
 def main() -> int:
-    config = load_config()
-    service = create_service(config["service_account_info"])
-    sheet_name = sheet_name_from_range(config["sheet_range"])
-    values = get_values(service, config["sheet_id"], f"{sheet_name}!A:BZ")
+    # This audit needs only Google Sheets read access. Do not load unrelated
+    # Facebook, LinkedIn, Cloudflare, or Gemini publishing credentials.
+    service = create_service(_service_account_info())
+    spreadsheet_id = _sheet_id()
+    sheet_range = _complete_queue_range()
+    sheet_name = sheet_name_from_range(sheet_range)
+    values = get_values(service, spreadsheet_id, f"{sheet_name}!A:BZ")
     if not values or not values[0]:
         raise RuntimeError("Social duplicate audit could not read the Content header row.")
     headers = [str(value or "").strip() for value in values[0]]
@@ -84,7 +87,7 @@ def main() -> int:
     # also ensures/creates the tab and rewrites headers, which would violate
     # this audit's read-only contract.
     try:
-        bank_values = get_values(service, config["sheet_id"], "PostBank!A:N")
+        bank_values = get_values(service, spreadsheet_id, "PostBank!A:N")
         bank_rows = []
         for raw in bank_values[1:]:
             padded = list(raw) + [""] * (len(BANK_HEADERS) - len(raw))
