@@ -702,6 +702,16 @@ _VISUAL_SCENES = {
         "A secure desk scene with a sealed digital evidence envelope, a fictional identity card, and a smartphone showing a blurred login notification, focused on tracing an impersonating account.",
         "A neutral identity-verification workstation with document scanner, camera, fictional ID card and fingerprint reader arranged clearly, contemporary documentary realism, no logos or legible text."
     ],
+    "document_forgery": [
+        "A forensic document examination desk with a fictional contract, blurred signatures, magnifying glass and neutral evidence sleeves; no readable names, numbers or official seals.",
+        "A close-up of two fictional document copies being compared side by side under neutral office lighting, all text and signatures fully blurred.",
+        "A digital forensics workstation displaying an abstract document metadata timeline with unreadable interface text, beside a sealed evidence envelope.",
+        "A lawyer carefully reviewing a fictional signed agreement with a document scanner and blank evidence tags, no legible text or real personal data.",
+        "A close-up of a magnifying glass over a blurred signature on a fictional paper document, with a pen and archival folder on a clean desk.",
+        "A modern office scene showing a secure laptop and a fictional electronic document preview with all text blurred, illustrating digital document verification.",
+        "A neutral evidence table with a fictional stamped document, a second comparison copy and a transparent evidence sleeve, no legible text or real seals.",
+        "A document examiner comparing paper texture and signature placement on fictional records using a desk lamp and magnifier, contemporary documentary realism."
+    ],
     "privacy_violation": [
         "A realistic contemporary home-office scene with a person reviewing privacy settings on a smartphone, screen fully blurred, emphasizing control over personal information, no logos or readable text.",
         "A close-up of a secure laptop showing an abstract personal-data access dashboard with every label blurred, beside a closed confidential file folder, no readable text.",
