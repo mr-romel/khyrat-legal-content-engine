@@ -162,6 +162,14 @@ def _page_feed_events(cfg: dict):
         media = attachment.get("media") or {}
         image = media.get("image") or {}
         image_url = str(image.get("src") or post.get("full_picture") or "").strip()
+        if not image_url:
+            subattachments = (attachment.get("subattachments") or {}).get("data") or []
+            for subattachment in subattachments:
+                sub_media = subattachment.get("media") or {}
+                sub_image = sub_media.get("image") or {}
+                image_url = str(sub_image.get("src") or "").strip()
+                if image_url:
+                    break
         if image_url and not image_url.startswith("https://"):
             image_url = ""
         message = str(post.get("message", "") or "")
