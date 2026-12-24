@@ -1,6 +1,11 @@
 name: Facebook Story Sequence
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/facebook-stories.yml"
+      - "src/facebook_story_worker.py"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
