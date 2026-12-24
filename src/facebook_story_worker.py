@@ -361,6 +361,29 @@ def _publish_photo_story(*, page_id: str, token: str, version: str, image_path: 
     return photo_id, story_id
 
 
+def _publish_first_comment(*, source_id: str, topic: str, page_id: str, token: str, version: str):
+    comments = _graph_get(version, f"{source_id}/comments", token, {
+        "limit": 100, "filter": "stream", "fields": "id,message,from{id,name}",
+    }).get("data", [])
+    for comment in comments:
+        author = comment.get("from") or {}
+        if str(author.get("id", "")).strip() == str(page_id).strip():
+            return "SKIPPED_EXISTING", str(comment.get("id", "")).strip()
+    question = _question_set(topic)[0]
+    message = f"سؤال للنقاش: {question}\nشاركنا رأيك أو سؤالك في التعليقات، وهنوضح النقاط القانونية العامة."
+    response = requests.post(
+        _graph_url(version, source_id, "comments"),
+        data={"access_token": token, "message": message},
+        timeout=90,
+    )
+    if not response.ok:
+        raise RuntimeError(f"FIRST_COMMENT_PUBLISH_FAILED HTTP {response.status_code}: {response.text[:1000]}")
+    comment_id = str(response.json().get("id", "")).strip()
+    if not comment_id:
+        raise RuntimeError(f"FIRST_COMMENT_PUBLISH_MISSING_ID: {response.text[:500]}")
+    return "PUBLISHED", comment_id
+
+
 def run():
     cfg = load_facebook_engagement_config()
     service = create_service(cfg["service_account_info"])
@@ -372,10 +395,37 @@ def run():
     now = _now()
     processed = 0
     for sheet_row, item in enumerate(queue, start=2):
-        if processed >= 12:
+        if processed >= 20:
             break
+        source_id = str(item.get("source_id", "")).strip()
+        comment_status = str(item.get("comment_status", "")).upper()
+        comment_attempts = int(item.get("comment_attempts", "0") or "0")
+        comment_due = _parse_datetime(item.get("comment_scheduled_at", ""))
+        if source_id and comment_status not in {"PUBLISHED", "SKIPPED_EXISTING", "BLOCKED"} and comment_due and comment_due <= now and comment_attempts < MAX_ATTEMPTS:
+            try:
+                result_status, comment_id = _publish_first_comment(
+                    source_id=source_id, topic=_normalize_topic(item.get("topic", "")),
+                    page_id=cfg["facebook_page_id"], token=cfg["facebook_page_access_token"],
+                    version=cfg["facebook_graph_version"],
+                )
+                _update_queue(service, spreadsheet_id, sheet_row, {
+                    "comment_status": result_status, "comment_id": comment_id,
+                    "comment_attempts": comment_attempts + 1, "comment_error": "",
+                    "updated_at": now.isoformat(),
+                })
+                print(f"FACEBOOK_FIRST_COMMENT_{result_status} source={source_id} id={comment_id}")
+            except Exception as exc:
+                message = f"{type(exc).__name__}: {exc}"[:1200]
+                blocked = "HTTP 400" in message or "permission" in message.lower() or "HTTP 403" in message
+                _update_queue(service, spreadsheet_id, sheet_row, {
+                    "comment_status": "BLOCKED" if blocked else "FAILED",
+                    "comment_attempts": comment_attempts + 1, "comment_error": message,
+                    "updated_at": now.isoformat(),
+                })
+                print(f"FACEBOOK_FIRST_COMMENT_FAILED source={source_id} blocked={blocked} error={message}")
+            processed += 1
         status = str(item.get("status", "")).upper()
-        if status == "PUBLISHED" or status == "BLOCKED":
+        if status in {"PUBLISHED", "BLOCKED"}:
             continue
         attempts = int(item.get("attempts", "0") or "0")
         scheduled = _parse_datetime(item.get("scheduled_at", ""))
