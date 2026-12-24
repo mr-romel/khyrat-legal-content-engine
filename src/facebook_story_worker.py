@@ -162,11 +162,13 @@ def _page_feed_events(cfg: dict):
         media = attachment.get("media") or {}
         image = media.get("image") or {}
         image_url = str(image.get("src") or post.get("full_picture") or "").strip()
-        if not image_url.startswith("https://"):
-            continue
+        if image_url and not image_url.startswith("https://"):
+            image_url = ""
         message = str(post.get("message", "") or "")
         topic = _normalize_topic(message[:160] or attachment.get("title") or attachment.get("description") or "منشور قانوني")
-        events.append(("MANUAL_POST", post_id, 0, post_id, topic, image_url, published_at))
+        permalink = str(post.get("permalink_url", "") or "").lower()
+        source_type = "MANUAL_REEL" if "/reel/" in permalink else "MANUAL_POST"
+        events.append((source_type, post_id, 0, post_id, topic, image_url, published_at))
     return events
 
 
@@ -187,7 +189,7 @@ def _manual_reel_events(cfg: dict):
         published_at = _parse_datetime(reel.get("created_time", ""))
         thumbs = reel.get("thumbnails", {}).get("data", [])
         image_url = str((thumbs[0].get("uri") if thumbs else "") or "").strip()
-        if not reel_id or not published_at or not image_url.startswith("https://"):
+        if not reel_id or not published_at:
             continue
         topic = _normalize_topic(reel.get("description", "") or "ريل قانوني")
         events.append(("MANUAL_REEL", reel_id, 0, reel_id, topic, image_url, published_at))
@@ -209,8 +211,6 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
         topic = _normalize_topic(row.get("الموضوع", ""))
         source_id = str(row.get("ID", "") or f"row-{row_number}").strip()
         image_url = str(row.get("رابط الصورة", "") or "").strip()
-        if not image_url.startswith("https://"):
-            continue
         if str(row.get("Facebook Status", "")).strip().upper() == "PUBLISHED":
             post_id = str(row.get("Facebook Post ID", "")).strip()
             published_at = _parse_datetime(row.get("وقت آخر تشغيل", ""))
@@ -221,8 +221,15 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
             published_at = _parse_datetime(row.get("Reel Published At", ""))
             if reel_id and published_at and seed_cutoff <= published_at <= current_time:
                 events.append(("REEL", reel_id, row_number, source_id, topic, image_url, published_at))
-    events.extend(_page_feed_events(cfg))
-    events.extend(_manual_reel_events(cfg))
+    managed_post_ids = set()
+    managed_reel_ids = set()
+    for raw in values[1:]:
+        managed = row_to_dict(raw, headers)
+        managed_post_ids.add(str(managed.get("Facebook Post ID", "")).strip())
+        managed_reel_ids.add(str(managed.get("Reel Facebook ID", "")).strip())
+    manual_events = [event for event in _page_feed_events(cfg) if event[1] not in managed_post_ids and event[1] not in managed_reel_ids]
+    manual_events.extend(event for event in _manual_reel_events(cfg) if event[1] not in managed_reel_ids)
+    events.extend(manual_events)
     return events[:MAX_SOURCES_PER_RUN]
 
 
