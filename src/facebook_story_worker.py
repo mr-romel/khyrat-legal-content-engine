@@ -162,23 +162,31 @@ def _source_events(service, spreadsheet_id: str):
 
 def _seed_queue(service, spreadsheet_id: str, existing: list[dict]):
     known = {str(x.get("event_key", "")) for x in existing}
-    added = 0
+    pending = []
     for source_type, source_id, source_row, source_key, topic, image_url, published_at in _source_events(service, spreadsheet_id):
         for story_number, offset in enumerate(STORY_OFFSETS_HOURS, start=1):
             event_key = hashlib.sha256(f"{source_type}|{source_id}|{story_number}".encode("utf-8")).hexdigest()[:24]
             if event_key in known:
                 continue
             scheduled = published_at + timedelta(hours=offset)
-            _append_queue(service, spreadsheet_id, {
+            item = {
                 "event_key": event_key, "source_type": source_type, "source_id": source_id,
                 "source_row": source_row, "topic": topic, "image_url": image_url,
                 "published_at": published_at.isoformat(), "story_number": story_number,
                 "scheduled_at": scheduled.isoformat(), "status": "QUEUED",
                 "attempts": "0", "updated_at": _now().isoformat(),
-            })
+            }
+            pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
-            added += 1
-    print(f"FACEBOOK_STORY_QUEUE_SEEDED={added}")
+    if pending:
+        service.spreadsheets().values().append(
+            spreadsheetId=spreadsheet_id,
+            range=f"'{QUEUE_SHEET}'!A:O",
+            valueInputOption="RAW",
+            insertDataOption="INSERT_ROWS",
+            body={"values": pending},
+        ).execute()
+    print(f"FACEBOOK_STORY_QUEUE_SEEDED={len(pending)}")
 
 
 def _font(size: int):
