@@ -167,7 +167,8 @@ def _page_feed_events(cfg: dict):
         message = str(post.get("message", "") or "")
         topic = _normalize_topic(message[:160] or attachment.get("title") or attachment.get("description") or "منشور قانوني")
         permalink = str(post.get("permalink_url", "") or "").lower()
-        source_type = "MANUAL_REEL" if "/reel/" in permalink else "MANUAL_POST"
+        media_type = str(attachment.get("media_type", "") or attachment.get("type", "")).lower()
+        source_type = "MANUAL_REEL" if "/reel/" in permalink or "video" in media_type else "MANUAL_POST"
         events.append((source_type, post_id, 0, post_id, topic, image_url, published_at))
     return events
 
@@ -202,8 +203,7 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
     seed_cutoff = _now() - timedelta(hours=2)
     current_time = _now()
     values = get_values(service, spreadsheet_id, "Content!A:CB")
-    if not values:
-        return []
+    values = values or [[]]
     headers = [str(x or "").strip() for x in values[0]]
     events = []
     for row_number, raw in enumerate(values[1:], start=2):
@@ -228,7 +228,6 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
         managed_post_ids.add(str(managed.get("Facebook Post ID", "")).strip())
         managed_reel_ids.add(str(managed.get("Reel Facebook ID", "")).strip())
     manual_events = [event for event in _page_feed_events(cfg) if event[1] not in managed_post_ids and event[1] not in managed_reel_ids]
-    manual_events.extend(event for event in _manual_reel_events(cfg) if event[1] not in managed_reel_ids)
     events.extend(event for event in manual_events if seed_cutoff <= event[6] <= current_time)
     deduplicated = {}
     for event in events:
