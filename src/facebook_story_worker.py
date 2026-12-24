@@ -283,6 +283,44 @@ def _font(size: int):
     return ImageFont.load_default()
 
 
+def _wrap_rtl_text(value: str, font, max_width: int) -> list[str]:
+    words = str(value or "").split()
+    if not words:
+        return [""]
+    lines, current = [], words[0]
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    for word in words[1:]:
+        candidate = f"{current} {word}"
+        if probe.textbbox((0, 0), _rtl_text(candidate), font=font)[2] <= max_width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    lines.append(current)
+    return lines
+
+
+def _draw_rtl_wrapped(draw, value: str, center: tuple[int, int], font, fill, max_width: int,
+                      max_lines: int = 3, spacing: int = 18):
+    lines = _wrap_rtl_text(value, font, max_width)
+    while len(lines) > max_lines and getattr(font, "size", 0) > 28:
+        font = _font(font.size - 2)
+        lines = _wrap_rtl_text(value, font, max_width)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1]
+        while last and draw.textbbox((0, 0), _rtl_text(last + "…"), font=font)[2] > max_width:
+            last = last.rsplit(" ", 1)[0] if " " in last else last[:-1]
+        lines[-1] = last + "…"
+    shaped = [_rtl_text(line) for line in lines]
+    heights = [draw.textbbox((0, 0), line, font=font)[3] - draw.textbbox((0, 0), line, font=font)[1] for line in shaped]
+    total_height = sum(heights) + spacing * (len(lines) - 1)
+    y = center[1] - total_height // 2
+    for line, height in zip(shaped, heights):
+        draw.text((center[0], y), line, font=font, fill=fill, anchor="mt")
+        y += height + spacing
+
+
 def _render_story(image_url: str, topic: str, question: str, story_number: int, source_type: str = "POST") -> Path:
     width, height = 1080, 1920
     source = None
@@ -319,10 +357,10 @@ def _render_story(image_url: str, topic: str, question: str, story_number: int, 
     canvas = Image.alpha_composite(canvas, overlay)
     draw = ImageDraw.Draw(canvas)
     draw.rounded_rectangle((64, 96, 1016, 250), radius=42, fill=(8, 36, 62, 225), outline=(220, 177, 83, 255), width=3)
-    draw.text((540, 172), _rtl_text("اسأل محمود | معلومة قانونية"), font=_font(42), fill="white", anchor="mm")
-    draw.text((540, 1330), _rtl_text(topic), font=_font(48), fill=(242, 205, 126), anchor="mm")
+    _draw_rtl_wrapped(draw, "اسأل محمود | معلومة قانونية", (540, 172), _font(42), "white", 850, max_lines=1)
+    _draw_rtl_wrapped(draw, topic, (540, 1320), _font(46), (242, 205, 126), 900, max_lines=2, spacing=14)
     draw.rounded_rectangle((72, 1410, 1008, 1700), radius=44, fill=(255, 255, 255, 242))
-    draw.multiline_text((540, 1555), _rtl_text(question), font=_font(54), fill=(8, 36, 62), anchor="mm", align="center", spacing=24)
+    _draw_rtl_wrapped(draw, question, (540, 1555), _font(50), (8, 36, 62), 820, max_lines=3, spacing=22)
     prompt = (("شاهد الريل على الصفحة" if source_type in {"REEL", "MANUAL_REEL"} else "شوف المنشور على الصفحة") if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
     draw.text((540, 1790), _rtl_text(prompt), font=_font(34), fill="white", anchor="mm")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
