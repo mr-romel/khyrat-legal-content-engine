@@ -126,3 +126,16 @@ def test_story_uses_branded_background_when_source_image_is_missing(monkeypatch,
     )
     assert output.exists()
     assert output.stat().st_size > 10_000
+
+
+
+def test_arabic_story_text_wraps_within_mobile_safe_width():
+    from facebook_story_worker import _font, _wrap_rtl_text
+
+    text = "تقديم طلبات تعويض عن الأضرار الناتجة عن الفصل التعسفي من العمل"
+    font = _font(48)
+    lines = _wrap_rtl_text(text, font, 820)
+    from PIL import Image, ImageDraw
+    draw = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    assert len(lines) > 1
+    assert all(draw.textbbox((0, 0), __import__("facebook_story_worker")._rtl_text(line), font=font)[2] <= 820 for line in lines)
