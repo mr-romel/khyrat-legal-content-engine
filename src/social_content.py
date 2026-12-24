@@ -196,3 +196,31 @@ def split_hashtags(post: str) -> tuple[str, str]:
         return text, ""
     start = matches[0].start()
     return text[:start].rstrip(), text[start:].strip()
+
+
+def facebook_engagement_question(topic: str) -> str:
+    """Choose one low-friction, topic-matched Facebook question with a short answer."""
+    value = str(topic or "").casefold()
+    if any(x in value for x in ("تصوير", "نشر الصور", "خصوصية", "ابتزاز", "تهديد", "انتحال", "تسجيل دون")):
+        return "لو حد هددك بصورة أو نشرها من غير إذنك، أول تصرف: تحتفظ بالدليل ولا تمسح المحادثة؟ اكتب: أحتفظ أو أمسح"
+    if any(x in value for x in ("قانون العمل", "عامل", "عمال", "موظف", "فصل", "استقالة", "أجر", "مرتب")):
+        return "لو مديرك أبلغك بالفصل شفهيًا من غير قرار مكتوب، هتطلب إثبات مكتوب؟ اكتب: هطلب أو همشي"
+    if any(x in value for x in ("قرار إداري", "قرار اداري", "جهة إدارية", "جهة ادارية", "ترخيص", "مشروع", "إلغاء الترخيص")):
+        return "لو صدر قرار إداري ضدك، أول خطوة تراجع مشروعيته ولا تنفذه فورًا؟ اكتب: أراجع أو أنفذ"
+    if any(x in value for x in ("عقد", "تعاقد", "إيجار", "ايجار", "شركة", "شريك", "شيك", "إيصال", "ايصال")):
+        return "قبل ما تمضي أو تتصرف في المستند، بتراجعه قانونيًا؟ اكتب: أراجع أو أوقّع"
+    return "لو واجهت موقف مشابه، أول خطوة هتكون إيه؟ اكتب كلمة واحدة في التعليقات"
+
+def append_facebook_engagement_cta(post: str, topic: str) -> str:
+    """Append one contextual, answerable question to Facebook copy without touching LinkedIn."""
+    text = sanitize_social_copy(str(post or "").strip())
+    if not text:
+        return text
+    body, hashtags = split_hashtags(text)
+    if re.search(r"(اكتب\s*[:：]|كلمة واحدة في التعليقات|أول 5 تعليقات)", body):
+        return text
+    footer = f"{facebook_engagement_question(topic)}\nهتابع أول 5 تعليقات وأرد عليها بنفسي."
+    result = f"{body.rstrip()}\n\n{footer}".strip()
+    if hashtags:
+        result += f"\n\n{hashtags}"
+    return sanitize_social_copy(result)
