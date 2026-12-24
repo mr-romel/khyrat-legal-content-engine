@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlparse
 
-from social_content import sanitize_topic
+from social_content import append_facebook_engagement_cta, sanitize_topic
 from visibility_standards import build_visibility_brief
 
 BLOGGER_HOST = "askmahmoudkhyrat.blogspot.com"
@@ -160,6 +160,8 @@ def build_video_description(*, topic: str, post: str, script: str, article_url: 
             tags.append("#الحق_في_الخصوصية")
         lines += ["", " ".join(tags)]
     description = "\n".join(lines).strip()
+    if platform == "facebook":
+        description = append_facebook_engagement_cta(description, clean_topic)
     if len(description) < 100:
         raise ValueError("Generated video description is unexpectedly short.")
     return description[:4900]
