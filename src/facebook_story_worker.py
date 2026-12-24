@@ -46,7 +46,7 @@ def _parse_datetime(value: str):
 
 
 def _normalize_topic(value: str) -> str:
-    return re.sub(r"\\s+", " ", str(value or "")).strip()[:160] or "المعلومة القانونية"
+    return re.sub(r"\s+", " ", str(value or "")).strip()[:160] or "المعلومة القانونية"
 
 
 def _question_set(topic: str):
