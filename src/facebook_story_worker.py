@@ -323,7 +323,7 @@ def _render_story(image_url: str, topic: str, question: str, story_number: int, 
     draw.text((540, 1330), _rtl_text(topic), font=_font(48), fill=(242, 205, 126), anchor="mm")
     draw.rounded_rectangle((72, 1410, 1008, 1700), radius=44, fill=(255, 255, 255, 242))
     draw.multiline_text((540, 1555), _rtl_text(question), font=_font(54), fill=(8, 36, 62), anchor="mm", align="center", spacing=24)
-    prompt = (("شاهد الريل على الصفحة" if source_type == "REEL" else "شوف المنشور على الصفحة") if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
+    prompt = (("شاهد الريل على الصفحة" if source_type in {"REEL", "MANUAL_REEL"} else "شوف المنشور على الصفحة") if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
     draw.text((540, 1790), _rtl_text(prompt), font=_font(34), fill="white", anchor="mm")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     target = OUTPUT_DIR / f"story-{hashlib.sha256((topic + question).encode()).hexdigest()[:16]}.jpg"
