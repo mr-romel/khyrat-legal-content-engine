@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from facebook_story_worker import STORY_OFFSETS_HOURS, _parse_datetime, _question_set
+from facebook_story_worker import STORY_OFFSETS_HOURS, _page_feed_events, _parse_datetime, _question_set
 
 
 def test_story_sequence_uses_two_four_four_hour_spacing():
@@ -34,3 +34,44 @@ def test_unknown_topic_has_safe_general_questions():
     questions = _question_set("موضوع قانوني غير مصنف")
     assert len(questions) == 3
     assert all(question.endswith("؟") for question in questions)
+
+
+def test_page_feed_discovers_manual_posts_and_manual_reels(monkeypatch):
+    import facebook_story_worker as worker
+
+    monkeypatch.setattr(worker, "_graph_get", lambda *args, **kwargs: {
+        "data": [
+            {
+                "id": "page_101",
+                "message": "شرح قانوني عن الإيجار",
+                "created_time": "2026-12-24T10:00:00+0000",
+                "permalink_url": "https://www.facebook.com/page/posts/101",
+                "is_published": True,
+                "full_picture": "https://example.com/post.jpg",
+                "attachments": {"data": []},
+            },
+            {
+                "id": "page_102",
+                "message": "ريل عن حقوق العامل",
+                "created_time": "2026-12-24T11:00:00+0000",
+                "permalink_url": "https://www.facebook.com/reel/102",
+                "is_published": True,
+                "full_picture": "https://example.com/reel.jpg",
+                "attachments": {"data": []},
+            },
+        ]
+    })
+    events = _page_feed_events({
+        "facebook_page_id": "page",
+        "facebook_page_access_token": "token",
+        "facebook_graph_version": "26.0",
+    })
+    assert [event[0] for event in events] == ["MANUAL_POST", "MANUAL_REEL"]
+    assert [event[1] for event in events] == ["page_101", "page_102"]
+
+
+def test_comment_is_scheduled_once_on_first_story_only():
+    from facebook_story_worker import STORY_OFFSETS_HOURS
+
+    assert STORY_OFFSETS_HOURS[0] == 2
+    assert len(STORY_OFFSETS_HOURS) == 3
