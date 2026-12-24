@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -36,20 +37,55 @@ def _normalize_model_name(value: str) -> str:
 
 
 def _service_account_info() -> dict:
-    # Production name first; GOOGLE_CREDENTIALS is the compatibility alias
-    # verified by the Google Sheets connection test.
+    # Production name first; GOOGLE_CREDENTIALS is the compatibility alias.
+    # GitHub secrets may contain raw JSON, a JSON-quoted string, escaped JSON,
+    # or base64-encoded JSON. Normalize these representations without logging
+    # any credential material.
     raw = _optional("GOOGLE_SERVICE_ACCOUNT_JSON") or _optional("GOOGLE_CREDENTIALS")
     if not raw:
         raise ConfigError(
             "Missing Google service-account JSON: set GOOGLE_SERVICE_ACCOUNT_JSON "
             "or the verified compatibility secret GOOGLE_CREDENTIALS."
         )
+
+    candidates = [raw]
+    stripped = raw.lstrip("\\").lstrip("\ufeff").strip()
+    if stripped and stripped != raw:
+        candidates.append(stripped)
+    unescaped = raw.replace('\\"', '"').strip()
+    if unescaped and unescaped != raw:
+        candidates.append(unescaped)
+    if raw.startswith('"') and raw.endswith('"'):
+        try:
+            unwrapped = json.loads(raw)
+            if isinstance(unwrapped, str):
+                candidates.insert(0, unwrapped.strip())
+        except json.JSONDecodeError:
+            pass
     try:
-        info = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        raise ConfigError("Google service-account JSON is not valid JSON.") from exc
-    if not isinstance(info, dict):
-        raise ConfigError("Google service-account JSON must be a JSON object.")
+        decoded = base64.b64decode(raw, validate=True).decode("utf-8").strip()
+        if decoded:
+            candidates.append(decoded)
+    except Exception:
+        pass
+
+    info = None
+    for candidate in candidates:
+        try:
+            parsed = json.loads(candidate)
+            if isinstance(parsed, str):
+                parsed = json.loads(parsed)
+            if isinstance(parsed, dict):
+                info = parsed
+                break
+        except (json.JSONDecodeError, TypeError):
+            continue
+    if info is None:
+        raise ConfigError(
+            "Google service-account secret is not valid JSON. Accepted formats: raw JSON, "
+            "JSON-quoted JSON, escaped JSON, or base64-encoded JSON. Secret value was not logged."
+        )
+
     required = ("client_email", "private_key", "project_id")
     missing = [key for key in required if not str(info.get(key, "")).strip()]
     if missing:
