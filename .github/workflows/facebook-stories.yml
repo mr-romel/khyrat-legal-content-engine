@@ -1,4 +1,5 @@
 name: Facebook Story Sequence
+# Manual Page feed discovery and first-comment follow-up are handled by the Story worker.
 
 on:
   push:
