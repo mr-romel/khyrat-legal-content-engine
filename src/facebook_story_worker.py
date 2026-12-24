@@ -189,6 +189,16 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict]):
     print(f"FACEBOOK_STORY_QUEUE_SEEDED={len(pending)}")
 
 
+def _rtl_text(value: str) -> str:
+    text = str(value or "")
+    try:
+        import arabic_reshaper
+        from bidi.algorithm import get_display
+        return get_display(arabic_reshaper.reshape(text))
+    except Exception:
+        return text
+
+
 def _font(size: int):
     candidates = (
         "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
@@ -224,12 +234,12 @@ def _render_story(image_url: str, topic: str, question: str, story_number: int) 
     canvas = Image.alpha_composite(canvas, overlay)
     draw = ImageDraw.Draw(canvas)
     draw.rounded_rectangle((64, 96, 1016, 250), radius=42, fill=(8, 36, 62, 225), outline=(220, 177, 83, 255), width=3)
-    draw.text((540, 172), "اسأل محمود | معلومة قانونية", font=_font(42), fill="white", anchor="mm", direction="rtl")
-    draw.text((540, 1330), topic, font=_font(48), fill=(242, 205, 126), anchor="mm", direction="rtl")
+    draw.text((540, 172), _rtl_text("اسأل محمود | معلومة قانونية"), font=_font(42), fill="white", anchor="mm")
+    draw.text((540, 1330), _rtl_text(topic), font=_font(48), fill=(242, 205, 126), anchor="mm")
     draw.rounded_rectangle((72, 1410, 1008, 1700), radius=44, fill=(255, 255, 255, 242))
-    draw.multiline_text((540, 1555), question, font=_font(54), fill=(8, 36, 62), anchor="mm", align="center", spacing=24, direction="rtl")
+    draw.multiline_text((540, 1555), _rtl_text(question), font=_font(54), fill=(8, 36, 62), anchor="mm", align="center", spacing=24)
     prompt = ("شوف المنشور على الصفحة" if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
-    draw.text((540, 1790), prompt, font=_font(34), fill="white", anchor="mm", direction="rtl")
+    draw.text((540, 1790), _rtl_text(prompt), font=_font(34), fill="white", anchor="mm")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     target = OUTPUT_DIR / f"story-{hashlib.sha256((topic + question).encode()).hexdigest()[:16]}.jpg"
     canvas.convert("RGB").save(target, "JPEG", quality=90, optimize=True)
