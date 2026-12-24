@@ -148,7 +148,7 @@ def _page_feed_events(cfg: dict):
     page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
     payload = _graph_get(version, f"{page_id}/feed", token, {
         "limit": 50,
-        "fields": "id,message,created_time,permalink_url,is_published,full_picture,attachments{media_type,type,url,title,description,media,target,subattachments}",
+        "fields": "id,message,created_time,permalink_url,is_published,full_picture,attachments{media_type,type,url,title,description,media{image{src}},target,subattachments{media{image{src}}}}",
     })
     events = []
     for post in payload.get("data", []):
@@ -158,7 +158,7 @@ def _page_feed_events(cfg: dict):
         published_at = _parse_datetime(post.get("created_time", ""))
         if not post_id or not published_at:
             continue
-        attachment = (post.get("attachments", {}).get("data") or [{}])[0]
+        attachment = ((post.get("attachments") or {}).get("data") or [{}])[0]
         media = attachment.get("media") or {}
         image = media.get("image") or {}
         image_url = str(image.get("src") or post.get("full_picture") or "").strip()
