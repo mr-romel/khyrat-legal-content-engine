@@ -656,6 +656,7 @@ def _visual_topic_family(topic: str) -> str:
         ("cyber_extortion", ("الابتزاز الإلكتروني", "الابتزاز الالكتروني", "ابتزاز إلكتروني", "ابتزاز الكتروني", "ابتزاز")),
         ("secret_threat", ("تهديد", "إفشاء", "افشاء", "أسرار", "اسرار", "ابتزاز", "مساومة")),
         ("unauthorized_recording", ("تصوير", "التصوير", "كاميرا", "تسجيل دون إذن", "تصوير دون إذن", "خصوصية الصورة")),
+        ("document_forgery", ("تزوير المحررات", "المحررات الإلكترونية", "المحررات الالكترونية", "محرر إلكتروني", "محرر الكتروني", "تزوير محرر", "تزوير مستند", "تقليد توقيع", "اصطناع محرر")),
         ("privacy_violation", ("انتهاك حرمة الحياة الخاصة", "حرمة الحياة الخاصة", "الحياة الخاصة", "الخصوصية", "خصوصية", "بيانات شخصية", "الحياة الشخصية")),
         ("harassment", ("تحرش", "مضايقة", "ملاحقة")),
         ("identity_impersonation", ("انتحال الشخصية", "انتحال", "تزوير الهوية", "هوية مزورة", "identity theft", "impersonation", "identity fraud")),
@@ -685,8 +686,9 @@ def _visual_topic_content_aligned(topic: str, post: str) -> bool:
     """Return whether a Sheet topic and its published post can safely share one Reel."""
     topic_family = _visual_topic_family(topic)
     post_family = _visual_topic_family(post)
-    # A generic title may be inferred from its approved post later in the pipeline.
-    return topic_family == "general" or topic_family == post_family
+    # A topic that the classifier cannot identify is not proof of alignment.
+    # Require both title and published copy to resolve to the same legal family.
+    return topic_family == post_family
 
 
 _VISUAL_SCENES = {
