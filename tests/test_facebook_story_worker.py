@@ -83,7 +83,7 @@ def test_opening_comment_is_queued_only_once_per_content_item():
     assert _comment_status_for_story(3) == "NOT_APPLICABLE"
 
 
-def test_page_feed_keeps_text_only_posts_for_branded_story():
+def test_page_feed_keeps_text_only_posts_for_branded_story(monkeypatch):
     import facebook_story_worker as worker
 
     monkeypatch_payload = {
@@ -96,7 +96,7 @@ def test_page_feed_keeps_text_only_posts_for_branded_story():
             "attachments": {"data": []},
         }]
     }
-    worker._graph_get = lambda *args, **kwargs: monkeypatch_payload
+    monkeypatch.setattr(worker, "_graph_get", lambda *args, **kwargs: monkeypatch_payload)
     events = _page_feed_events({
         "facebook_page_id": "page",
         "facebook_page_access_token": "token",
