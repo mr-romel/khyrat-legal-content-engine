@@ -36,7 +36,8 @@ env:
   GEMINI_FALLBACK_ATTEMPTS: "1"
   CLOUDFLARE_IMAGE_STEPS: "20"
   # Manual SAFE_RUN_NOW is one-row only; REEL_CATCH_UP_NOW authorizes one oldest non-terminal retry without republishing.
-  KHYRAT_CATCH_UP_ALL_DUE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'SAFE_RUN_NOW' && 'false' || 'true' }}
+  # One row per 15-minute cycle prevents overdue backlog bursts and duplicate-looking batches.
+  KHYRAT_CATCH_UP_ALL_DUE: "false"
 
 jobs:
   publish:
@@ -209,8 +210,12 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: remotion/package.json
-      - name: Install static FFmpeg and ffprobe binaries
-        uses: FedericoCarboni/setup-ffmpeg@v3.1
+      - name: Install FFmpeg and ffprobe from Ubuntu packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
 
       - name: Install Remotion renderer
         run: |
