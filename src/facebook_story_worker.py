@@ -1,0 +1,309 @@
+from __future__ import annotations
+
+import hashlib
+import io
+import os
+import re
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+from config import load_facebook_engagement_config
+from sheets import create_service, get_values, row_to_dict
+
+CAIRO = ZoneInfo("Africa/Cairo")
+QUEUE_SHEET = "Facebook Story Queue"
+QUEUE_HEADERS = [
+    "event_key", "source_type", "source_id", "source_row", "topic", "image_url",
+    "published_at", "story_number", "scheduled_at", "status", "story_id",
+    "photo_id", "attempts", "last_error", "updated_at",
+]
+GRAPH_VERSION = os.getenv("FACEBOOK_GRAPH_VERSION", "26.0").strip().lstrip("v")
+STORY_OFFSETS_HOURS = (2, 6, 10)
+MAX_ATTEMPTS = 3
+MAX_SOURCES_PER_RUN = 200
+OUTPUT_DIR = Path("generated/facebook_stories")
+
+
+def _now():
+    return datetime.now(CAIRO)
+
+
+def _parse_datetime(value: str):
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=CAIRO)
+    return parsed.astimezone(CAIRO)
+
+
+def _normalize_topic(value: str) -> str:
+    return re.sub(r"\\s+", " ", str(value or "")).strip()[:160] or "المعلومة القانونية"
+
+
+def _question_set(topic: str):
+    t = topic.casefold()
+    if any(x in t for x in ("تصوير", "خصوصية", "ابتزاز", "تهديد", "انتحال", "تسجيل")):
+        return (
+            "قبل أي تصرف، هل تحتفظ بالدليل الرقمي؟",
+            "لو اتعرضت للموقف ده، هتبدأ بتوثيق الواقعة ولا بمواجهة الطرف الآخر؟",
+            "إيه أهم سؤال محتاج إجابة عنه في حماية الخصوصية؟",
+        )
+    if any(x in t for x in ("عمل", "عامل", "موظف", "أجر", "فصل", "استقالة")):
+        return (
+            "هل بتحتفظ بنسخة مكتوبة من حقوقك ومستحقاتك؟",
+            "لو حصل خلاف في العمل، تبدأ بطلب إثبات مكتوب ولا بتقديم شكوى؟",
+            "إيه أكتر نقطة محتاج تعرفها عن حقوق العامل؟",
+        )
+    if any(x in t for x in ("إيجار", "ايجار", "مؤجر", "مستأجر")):
+        return (
+            "قبل أي إجراء في الإيجار، هل راجعت العقد والإيصالات؟",
+            "لو حصل خلاف، تبدأ بمراجعة العقد ولا بإثبات المراسلات؟",
+            "إيه أكتر بند في عقد الإيجار محتاج توضيح؟",
+        )
+    if any(x in t for x in ("عقد", "شركة", "شريك", "شيك", "إيصال", "ايصال")):
+        return (
+            "قبل التوقيع، هل بتراجع الالتزامات والجزاءات؟",
+            "لو ظهر خلاف، أول حاجة تراجعها العقد ولا المستندات المؤيدة؟",
+            "إيه البند اللي شايف إنه لازم يتراجع بدقة؟",
+        )
+    return (
+        "قبل اتخاذ أي خطوة قانونية، هل بتجمع المستندات الأول؟",
+        "في موقف زي ده، تبدأ بطلب المشورة ولا بمراجعة المستندات؟",
+        "إيه أكتر جزئية محتاج نشرحها بشكل عملي؟",
+    )
+
+
+def _queue_sheet(service, spreadsheet_id: str):
+    meta = service.spreadsheets().get(spreadsheetId=spreadsheet_id, fields="sheets.properties").execute()
+    exists = any(str(x.get("properties", {}).get("title", "")).strip() == QUEUE_SHEET for x in meta.get("sheets", []))
+    if not exists:
+        service.spreadsheets().batchUpdate(
+            spreadsheetId=spreadsheet_id,
+            body={"requests": [{"addSheet": {"properties": {"title": QUEUE_SHEET}}}]},
+        ).execute()
+    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:O1")
+    if not current or current[0][:len(QUEUE_HEADERS)] != QUEUE_HEADERS:
+        service.spreadsheets().values().update(
+            spreadsheetId=spreadsheet_id,
+            range=f"'{QUEUE_SHEET}'!A1:O1",
+            valueInputOption="RAW",
+            body={"values": [QUEUE_HEADERS]},
+        ).execute()
+
+
+def _read_queue(service, spreadsheet_id: str):
+    values = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A1:O")
+    return [dict(zip(QUEUE_HEADERS, (list(row) + [""] * len(QUEUE_HEADERS))[:len(QUEUE_HEADERS)])) for row in values[1:]]
+
+
+def _append_queue(service, spreadsheet_id: str, item: dict):
+    service.spreadsheets().values().append(
+        spreadsheetId=spreadsheet_id,
+        range=f"'{QUEUE_SHEET}'!A:O",
+        valueInputOption="RAW",
+        insertDataOption="INSERT_ROWS",
+        body={"values": [[item.get(k, "") for k in QUEUE_HEADERS]]},
+    ).execute()
+
+
+def _update_queue(service, spreadsheet_id: str, row_number: int, item: dict):
+    current = get_values(service, spreadsheet_id, f"'{QUEUE_SHEET}'!A{row_number}:O{row_number}")
+    row = list(current[0]) if current else []
+    row += [""] * (len(QUEUE_HEADERS) - len(row))
+    for key, value in item.items():
+        if key in QUEUE_HEADERS:
+            row[QUEUE_HEADERS.index(key)] = str(value or "")
+    service.spreadsheets().values().update(
+        spreadsheetId=spreadsheet_id,
+        range=f"'{QUEUE_SHEET}'!A{row_number}:O{row_number}",
+        valueInputOption="RAW",
+        body={"values": [row]},
+    ).execute()
+
+
+def _source_events(service, spreadsheet_id: str):
+    values = get_values(service, spreadsheet_id, "Content!A:CB")
+    if not values:
+        return []
+    headers = [str(x or "").strip() for x in values[0]]
+    events = []
+    for row_number, raw in enumerate(values[1:], start=2):
+        row = row_to_dict(raw, headers)
+        topic = _normalize_topic(row.get("الموضوع", ""))
+        source_id = str(row.get("ID", "") or f"row-{row_number}").strip()
+        image_url = str(row.get("رابط الصورة", "") or "").strip()
+        if not image_url.startswith("https://"):
+            continue
+        if str(row.get("Facebook Status", "")).strip().upper() == "PUBLISHED":
+            post_id = str(row.get("Facebook Post ID", "")).strip()
+            published_at = _parse_datetime(row.get("وقت آخر تشغيل", ""))
+            if post_id and published_at:
+                events.append(("POST", post_id, row_number, source_id, topic, image_url, published_at))
+        if str(row.get("Reel Status", "")).strip().upper() == "PUBLISHED":
+            reel_id = str(row.get("Reel Facebook ID", "")).strip()
+            published_at = _parse_datetime(row.get("Reel Published At", ""))
+            if reel_id and published_at:
+                events.append(("REEL", reel_id, row_number, source_id, topic, image_url, published_at))
+    return events[:MAX_SOURCES_PER_RUN]
+
+
+def _seed_queue(service, spreadsheet_id: str, existing: list[dict]):
+    known = {str(x.get("event_key", "")) for x in existing}
+    added = 0
+    for source_type, source_id, source_row, source_key, topic, image_url, published_at in _source_events(service, spreadsheet_id):
+        for story_number, offset in enumerate(STORY_OFFSETS_HOURS, start=1):
+            event_key = hashlib.sha256(f"{source_type}|{source_id}|{story_number}".encode("utf-8")).hexdigest()[:24]
+            if event_key in known:
+                continue
+            scheduled = published_at + timedelta(hours=offset)
+            _append_queue(service, spreadsheet_id, {
+                "event_key": event_key, "source_type": source_type, "source_id": source_id,
+                "source_row": source_row, "topic": topic, "image_url": image_url,
+                "published_at": published_at.isoformat(), "story_number": story_number,
+                "scheduled_at": scheduled.isoformat(), "status": "QUEUED",
+                "attempts": "0", "updated_at": _now().isoformat(),
+            })
+            known.add(event_key)
+            added += 1
+    print(f"FACEBOOK_STORY_QUEUE_SEEDED={added}")
+
+
+def _font(size: int):
+    candidates = (
+        "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    )
+    for path in candidates:
+        if Path(path).is_file():
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                pass
+    return ImageFont.load_default()
+
+
+def _render_story(image_url: str, topic: str, question: str, story_number: int) -> Path:
+    response = requests.get(image_url, timeout=45, headers={"User-Agent": "KhyratLegalStoryWorker/1.0"})
+    response.raise_for_status()
+    source = Image.open(io.BytesIO(response.content)).convert("RGB")
+    width, height = 1080, 1920
+    scale = max(width / source.width, height / source.height)
+    resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
+    left = (resized.width - width) // 2
+    top = (resized.height - height) // 2
+    canvas = resized.crop((left, top, left + width, top + height)).convert("RGBA")
+
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pixels = overlay.load()
+    for y in range(850, height):
+        alpha = int(205 * ((y - 850) / (height - 850)))
+        for x in range(width):
+            pixels[x, y] = (5, 22, 42, alpha)
+    canvas = Image.alpha_composite(canvas, overlay)
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle((64, 96, 1016, 250), radius=42, fill=(8, 36, 62, 225), outline=(220, 177, 83, 255), width=3)
+    draw.text((540, 172), "اسأل محمود | معلومة قانونية", font=_font(42), fill="white", anchor="mm", direction="rtl")
+    draw.text((540, 1330), topic, font=_font(48), fill=(242, 205, 126), anchor="mm", direction="rtl")
+    draw.rounded_rectangle((72, 1410, 1008, 1700), radius=44, fill=(255, 255, 255, 242))
+    draw.multiline_text((540, 1555), question, font=_font(54), fill=(8, 36, 62), anchor="mm", align="center", spacing=24, direction="rtl")
+    prompt = ("شوف المنشور على الصفحة" if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
+    draw.text((540, 1790), prompt, font=_font(34), fill="white", anchor="mm", direction="rtl")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    target = OUTPUT_DIR / f"story-{hashlib.sha256((topic + question).encode()).hexdigest()[:16]}.jpg"
+    canvas.convert("RGB").save(target, "JPEG", quality=90, optimize=True)
+    return target
+
+
+def _graph_url(version: str, object_id: str, edge: str = ""):
+    suffix = f"/{edge.lstrip('/')}" if edge else ""
+    return f"https://graph.facebook.com/v{version}/{object_id}{suffix}"
+
+
+def _publish_photo_story(*, page_id: str, token: str, version: str, image_path: Path):
+    with image_path.open("rb") as handle:
+        upload = requests.post(
+            _graph_url(version, page_id, "photos"),
+            data={"access_token": token, "published": "false"},
+            files={"source": (image_path.name, handle, "image/jpeg")},
+            timeout=180,
+        )
+    if not upload.ok:
+        raise RuntimeError(f"PHOTO_STORY_UPLOAD_FAILED HTTP {upload.status_code}: {upload.text[:1200]}")
+    photo_id = str(upload.json().get("id", "")).strip()
+    if not photo_id:
+        raise RuntimeError(f"PHOTO_STORY_UPLOAD_MISSING_ID: {upload.text[:500]}")
+    publish = requests.post(
+        _graph_url(version, page_id, "photo_stories"),
+        data={"access_token": token, "photo_id": photo_id},
+        timeout=90,
+    )
+    if not publish.ok:
+        raise RuntimeError(f"PHOTO_STORY_PUBLISH_FAILED HTTP {publish.status_code}: {publish.text[:1200]}")
+    payload = publish.json()
+    story_id = str(payload.get("post_id") or payload.get("id") or "").strip()
+    if not story_id:
+        raise RuntimeError(f"PHOTO_STORY_PUBLISH_MISSING_ID: {payload}")
+    return photo_id, story_id
+
+
+def run():
+    cfg = load_facebook_engagement_config()
+    service = create_service(cfg["service_account_info"])
+    spreadsheet_id = cfg["sheet_id"]
+    _queue_sheet(service, spreadsheet_id)
+    queue = _read_queue(service, spreadsheet_id)
+    _seed_queue(service, spreadsheet_id, queue)
+    queue = _read_queue(service, spreadsheet_id)
+    now = _now()
+    processed = 0
+    for sheet_row, item in enumerate(queue, start=2):
+        if processed >= 12:
+            break
+        status = str(item.get("status", "")).upper()
+        if status == "PUBLISHED" or status == "BLOCKED":
+            continue
+        attempts = int(item.get("attempts", "0") or "0")
+        scheduled = _parse_datetime(item.get("scheduled_at", ""))
+        if not scheduled or scheduled > now or attempts >= MAX_ATTEMPTS:
+            continue
+        story_number = int(item.get("story_number", "1") or "1")
+        topic = _normalize_topic(item.get("topic", ""))
+        questions = _question_set(topic)
+        question = questions[max(0, min(2, story_number - 1))]
+        try:
+            image_path = _render_story(item.get("image_url", ""), topic, question, story_number)
+            photo_id, story_id = _publish_photo_story(
+                page_id=cfg["facebook_page_id"],
+                token=cfg["facebook_page_access_token"],
+                version=cfg["facebook_graph_version"],
+                image_path=image_path,
+            )
+            _update_queue(service, spreadsheet_id, sheet_row, {
+                "status": "PUBLISHED", "photo_id": photo_id, "story_id": story_id,
+                "attempts": attempts + 1, "last_error": "", "updated_at": now.isoformat(),
+            })
+            print(f"FACEBOOK_STORY_PUBLISHED type={item.get('source_type')} source={item.get('source_id')} story={story_number} id={story_id}")
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"[:1400]
+            blocked = "PHOTO_STORY_PUBLISH_FAILED HTTP 400" in message or "Unsupported post request" in message or "permission" in message.lower()
+            _update_queue(service, spreadsheet_id, sheet_row, {
+                "status": "BLOCKED" if blocked else "FAILED",
+                "attempts": attempts + 1, "last_error": message, "updated_at": now.isoformat(),
+            })
+            print(f"FACEBOOK_STORY_FAILED source={item.get('source_id')} story={story_number} blocked={blocked} error={message}")
+        processed += 1
+    print(f"FACEBOOK_STORY_WORKER_COMPLETE processed={processed}")
+
+
+if __name__ == "__main__":
+    run()
