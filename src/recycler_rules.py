@@ -212,7 +212,9 @@ def legacy_source_for_slot(source_rows_list: list[dict[str, str]], index: int, u
     if not source_rows_list: return None
     for offset in range(len(source_rows_list)):
         candidate = source_rows_list[(index + offset) % len(source_rows_list)]
-        if normalize_topic(candidate.get("الموضوع", "")) not in used_topics: return candidate
+        candidate_topic = str(candidate.get("الموضوع", "") or "")
+        if normalize_topic(candidate_topic) not in used_topics and not _near_duplicate_topic(candidate_topic, used_topics):
+            return candidate
     return None
 
 
