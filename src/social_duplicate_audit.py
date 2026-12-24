@@ -11,7 +11,7 @@ from pathlib import Path
 
 from config import load_config
 from sheets import create_service, get_values, row_to_dict
-from post_bank import get_bank_rows
+from post_bank import BANK_HEADERS
 from utils import sheet_name_from_range
 
 OUT = Path("artifacts/social-duplicate-audit")
@@ -80,7 +80,17 @@ def main() -> int:
         raise RuntimeError("Social duplicate audit could not read the Content header row.")
     headers = [str(value or "").strip() for value in values[0]]
     rows = [(number, row_to_dict(raw, headers)) for number, raw in enumerate(values[1:], start=2)]
-    bank_rows = get_bank_rows(service, config["sheet_id"])
+    # Read PostBank directly. Do not call get_bank_rows(), because its helper
+    # also ensures/creates the tab and rewrites headers, which would violate
+    # this audit's read-only contract.
+    try:
+        bank_values = get_values(service, config["sheet_id"], "PostBank!A:N")
+        bank_rows = []
+        for raw in bank_values[1:]:
+            padded = list(raw) + [""] * (len(BANK_HEADERS) - len(raw))
+            bank_rows.append({BANK_HEADERS[i]: str(padded[i]) for i in range(len(BANK_HEADERS))})
+    except Exception:
+        bank_rows = []
 
     by_id = defaultdict(list)
     by_body = defaultdict(list)
