@@ -131,6 +131,10 @@ def _update_queue(service, spreadsheet_id: str, row_number: int, item: dict):
 
 
 def _source_events(service, spreadsheet_id: str):
+    # Seed only newly published sources during the first two hours after rollout.
+    # This prevents a first deployment from backfilling old posts and blasting 3 overdue Stories at once.
+    seed_cutoff = _now() - timedelta(hours=2)
+    current_time = _now()
     values = get_values(service, spreadsheet_id, "Content!A:CB")
     if not values:
         return []
@@ -146,12 +150,12 @@ def _source_events(service, spreadsheet_id: str):
         if str(row.get("Facebook Status", "")).strip().upper() == "PUBLISHED":
             post_id = str(row.get("Facebook Post ID", "")).strip()
             published_at = _parse_datetime(row.get("وقت آخر تشغيل", ""))
-            if post_id and published_at:
+            if post_id and published_at and seed_cutoff <= published_at <= current_time:
                 events.append(("POST", post_id, row_number, source_id, topic, image_url, published_at))
         if str(row.get("Reel Status", "")).strip().upper() == "PUBLISHED":
             reel_id = str(row.get("Reel Facebook ID", "")).strip()
             published_at = _parse_datetime(row.get("Reel Published At", ""))
-            if reel_id and published_at:
+            if reel_id and published_at and seed_cutoff <= published_at <= current_time:
                 events.append(("REEL", reel_id, row_number, source_id, topic, image_url, published_at))
     return events[:MAX_SOURCES_PER_RUN]
 
