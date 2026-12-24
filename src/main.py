@@ -22,7 +22,7 @@ from gemini import generate_post, generate_image_scene_from_post, _deterministic
 from image_generator import ImageGenerationError, brand_published_image, create_legal_image, build_image_regeneration_brief, assert_image_not_duplicate, is_image_provider_blocked
 from image_qa import ImageQAError, qa_image, summarize_qa
 from legal_research import has_verified_legal_source, research_legal_topic, validate_legal_citations
-from social_content import append_hashtags, sanitize_social_copy, sanitize_topic, split_hashtags
+from social_content import append_hashtags, append_facebook_engagement_cta, sanitize_social_copy, sanitize_topic, split_hashtags
 from linkedin_publisher import LinkedInPublishError, delete_post as delete_linkedin_post, publish_to_linkedin, resolve_member_urn
 from post_bank import add_published_post, build_previous_context, get_bank_rows
 from sheets import create_service, ensure_headers, get_values, row_to_dict, update_row
@@ -1114,7 +1114,7 @@ def _repair_published_bad_image(*, service, config, sheet_name: str, row_number:
             post_urn=linkedin_old,
         )
 
-    facebook_post = append_hashtags(sanitize_social_copy(_remove_facebook_page_link(post)), topic)
+    facebook_post = append_facebook_engagement_cta(append_hashtags(sanitize_social_copy(_remove_facebook_page_link(post)), topic), topic)
 
     # Keep LinkedIn platform-native during image repair too. Never republish the
     # consumer-facing Facebook caption verbatim as a LinkedIn post.
@@ -1286,7 +1286,7 @@ def _process_row_once(*, service, config, sheet_name: str, row_number: int, row:
             ) from editorial_exc
         editorial["facebook_comments"] = [sanitize_social_copy(x) for x in editorial.get("facebook_comments", []) if sanitize_social_copy(x)]
         editorial["linkedin_comments"] = [sanitize_social_copy(x) for x in editorial.get("linkedin_comments", []) if sanitize_social_copy(x)]
-        facebook_post = append_hashtags(sanitize_social_copy(_remove_facebook_page_link(editorial["facebook_post"])), topic)
+        facebook_post = append_facebook_engagement_cta(append_hashtags(sanitize_social_copy(_remove_facebook_page_link(editorial["facebook_post"])), topic), topic)
         linkedin_body, _ = split_hashtags(editorial.get("linkedin_post", ""))
         linkedin_post = append_hashtags(sanitize_social_copy(linkedin_body), topic)
         try:
