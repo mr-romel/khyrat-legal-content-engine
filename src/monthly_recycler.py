@@ -251,14 +251,9 @@ def recycle_month_if_needed(*, service, spreadsheet_id: str, sheet_name: str, cu
         else:
             legacy = legacy_source_for_slot(source_rows_list, index, used_topics)
             if legacy is None:
-                topic_pool = adaptive_topic_pool(current_key, set(), {c: 0 for c in historically_used_categories(values, current_key)}, {a: 0 for a in ANGLE_LIBRARY})
-                brief = _select_next_brief(topic_pool, set(), set(), recent_signature)
-                if not brief:
-                    break
-                topic = brief["topic"].strip(); angle = brief["angle"].strip(); source = brief["legal_sources"].strip()
-                category, fmt, objective = brief["category"], brief["format"], brief["objective"]
-                source_label = "500-Topic-Bank new cycle"
-                topic_pool.remove(brief)
+                # Exhaustion is preferable to repeating an already-used legal search intent.
+                print(f"Monthly recycler: no unused topic remains for slot {publish_date} {posting_time}; leaving the slot uncreated.")
+                break
             else:
                 topic = legacy["الموضوع"].strip(); angle = ANGLE_LIBRARY[index % len(ANGLE_LIBRARY)]
                 source = legacy.get("المصادر القانونية", "")
