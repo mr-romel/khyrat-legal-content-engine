@@ -290,15 +290,23 @@ def _font(size: int):
 
 
 def _render_story(image_url: str, topic: str, question: str, story_number: int, source_type: str = "POST") -> Path:
-    response = requests.get(image_url, timeout=45, headers={"User-Agent": "KhyratLegalStoryWorker/1.0"})
-    response.raise_for_status()
-    source = Image.open(io.BytesIO(response.content)).convert("RGB")
     width, height = 1080, 1920
-    scale = max(width / source.width, height / source.height)
-    resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
-    left = (resized.width - width) // 2
-    top = (resized.height - height) // 2
-    canvas = resized.crop((left, top, left + width, top + height)).convert("RGBA")
+    if image_url.startswith("https://"):
+        response = requests.get(image_url, timeout=45, headers={"User-Agent": "KhyratLegalStoryWorker/1.0"})
+        response.raise_for_status()
+        source = Image.open(io.BytesIO(response.content)).convert("RGB")
+        scale = max(width / source.width, height / source.height)
+        resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
+        left = (resized.width - width) // 2
+        top = (resized.height - height) // 2
+        canvas = resized.crop((left, top, left + width, top + height)).convert("RGBA")
+    else:
+        canvas = Image.new("RGBA", (width, height), (8, 36, 62, 255))
+        draw_bg = ImageDraw.Draw(canvas)
+        for y in range(height):
+            shade = int(24 + 50 * y / height)
+            draw_bg.line((0, y, width, y), fill=(5, shade, 78, 255))
+        draw_bg.ellipse((700, 260, 1250, 810), outline=(220, 177, 83, 90), width=8)
 
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     pixels = overlay.load()
