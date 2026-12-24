@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from facebook_story_worker import STORY_OFFSETS_HOURS, _page_feed_events, _parse_datetime, _question_set
+from facebook_story_worker import STORY_OFFSETS_HOURS, _comment_status_for_story, _page_feed_events, _parse_datetime, _question_set
 
 
 def test_story_sequence_uses_two_four_four_hour_spacing():
@@ -75,3 +75,33 @@ def test_comment_is_scheduled_once_on_first_story_only():
 
     assert STORY_OFFSETS_HOURS[0] == 2
     assert len(STORY_OFFSETS_HOURS) == 3
+
+
+def test_opening_comment_is_queued_only_once_per_content_item():
+    assert _comment_status_for_story(1) == "QUEUED"
+    assert _comment_status_for_story(2) == "NOT_APPLICABLE"
+    assert _comment_status_for_story(3) == "NOT_APPLICABLE"
+
+
+def test_page_feed_keeps_text_only_posts_for_branded_story():
+    import facebook_story_worker as worker
+
+    monkeypatch_payload = {
+        "data": [{
+            "id": "page_103",
+            "message": "سؤال قانوني عن عقد العمل",
+            "created_time": "2026-12-24T12:00:00+0000",
+            "permalink_url": "https://www.facebook.com/page/posts/103",
+            "is_published": True,
+            "attachments": {"data": []},
+        }]
+    }
+    worker._graph_get = lambda *args, **kwargs: monkeypatch_payload
+    events = _page_feed_events({
+        "facebook_page_id": "page",
+        "facebook_page_access_token": "token",
+        "facebook_graph_version": "26.0",
+    })
+    assert len(events) == 1
+    assert events[0][1] == "page_103"
+    assert events[0][5] == ""
