@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/facebook-stories.yml"
       - "src/facebook_story_worker.py"
+      - ".github/workflows/quality-check.yml"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
