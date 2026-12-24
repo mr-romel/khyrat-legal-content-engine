@@ -285,16 +285,24 @@ def _font(size: int):
 
 def _render_story(image_url: str, topic: str, question: str, story_number: int, source_type: str = "POST") -> Path:
     width, height = 1080, 1920
+    source = None
     if image_url.startswith("https://"):
-        response = requests.get(image_url, timeout=45, headers={"User-Agent": "KhyratLegalStoryWorker/1.0"})
-        response.raise_for_status()
-        source = Image.open(io.BytesIO(response.content)).convert("RGB")
+        try:
+            response = requests.get(image_url, timeout=45, headers={"User-Agent": "KhyratLegalStoryWorker/1.0"})
+            response.raise_for_status()
+            source = Image.open(io.BytesIO(response.content)).convert("RGB")
+        except (requests.RequestException, OSError, ValueError):
+            # Stale/missing source artwork must not block a scheduled Story.
+            source = None
+
+    if source is not None:
         scale = max(width / source.width, height / source.height)
         resized = source.resize((int(source.width * scale), int(source.height * scale)), Image.Resampling.LANCZOS)
         left = (resized.width - width) // 2
         top = (resized.height - height) // 2
         canvas = resized.crop((left, top, left + width, top + height)).convert("RGBA")
     else:
+        # Use the branded legal background when no usable source image exists.
         canvas = Image.new("RGBA", (width, height), (8, 36, 62, 255))
         draw_bg = ImageDraw.Draw(canvas)
         for y in range(height):
