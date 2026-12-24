@@ -97,7 +97,7 @@ def _sheet_id() -> str:
     # A few existing GitHub secrets were pasted with a leading shell escape.
     # Strip that harmless prefix before validating the ID or falling back to URL.
     direct = _optional("GOOGLE_SHEET_ID").lstrip("\\").strip().strip('"').strip("'")
-    if direct and re.fullmatch(r"[A-Za-z0-9_-]{20,}", direct):
+    if direct and re.fullmatch(r"[A-Za-z0-9_-]+", direct):
         return direct
 
     # The verified connection test uses the Sheet URL. Accept it directly so
