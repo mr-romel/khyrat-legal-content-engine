@@ -656,6 +656,7 @@ def _visual_topic_family(topic: str) -> str:
         ("cyber_extortion", ("الابتزاز الإلكتروني", "الابتزاز الالكتروني", "ابتزاز إلكتروني", "ابتزاز الكتروني", "ابتزاز")),
         ("secret_threat", ("تهديد", "إفشاء", "افشاء", "أسرار", "اسرار", "ابتزاز", "مساومة")),
         ("unauthorized_recording", ("تصوير", "التصوير", "كاميرا", "تسجيل دون إذن", "تصوير دون إذن", "خصوصية الصورة")),
+        ("document_forgery", ("تزوير المحررات", "المحررات الإلكترونية", "المحررات الالكترونية", "محرر إلكتروني", "محرر الكتروني", "تزوير محرر", "تزوير مستند", "تقليد توقيع", "اصطناع محرر")),
         ("privacy_violation", ("انتهاك حرمة الحياة الخاصة", "حرمة الحياة الخاصة", "الحياة الخاصة", "الخصوصية", "خصوصية", "بيانات شخصية", "الحياة الشخصية")),
         ("harassment", ("تحرش", "مضايقة", "ملاحقة")),
         ("identity_impersonation", ("انتحال الشخصية", "انتحال", "تزوير الهوية", "هوية مزورة", "identity theft", "impersonation", "identity fraud")),
@@ -685,8 +686,9 @@ def _visual_topic_content_aligned(topic: str, post: str) -> bool:
     """Return whether a Sheet topic and its published post can safely share one Reel."""
     topic_family = _visual_topic_family(topic)
     post_family = _visual_topic_family(post)
-    # A generic title may be inferred from its approved post later in the pipeline.
-    return topic_family == "general" or topic_family == post_family
+    # A topic that the classifier cannot identify is not proof of alignment.
+    # Require both title and published copy to resolve to the same legal family.
+    return topic_family == post_family
 
 
 _VISUAL_SCENES = {
@@ -699,6 +701,16 @@ _VISUAL_SCENES = {
         "A person reviewing an unfamiliar account profile on a smartphone while holding a fictional identity card for comparison, screen fully unreadable, contemporary realistic setting.",
         "A secure desk scene with a sealed digital evidence envelope, a fictional identity card, and a smartphone showing a blurred login notification, focused on tracing an impersonating account.",
         "A neutral identity-verification workstation with document scanner, camera, fictional ID card and fingerprint reader arranged clearly, contemporary documentary realism, no logos or legible text."
+    ],
+    "document_forgery": [
+        "A forensic document examination desk with a fictional contract, blurred signatures, magnifying glass and neutral evidence sleeves; no readable names, numbers or official seals.",
+        "A close-up of two fictional document copies being compared side by side under neutral office lighting, all text and signatures fully blurred.",
+        "A digital forensics workstation displaying an abstract document metadata timeline with unreadable interface text, beside a sealed evidence envelope.",
+        "A lawyer carefully reviewing a fictional signed agreement with a document scanner and blank evidence tags, no legible text or real personal data.",
+        "A close-up of a magnifying glass over a blurred signature on a fictional paper document, with a pen and archival folder on a clean desk.",
+        "A modern office scene showing a secure laptop and a fictional electronic document preview with all text blurred, illustrating digital document verification.",
+        "A neutral evidence table with a fictional stamped document, a second comparison copy and a transparent evidence sleeve, no legible text or real seals.",
+        "A document examiner comparing paper texture and signature placement on fictional records using a desk lamp and magnifier, contemporary documentary realism."
     ],
     "privacy_violation": [
         "A realistic contemporary home-office scene with a person reviewing privacy settings on a smartphone, screen fully blurred, emphasizing control over personal information, no logos or readable text.",

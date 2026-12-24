@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/REEL_CATCH_UP_NOW.md"
+      - ".github/REEL_DAILY_RETRY_NOW.md"
 
 permissions:
   contents: write
@@ -56,8 +57,12 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: remotion/package.json
-      - name: Install static FFmpeg and ffprobe binaries
-        uses: FedericoCarboni/setup-ffmpeg@v3.1
+      - name: Install FFmpeg and ffprobe from Ubuntu packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Install Remotion renderer
         run: |
           cd remotion
@@ -102,7 +107,7 @@ jobs:
               external_ids = [str(row.get(k, '') or '').strip() for k in ('Reel Facebook ID', 'Reel YouTube ID')]
               tf = _visual_topic_family(topic)
               pf = _visual_topic_family(post)
-              aligned = bool(topic and post and (tf == 'general' or tf == pf))
+              aligned = bool(topic and post and tf == pf)
               social = fb == 'PUBLISHED' or li == 'PUBLISHED'
               reasons = []
               if not source_id: reasons.append('missing_id')

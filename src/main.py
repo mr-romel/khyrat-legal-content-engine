@@ -6,6 +6,7 @@ import os
 import re
 import traceback
 import time
+import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -196,6 +197,58 @@ def _duplicate_score(topic: str, bank_rows: list[dict[str, str]]) -> tuple[float
             if score > best_score:
                 best_score, best_topic = score, row.get("الموضوع", "")
     return best_score, best_topic
+
+
+def _publication_text_key(value: str) -> str:
+    """Normalize a social post body for exact cross-row duplicate detection."""
+    text = unicodedata.normalize("NFKC", str(value or ""))
+    text = re.sub(r"https?://\S+", " ", text, flags=re.I)
+    text = re.sub(r"#[\w\u0600-\u06FF_]+", " ", text)
+    text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text)
+    text = re.sub(r"[^\w\u0600-\u06FF]+", " ", text, flags=re.UNICODE)
+    return " ".join(text.casefold().split())
+
+
+def _duplicate_publication_reason(*, service, config, sheet_name: str, row_number: int,
+                                  row: dict[str, str], post: str,
+                                  bank_rows: list[dict[str, str]]) -> str:
+    """Fail closed on duplicate immutable IDs or already-published identical copy."""
+    source_id = str(row.get("ID", "") or "").strip()
+    try:
+        values = get_values(service, config["sheet_id"], config["sheet_range"])
+        sheet_rows = [(number, row_to_dict(raw)) for number, raw in enumerate(values[1:], start=2)]
+    except Exception as exc:
+        return f"uniqueness check could not read the live sheet ({type(exc).__name__}); publication held."
+
+    if source_id:
+        same_id = [
+            (number, candidate) for number, candidate in sheet_rows
+            if number != row_number and str(candidate.get("ID", "") or "").strip() == source_id
+            and str(candidate.get("الحالة", "") or "").strip().upper() != "CANCELLED"
+        ]
+        if same_id:
+            rows = ",".join(str(number) for number, _ in same_id)
+            return f"duplicate immutable source ID {source_id!r} also appears on row(s) {rows}; resolve the source rows before publishing."
+
+    body_key = _publication_text_key(post)
+    if len(body_key) >= 160:
+        for bank in bank_rows:
+            bank_source = str(bank.get("Source Row ID", "") or "").strip()
+            bank_key = _publication_text_key(str(bank.get("المحتوى", "") or ""))
+            if source_id and bank_source == source_id:
+                return f"source ID {source_id!r} already has a publication record in PostBank."
+            if bank_key and bank_key == body_key:
+                return f"identical normalized post body already exists in PostBank (source ID {bank_source or 'unknown'})."
+        for number, candidate in sheet_rows:
+            if number == row_number:
+                continue
+            if str(candidate.get("الحالة", "") or "").strip().upper() == "CANCELLED":
+                continue
+            candidate_key = _publication_text_key(str(candidate.get("المحتوى", "") or ""))
+            if candidate_key and candidate_key == body_key:
+                candidate_id = str(candidate.get("ID", "") or "").strip()
+                return f"identical normalized post body already exists on sheet row {number} (source ID {candidate_id or 'unknown'})."
+    return ""
 
 
 def _linkedin_token_blocked(row: dict[str, str]) -> bool:
@@ -1187,6 +1240,22 @@ def _process_row_once(*, service, config, sheet_name: str, row_number: int, row:
     pillar, objective = classify(topic, row.get("المحتوى", ""))
     try:
         post, image_url, image_path, review_level, review_text, legal_sources = _generate_if_needed(service=service, config=config, sheet_name=sheet_name, row_number=row_number, row=row, current=current, topic=topic, bank_rows=bank_rows)
+        duplicate_reason = _duplicate_publication_reason(
+            service=service, config=config, sheet_name=sheet_name, row_number=row_number,
+            row=row, post=post, bank_rows=bank_rows,
+        )
+        if duplicate_reason:
+            diagnostic = "DUPLICATE_PUBLICATION_BLOCKED: " + duplicate_reason
+            update_row(service, config["sheet_id"], sheet_name, row_number, {
+                "الحالة": "BLOCKED_DUPLICATE",
+                "آخر خطأ": diagnostic[:1500],
+                "Recovery Failure Class": "DUPLICATE_PUBLICATION",
+                "Recovery Strategy": "MANUAL_REVIEW",
+                "Recovery Next At": "HOLD",
+                "وقت آخر تشغيل": current.isoformat(),
+            })
+            print(f"PUBLICATION SAFETY GATE: row={row_number} blocked before platform delivery: {diagnostic}")
+            return
         # Persist the final generated post on every successful generation, including when
         # an existing image is reused. Downstream workers must never depend on image generation
         # to obtain the canonical post text.

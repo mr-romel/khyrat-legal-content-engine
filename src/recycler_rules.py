@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import re
+import unicodedata
 from calendar import monthrange
 
 from sheets import row_to_dict
@@ -90,6 +92,46 @@ def normalize_topic(value: str) -> str:
     return text.casefold()
 
 
+_TOPIC_STOPWORDS = {
+    "القانون", "قانون", "المصري", "المصرية", "مصر", "في", "من", "على", "عن",
+    "ما", "هل", "كيف", "متى", "لماذا", "دليل", "عملي", "عملية", "شرح",
+    "شروط", "ضوابط", "حالات", "أهم", "اهم", "أساسيات", "اساسيات",
+    "إجراءات", "اجراءات", "كيفية", "قبل", "بعد", "مع", "بين", "كل",
+}
+
+
+def _topic_tokens(value: str) -> set[str]:
+    text = unicodedata.normalize("NFKC", normalize_topic(value))
+    text = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text)
+    text = re.sub(r"[^\w\u0600-\u06FF]+", " ", text, flags=re.UNICODE)
+    tokens = set()
+    for token in text.split():
+        token = token.strip()
+        if token.startswith("ال") and len(token) > 4:
+            token = token[2:]
+        if len(token) > 1 and token not in _TOPIC_STOPWORDS:
+            tokens.add(token)
+    return tokens
+
+
+def _near_duplicate_topic(candidate: str, used_topics: set[str]) -> bool:
+    candidate_tokens = _topic_tokens(candidate)
+    if len(candidate_tokens) < 2:
+        return False
+    for previous in used_topics:
+        previous_tokens = _topic_tokens(previous)
+        if len(previous_tokens) < 2:
+            continue
+        overlap = len(candidate_tokens & previous_tokens)
+        if overlap < 2:
+            continue
+        containment = overlap / min(len(candidate_tokens), len(previous_tokens))
+        jaccard = overlap / len(candidate_tokens | previous_tokens)
+        if containment >= 0.90 or jaccard >= 0.72:
+            return True
+    return False
+
+
 def brief_key(item: dict[str, str]) -> tuple[str, str, str]:
     return (str(item.get("category", "")).strip().casefold(), normalize_topic(item.get("topic", "")), str(item.get("angle", "")).strip().casefold())
 
@@ -170,7 +212,9 @@ def legacy_source_for_slot(source_rows_list: list[dict[str, str]], index: int, u
     if not source_rows_list: return None
     for offset in range(len(source_rows_list)):
         candidate = source_rows_list[(index + offset) % len(source_rows_list)]
-        if normalize_topic(candidate.get("الموضوع", "")) not in used_topics: return candidate
+        candidate_topic = str(candidate.get("الموضوع", "") or "")
+        if normalize_topic(candidate_topic) not in used_topics and not _near_duplicate_topic(candidate_topic, used_topics):
+            return candidate
     return None
 
 
@@ -182,8 +226,13 @@ def base_topic_key(value: str) -> str:
 
 def topic_pool_for_month(current_key: str, used_topics: set[str]) -> list[dict[str, str]]:
     used = {str(value).strip().casefold() for value in (used_topics or set()) if str(value).strip()}
-    available = [item for item in EXPANDED_TOPIC_BANK if normalize_topic(item["topic"]) not in used]
-    if not available: available = list(EXPANDED_TOPIC_BANK)
+    # Never restart the topic bank when exhausted: that silently republishes old search intents.
+    # Exclude both exact repeats and close title variants of already-used legal topics.
+    available = [
+        item for item in EXPANDED_TOPIC_BANK
+        if normalize_topic(item["topic"]) not in used
+        and not _near_duplicate_topic(item["topic"], used)
+    ]
     def rank(item): return hashlib.sha256(f"{current_key}|{item['category']}|{item['topic']}|{item['angle']}".encode("utf-8")).hexdigest()
     buckets = {category: [] for category in CATEGORY_ORDER}; extras = []
     for item in available: (buckets[item["category"]] if item["category"] in buckets else extras).append(item)
