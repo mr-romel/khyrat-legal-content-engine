@@ -145,63 +145,99 @@ def _graph_get(version: str, path: str, token: str, params: dict | None = None):
 
 
 def _cleanup_story_queue(service, spreadsheet_id: str, queue: list[dict], cfg: dict):
-    """Delete only Story posts created by this worker; cancel legacy pending rows."""
-    page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
+    """Delete only photo objects uploaded by this worker and batch queue writes."""
+    token, version = cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
     deleted = cancelled = manual_review = 0
+    pending_updates = []
+
     for row_number, item in enumerate(queue, start=2):
         status = str(item.get("status", "")).strip().upper()
-        if status == "PUBLISHED":
-            story_id = str(item.get("story_id", "")).strip()
-            photo_id = str(item.get("photo_id", "")).strip()
-            # The published Story's post_id is the primary deletion target.
-            target_id = story_id or photo_id
-            if not target_id:
-                _update_queue(service, spreadsheet_id, row_number, {
-                    "status": "MANUAL_REVIEW",
-                    "last_error": "Published Story has no story_id/photo_id; not deleted automatically.",
-                    "updated_at": _now().isoformat(),
-                })
-                manual_review += 1
-                continue
-            try:
-                response = requests.delete(
-                    _graph_url(version, target_id),
-                    params={"access_token": token},
-                    timeout=90,
-                )
-                try:
-                    payload = response.json()
-                except ValueError:
-                    payload = {"raw": response.text[:500]}
-                if not response.ok or payload.get("error") or payload.get("success") is not True:
-                    error = payload.get("error", {}) if isinstance(payload, dict) else {}
-                    raise RuntimeError(
-                        f"HTTP {response.status_code} code={error.get('code')} "
-                        f"message={error.get('message') or payload}"
-                    )
-                _update_queue(service, spreadsheet_id, row_number, {
-                    "status": "DELETED",
-                    "last_error": "",
-                    "updated_at": _now().isoformat(),
-                })
-                deleted += 1
-            except Exception as exc:
-                _update_queue(service, spreadsheet_id, row_number, {
-                    "status": "MANUAL_REVIEW",
-                    "last_error": f"Delete not confirmed for {target_id}: {type(exc).__name__}: {exc}"[:1200],
-                    "updated_at": _now().isoformat(),
-                })
-                manual_review += 1
-                print(f"FACEBOOK_STORY_DELETE_UNCONFIRMED target={target_id} error={type(exc).__name__}: {exc}")
-        elif status not in {"DELETED", "CANCELLED", "MANUAL_REVIEW"}:
-            _update_queue(service, spreadsheet_id, row_number, {
-                "status": "CANCELLED",
-                "last_error": "Legacy Story queue cancelled during clean restart.",
-                "updated_at": _now().isoformat(),
-            })
-            cancelled += 1
-    print(f"FACEBOOK_STORY_CLEANUP_COMPLETE deleted={deleted} cancelled={cancelled} manual_review={manual_review}")
+        changes = None
 
+        if status == "PUBLISHED":
+            # /photo_stories returns both post_id and photo_id. The Photo node is
+            # the supported deletion target; the Story post_id is not interchangeable.
+            target_id = str(item.get("photo_id", "")).strip()
+            if not target_id:
+                changes = {
+                    "status": "MANUAL_REVIEW",
+                    "last_error": "Published Story has no photo_id; safe API deletion cannot be attempted.",
+                    "updated_at": _now().isoformat(),
+                }
+                manual_review += 1
+            else:
+                try:
+                    response = requests.delete(
+                        _graph_url(version, target_id),
+                        params={"access_token": token},
+                        timeout=90,
+                    )
+                    try:
+                        payload = response.json()
+                    except ValueError:
+                        payload = {"raw": response.text[:500]}
+                    if not response.ok or not isinstance(payload, dict) or payload.get("error") or payload.get("success") is not True:
+                        error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                        raise RuntimeError(
+                            f"HTTP {response.status_code} code={error.get('code')} "
+                            f"message={error.get('message') or payload}"
+                        )
+                    changes = {
+                        "status": "DELETED",
+                        "last_error": "",
+                        "updated_at": _now().isoformat(),
+                    }
+                    deleted += 1
+                    print(f"FACEBOOK_STORY_DELETE_CONFIRMED photo_id={target_id}")
+                except Exception as exc:
+                    changes = {
+                        "status": "MANUAL_REVIEW",
+                        "last_error": f"Photo deletion not confirmed for {target_id}: {type(exc).__name__}: {exc}"[:1200],
+                        "updated_at": _now().isoformat(),
+                    }
+                    manual_review += 1
+                    print(f"FACEBOOK_STORY_DELETE_UNCONFIRMED photo_id={target_id} error={type(exc).__name__}: {exc}")
+        elif status not in {"DELETED", "CANCELLED", "MANUAL_REVIEW"}:
+            changes = {
+                "status": "CANCELLED",
+                "last_error": "Legacy Facebook Story queue cancelled during clean restart.",
+                "updated_at": _now().isoformat(),
+            }
+            cancelled += 1
+
+        if changes:
+            row = [str(item.get(key, "") or "") for key in QUEUE_HEADERS]
+            for key, value in changes.items():
+                row[QUEUE_HEADERS.index(key)] = str(value or "")
+            pending_updates.append({
+                "range": f"'{QUEUE_SHEET}'!A{row_number}:T{row_number}",
+                "values": [row],
+            })
+
+    # One Sheets write for the entire cleanup prevents the previous 60 writes/minute
+    # quota failure caused by one read + one write for every queue row.
+    if pending_updates:
+        body = {"valueInputOption": "RAW", "data": pending_updates}
+        for attempt in range(5):
+            try:
+                service.spreadsheets().values().batchUpdate(
+                    spreadsheetId=spreadsheet_id,
+                    body=body,
+                ).execute()
+                break
+            except Exception as exc:
+                message = str(exc)
+                is_rate_limited = "429" in message or "RATE_LIMIT_EXCEEDED" in message or "Quota exceeded" in message
+                if not is_rate_limited or attempt == 4:
+                    raise
+                import time
+                time.sleep(2 ** (attempt + 1))
+
+    print(
+        "FACEBOOK_STORY_CLEANUP_COMPLETE "
+        f"deleted={deleted} cancelled={cancelled} manual_review={manual_review} "
+        f"queue_rows_updated={len(pending_updates)}"
+    )
 
 def _page_feed_events(cfg: dict):
     page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
