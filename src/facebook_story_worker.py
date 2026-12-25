@@ -145,42 +145,54 @@ def _graph_get(version: str, path: str, token: str, params: dict | None = None):
 
 
 def _cleanup_story_queue(service, spreadsheet_id: str, queue: list[dict], cfg: dict):
-    """Delete only Story media created by this worker and cancel the legacy queue."""
+    """Delete only Story posts created by this worker; cancel legacy pending rows."""
     page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
     deleted = cancelled = manual_review = 0
     for row_number, item in enumerate(queue, start=2):
         status = str(item.get("status", "")).strip().upper()
         if status == "PUBLISHED":
+            story_id = str(item.get("story_id", "")).strip()
             photo_id = str(item.get("photo_id", "")).strip()
-            if not photo_id:
+            # The published Story's post_id is the primary deletion target.
+            target_id = story_id or photo_id
+            if not target_id:
                 _update_queue(service, spreadsheet_id, row_number, {
                     "status": "MANUAL_REVIEW",
-                    "last_error": "Published Story has no photo_id; not deleted automatically.",
+                    "last_error": "Published Story has no story_id/photo_id; not deleted automatically.",
                     "updated_at": _now().isoformat(),
                 })
                 manual_review += 1
                 continue
-            response = requests.delete(
-                _graph_url(version, photo_id),
-                params={"access_token": token},
-                timeout=90,
-            )
             try:
-                payload = response.json()
-            except ValueError:
-                payload = {"raw": response.text[:500]}
-            if not response.ok or payload.get("error") or payload.get("success") is False:
-                error = payload.get("error", {}) if isinstance(payload, dict) else {}
-                raise RuntimeError(
-                    f"STORY_DELETE_FAILED photo_id={photo_id} HTTP {response.status_code} "
-                    f"code={error.get('code')} message={error.get('message') or payload}"
+                response = requests.delete(
+                    _graph_url(version, target_id),
+                    params={"access_token": token},
+                    timeout=90,
                 )
-            _update_queue(service, spreadsheet_id, row_number, {
-                "status": "DELETED",
-                "last_error": "",
-                "updated_at": _now().isoformat(),
-            })
-            deleted += 1
+                try:
+                    payload = response.json()
+                except ValueError:
+                    payload = {"raw": response.text[:500]}
+                if not response.ok or payload.get("error") or payload.get("success") is not True:
+                    error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                    raise RuntimeError(
+                        f"HTTP {response.status_code} code={error.get('code')} "
+                        f"message={error.get('message') or payload}"
+                    )
+                _update_queue(service, spreadsheet_id, row_number, {
+                    "status": "DELETED",
+                    "last_error": "",
+                    "updated_at": _now().isoformat(),
+                })
+                deleted += 1
+            except Exception as exc:
+                _update_queue(service, spreadsheet_id, row_number, {
+                    "status": "MANUAL_REVIEW",
+                    "last_error": f"Delete not confirmed for {target_id}: {type(exc).__name__}: {exc}"[:1200],
+                    "updated_at": _now().isoformat(),
+                })
+                manual_review += 1
+                print(f"FACEBOOK_STORY_DELETE_UNCONFIRMED target={target_id} error={type(exc).__name__}: {exc}")
         elif status not in {"DELETED", "CANCELLED", "MANUAL_REVIEW"}:
             _update_queue(service, spreadsheet_id, row_number, {
                 "status": "CANCELLED",
