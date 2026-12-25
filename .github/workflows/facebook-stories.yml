@@ -2,14 +2,6 @@ name: Facebook Story Sequence
 # Manual Page feed discovery and first-comment follow-up are handled by the Story worker.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/facebook-stories.yml"
-      - "src/facebook_story_worker.py"
-      - ".github/workflows/quality-check.yml"
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
