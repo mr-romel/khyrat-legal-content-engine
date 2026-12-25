@@ -353,29 +353,61 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     print(f"FACEBOOK_STORY_QUEUE_SEEDED={len(pending)}")
 
 
+def _has_raqm() -> bool:
+    """Return whether Pillow has its native HarfBuzz/FriBidi text layout engine."""
+    try:
+        from PIL import features
+        return bool(features.check("raqm"))
+    except Exception:
+        return False
+
+
 def _rtl_text(value: str) -> str:
+    """Compatibility helper for callers/tests; never pre-shape text when RAQM is active."""
     text = str(value or "")
+    if _has_raqm():
+        return text
     try:
         import arabic_reshaper
         from bidi.algorithm import get_display
         return get_display(arabic_reshaper.reshape(text))
-    except Exception:
-        return text
+    except Exception as exc:
+        raise RuntimeError("Arabic shaping dependencies are unavailable; refusing to render broken Arabic.") from exc
 
 
 def _font(size: int):
     candidates = (
         "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf",
         "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     )
+    layout = getattr(ImageFont, "Layout", None)
+    layout_engine = getattr(layout, "RAQM", None) if _has_raqm() else None
     for path in candidates:
         if Path(path).is_file():
             try:
+                if layout_engine is not None:
+                    return ImageFont.truetype(path, size, layout_engine=layout_engine)
                 return ImageFont.truetype(path, size)
             except OSError:
                 pass
-    return ImageFont.load_default()
+    # Do not silently use Pillow's bitmap default font: it has no Arabic glyph shaping.
+    raise RuntimeError("No Arabic-capable TrueType font found. Install fonts-noto-core before publishing Stories.")
+
+
+def _text_bbox(draw, text: str, font):
+    if _has_raqm():
+        return draw.textbbox((0, 0), text, font=font, direction="rtl", language="ar")
+    return draw.textbbox((0, 0), _rtl_text(text), font=font)
+
+
+def _draw_text(draw, xy, text: str, *, font, fill, anchor="mt"):
+    if _has_raqm():
+        draw.text(xy, text, font=font, fill=fill, anchor=anchor, direction="rtl", language="ar")
+    else:
+        draw.text(xy, _rtl_text(text), font=font, fill=fill, anchor=anchor)
 
 
 def _wrap_rtl_text(value: str, font, max_width: int) -> list[str]:
@@ -386,7 +418,7 @@ def _wrap_rtl_text(value: str, font, max_width: int) -> list[str]:
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     for word in words[1:]:
         candidate = f"{current} {word}"
-        if probe.textbbox((0, 0), _rtl_text(candidate), font=font)[2] <= max_width:
+        if _text_bbox(probe, candidate, font)[2] - _text_bbox(probe, candidate, font)[0] <= max_width:
             current = candidate
         else:
             lines.append(current)
@@ -404,17 +436,16 @@ def _draw_rtl_wrapped(draw, value: str, center: tuple[int, int], font, fill, max
     if len(lines) > max_lines:
         lines = lines[:max_lines]
         last = lines[-1]
-        while last and draw.textbbox((0, 0), _rtl_text(last + "…"), font=font)[2] > max_width:
+        while last and (_text_bbox(draw, last + "…", font)[2] - _text_bbox(draw, last + "…", font)[0]) > max_width:
             last = last.rsplit(" ", 1)[0] if " " in last else last[:-1]
         lines[-1] = last + "…"
-    shaped = [_rtl_text(line) for line in lines]
-    heights = [draw.textbbox((0, 0), line, font=font)[3] - draw.textbbox((0, 0), line, font=font)[1] for line in shaped]
+    boxes = [_text_bbox(draw, line, font) for line in lines]
+    heights = [box[3] - box[1] for box in boxes]
     total_height = sum(heights) + spacing * (len(lines) - 1)
     y = center[1] - total_height // 2
-    for line, height in zip(shaped, heights):
-        draw.text((center[0], y), line, font=font, fill=fill, anchor="mt")
+    for line, height in zip(lines, heights):
+        _draw_text(draw, (center[0], y), line, font=font, fill=fill, anchor="mt")
         y += height + spacing
-
 
 def _render_story(image_url: str, topic: str, question: str, story_number: int, source_type: str = "POST") -> Path:
     width, height = 1080, 1920
@@ -457,7 +488,7 @@ def _render_story(image_url: str, topic: str, question: str, story_number: int, 
     draw.rounded_rectangle((72, 1410, 1008, 1700), radius=44, fill=(255, 255, 255, 242))
     _draw_rtl_wrapped(draw, question, (540, 1555), _font(50), (8, 36, 62), 820, max_lines=3, spacing=22)
     prompt = (("شاهد الريل على الصفحة" if source_type in {"REEL", "MANUAL_REEL"} else "شوف المنشور على الصفحة") if story_number < 3 else "تابع الصفحة لمزيد من التوضيح")
-    draw.text((540, 1790), _rtl_text(prompt), font=_font(34), fill="white", anchor="mm")
+    _draw_text(draw, (540, 1790), prompt, font=_font(34), fill="white", anchor="mm")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     target = OUTPUT_DIR / f"story-{hashlib.sha256((topic + question).encode()).hexdigest()[:16]}.jpg"
     canvas.convert("RGB").save(target, "JPEG", quality=90, optimize=True)
