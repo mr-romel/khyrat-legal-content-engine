@@ -144,6 +144,53 @@ def _graph_get(version: str, path: str, token: str, params: dict | None = None):
     return payload
 
 
+def _cleanup_story_queue(service, spreadsheet_id: str, queue: list[dict], cfg: dict):
+    """Delete only Story media created by this worker and cancel the legacy queue."""
+    page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
+    deleted = cancelled = manual_review = 0
+    for row_number, item in enumerate(queue, start=2):
+        status = str(item.get("status", "")).strip().upper()
+        if status == "PUBLISHED":
+            photo_id = str(item.get("photo_id", "")).strip()
+            if not photo_id:
+                _update_queue(service, spreadsheet_id, row_number, {
+                    "status": "MANUAL_REVIEW",
+                    "last_error": "Published Story has no photo_id; not deleted automatically.",
+                    "updated_at": _now().isoformat(),
+                })
+                manual_review += 1
+                continue
+            response = requests.delete(
+                _graph_url(version, photo_id),
+                params={"access_token": token},
+                timeout=90,
+            )
+            try:
+                payload = response.json()
+            except ValueError:
+                payload = {"raw": response.text[:500]}
+            if not response.ok or payload.get("error") or payload.get("success") is False:
+                error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                raise RuntimeError(
+                    f"STORY_DELETE_FAILED photo_id={photo_id} HTTP {response.status_code} "
+                    f"code={error.get('code')} message={error.get('message') or payload}"
+                )
+            _update_queue(service, spreadsheet_id, row_number, {
+                "status": "DELETED",
+                "last_error": "",
+                "updated_at": _now().isoformat(),
+            })
+            deleted += 1
+        elif status not in {"DELETED", "CANCELLED", "MANUAL_REVIEW"}:
+            _update_queue(service, spreadsheet_id, row_number, {
+                "status": "CANCELLED",
+                "last_error": "Legacy Story queue cancelled during clean restart.",
+                "updated_at": _now().isoformat(),
+            })
+            cancelled += 1
+    print(f"FACEBOOK_STORY_CLEANUP_COMPLETE deleted={deleted} cancelled={cancelled} manual_review={manual_review}")
+
+
 def _page_feed_events(cfg: dict):
     page_id, token, version = cfg["facebook_page_id"], cfg["facebook_page_access_token"], cfg["facebook_graph_version"]
     payload = _graph_get(version, f"{page_id}/feed", token, {
@@ -430,6 +477,9 @@ def run():
     spreadsheet_id = cfg["sheet_id"]
     _queue_sheet(service, spreadsheet_id)
     queue = _read_queue(service, spreadsheet_id)
+    if os.getenv("FACEBOOK_STORY_CLEANUP_ONLY", "").strip().lower() == "true":
+        _cleanup_story_queue(service, spreadsheet_id, queue, cfg)
+        return
     _seed_queue(service, spreadsheet_id, queue, cfg)
     queue = _read_queue(service, spreadsheet_id)
     now = _now()
