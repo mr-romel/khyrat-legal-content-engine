@@ -7,6 +7,8 @@ on:
     paths:
       - "src/facebook_story_worker.py"
       - ".github/workflows/facebook-stories.yml"
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
