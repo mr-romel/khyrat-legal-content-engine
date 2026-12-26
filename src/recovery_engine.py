@@ -132,6 +132,15 @@ def retry_is_due(row: dict[str, Any], now: datetime) -> bool:
     except (TypeError, ValueError):
         return True
 
+def choose_priority_candidate(
+    primary_candidates: list[tuple[int, dict[str, Any]]],
+    recovery_candidates: list[tuple[int, dict[str, Any]]],
+) -> tuple[int, dict[str, Any]] | None:
+    """Serve due, untouched READY content before retrying previously failed rows."""
+    primary = choose_fair_candidate(primary_candidates)
+    return primary if primary is not None else choose_fair_candidate(recovery_candidates)
+
+
 def choose_fair_candidate(candidates: list[tuple[int, dict[str, Any]]]) -> tuple[int, dict[str, Any]] | None:
     """Oldest valid attempt instant wins; blank timestamps get first service."""
     if not candidates:
