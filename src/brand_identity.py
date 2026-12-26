@@ -34,16 +34,13 @@ def build_editorial_image_prompt(*, topic: str, post_context: str, visual_descri
     # character limit; never let broad style rules or long post text truncate the
     # actual subject the image must depict.
     return (
-        "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: "
-        f"{scene[:560]}\n"
-        f"LEGAL TOPIC: {topic[:140] or 'Not specified'}\n"
-        "Create one photorealistic editorial image in a setting appropriate to the described scene. "
-        "Use contemporary 2020s architecture, infrastructure, clothing and materials. "
-        "The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. "
-        "Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. "
-        "No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. "
-        "PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respectful appearance. Prefer a people-free scene when a person is not essential. Do not substitute a woman-shaped silhouette or obscure female figure.\n"
-        "No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\n"
-        "STRICT PUBLIC-FIGURE EXCLUSION: Never depict, reference, imitate, or generate the recognizable face, likeness, portrait, silhouette, caricature, or photograph of any current or former head of state, president, prime minister, monarch, political leader, or government official. Do not use political leaders as visual examples. Prefer topic-specific objects, documents, locations, neutral abstract scenes, or anonymous non-identifiable figures.\n"
-        f"SHORT SOURCE CONTEXT: {context[:180] or 'Use only the primary visual brief.'}"
+        "PRIMARY VISUAL BRIEF: " + scene[:560] + "\\n"
+        + "LEGAL TOPIC: " + (topic[:140] or "Not specified") + "\\n"
+        + "Create one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use realistic contemporary Egyptian settings where relevant. "
+        + "Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. "
+        + "No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, or invented document writing. "
+        + "CAST RULE: No women or girls anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only; otherwise prefer a people-free scene. "
+        + "STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. "
+        + "No ancient Egyptian, Pharaonic, fantasy, or historical imagery. "
+        + f"SHORT SOURCE CONTEXT: {context[:180] or 'Use only the primary visual brief.'}"
     )
