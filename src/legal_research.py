@@ -393,6 +393,14 @@ def _topic_evidence_terms(topic: str) -> list[str]:
             "امتناع الإدارة", "رفض السلطات الإدارية", "القرارات الإدارية",
             "قرار إداري سلبي", "اتخاذ قرار",
         ])
+    if "تفتيش" in normalized and any(term in normalized for term in ("هاتف", "موبايل", "محمول")):
+        aliases.extend([
+            "تفتيش الهاتف المحمول", "تفتيش الهواتف المحمولة",
+            "ضبط الهاتف المحمول", "ضبط الهواتف المحمولة",
+            "فحص الهاتف المحمول", "فحص الأجهزة الإلكترونية",
+            "تفتيش الأجهزة الإلكترونية", "ضبط الأجهزة الرقمية",
+            "الأجهزة المحمولة", "البيانات الرقمية", "المراسلات الإلكترونية",
+        ])
     if any(term in normalized for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
         aliases.extend([
             "الوظائف المدنية حق للمواطنين", "الكفاءة والجدارة",
@@ -425,6 +433,28 @@ def _matching_source_words(terms: list[str], text: str) -> list[tuple[str, int]]
         if candidates:
             matched.extend(candidates[:4])
     return matched
+
+
+def _topic_match_satisfied(topic: str, searchable: str) -> bool:
+    """Require evidence for both the search-and-seizure act and the device concept.
+
+    Arabic legal sources may describe phone searches as ضبط/فحص جهاز محمول,
+    rather than repeating the editorial phrase تفتيش الهاتف. Treat these as
+    two explicit concepts, not as a looser one-word match.
+    """
+    normalized_topic = _norm_legal_text(topic)
+    if "تفتيش" in normalized_topic and any(
+        term in normalized_topic for term in ("هاتف", "موبايل", "محمول")
+    ):
+        act_terms = ["تفتيش", "ضبط", "فحص"]
+        device_terms = ["هاتف", "محمول", "موبايل", "جهاز", "الكتروني", "رقمي", "بيانات"]
+        return bool(
+            _matching_source_words(act_terms, searchable)
+            and _matching_source_words(device_terms, searchable)
+        )
+    core_terms = _research_topic_terms(topic)
+    matched = [term for term in core_terms if _matching_source_words([term], searchable)]
+    return bool(core_terms) and len(set(matched)) >= min(2, len(core_terms))
 
 
 def _source_evidence(text: str, topic: str) -> str:
@@ -934,6 +964,14 @@ def research_legal_topic(topic, existing=""):
             'site:cc.gov.eg "انتحال صفة كاذبة"',
             'site:sccourt.gov.eg "انتحال صفة" قانون العقوبات',
         ]
+    elif "تفتيش" in normalized_topic and any(term in normalized_topic for term in ("هاتف", "موبايل", "محمول")):
+        preferred_queries = queries[:6] + queries[8:9] + [
+            'site:moj.gov.eg "تفتيش الهاتف" OR "ضبط الهاتف المحمول"',
+            'site:cc.gov.eg "تفتيش الهاتف" OR "تفتيش المحمول"',
+            'site:sccourt.gov.eg "تفتيش الهاتف" OR "ضبط الهاتف"',
+            'site:gov.eg "تفتيش الأجهزة الإلكترونية" OR "ضبط الهاتف المحمول"',
+            'site:parliament.gov.eg "قانون الإجراءات الجنائية" "تفتيش"',
+        ]
     elif any(term in normalized_topic for term in ("وظيفه", "الوظيفه", "تعيين", "الخدمه المدنيه")):
         preferred_queries = queries[:6] + queries[8:9] + [
             'site:nosi.gov.eg "قانون الخدمة المدنية" 81 2016',
@@ -983,16 +1021,12 @@ def research_legal_topic(topic, existing=""):
             print(f"Legal research candidate rejected: no topic-matched passage :: {url}")
             continue
         searchable = _norm_legal_text(item["title"] + " " + body)
-        # A single generic word (for example "قانون" or "قرار") is not proof
-        # that a page concerns the queued topic. Require two distinct original
-        # topic terms whenever the topic contains at least two meaningful terms.
-        core_terms = _research_topic_terms(topic)
-        matched = [term for term in core_terms if _matching_source_words([term], searchable)]
-        required_matches = min(2, len(core_terms))
-        if required_matches == 0 or len(set(matched)) < required_matches:
+        # Require distinct topic concepts. For phone-search topics, official
+        # sources may use ضبط/فحص جهاز محمول instead of the exact editorial wording.
+        if not _topic_match_satisfied(topic, searchable):
             print(
-                "Legal research candidate rejected: insufficient distinct core-topic matches "
-                f"({len(set(matched))}/{required_matches}) :: {url}"
+                "Legal research candidate rejected: insufficient distinct topic-concept matches "
+                f"for {topic!r} :: {url}"
             )
             continue
 
