@@ -1026,3 +1026,47 @@ def test_pdf_extractor_uses_arabic_ocr_when_scanned_pdf_has_no_text(monkeypatch)
     extracted = legal_research._extract_pdf_text(b"scanned-pdf", "https://media.mof.gov.eg/law47.pdf")
     assert "قانون مجلس الدولة" in extracted
     assert "امتناع الإدارة" in extracted
+
+def test_phone_search_topic_accepts_official_equivalent_legal_wording(monkeypatch):
+    import legal_research
+
+    monkeypatch.setattr(
+        legal_research,
+        "_search",
+        lambda query: [{
+            "url": "https://moj.gov.eg/laws/criminal-procedure",
+            "title": "قانون الإجراءات الجنائية وضوابط ضبط الهواتف المحمولة",
+        }],
+    )
+    monkeypatch.setattr(
+        legal_research,
+        "_fetch",
+        lambda url: (
+            "يتناول النص ضوابط تفتيش الأجهزة الإلكترونية وضبط الهاتف المحمول "
+            "والتحفظ على البيانات الرقمية والمراسلات الإلكترونية وفق الإجراءات القانونية."
+        ),
+    )
+    packet = legal_research.research_legal_topic("تفتيش الهاتف")
+    assert legal_research.has_verified_legal_source(packet)
+    assert "https://moj.gov.eg/laws/criminal-procedure" in packet
+
+
+def test_phone_search_topic_rejects_generic_phone_or_generic_search_mentions(monkeypatch):
+    import legal_research
+
+    monkeypatch.setattr(
+        legal_research,
+        "_search",
+        lambda query: [{
+            "url": "https://moj.gov.eg/news/general",
+            "title": "أجهزة الهاتف المحمول",
+        }],
+    )
+    monkeypatch.setattr(
+        legal_research,
+        "_fetch",
+        lambda url: "يتناول الخبر استخدام الهاتف المحمول في الخدمات الرقمية دون أي إشارة إلى التفتيش أو الضبط أو الفحص.",
+    )
+    packet = legal_research.research_legal_topic("تفتيش الهاتف")
+    assert not legal_research.has_verified_legal_source(packet)
+
