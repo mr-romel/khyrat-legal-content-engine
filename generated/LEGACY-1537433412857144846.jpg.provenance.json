@@ -2,37 +2,36 @@
   "topic": "بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A modest interrogation office bathed in soft, diffused ceiling light. A dark‑suited lawyer sits at a plain wooden table, leaning forward with his right hand holding a black ballpoint pen poised over the top page of an open, thick paper dossier titled “interrogation record.” His left hand rests on the file, indicating careful review. Across the table, a uniformed police officer in a light‑blue shirt stands, one hand holding a small digital voice recorder placed beside a half‑filled coffee mug. The camera is positioned at a slight high angle, looking down the length of the table to frame the lawyer’s focused expression, the open file, the pen, and the recorder as the central visual elements. Even illumination hig\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respec\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 4d1c033b9e71",
-  "prompt_sha256": "aaeedf5dd79bad468b44c96dc34a03f695bea2429fbe92053da12f41b0b444c6",
-  "image_sha256": "294ec125b7ba34f7a4483e4c22663eabe29dde1733aaf17f6f2fb873d8a09143",
+  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, over‑the‑shoulder view of a person sitting at a modest wooden kitchen table, carefully examining a thick, multi‑page legal report. The hands hold the open report, thumb resting on a highlighted paragraph, while a red ball‑point pen rests on the page, poised to mark a missing signature line. Beside the report lies a small notebook with a few handwritten check‑marks, a steaming coffee mug, and a digital alarm clock displaying the time. Soft natural daylight streams in from a nearby window on the left, casting gentle shadows and giving the scene a calm, attentive atmosphere. The background – a blurred kitchen countertop and a potted plant – is out of focus, keeping the viewer’s attention on the documen\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: شروط صحة محضر التحقيق\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and re\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 54119869338d",
+  "prompt_sha256": "7bbc0c735f6c681598a116c277db2f1ca91649b4dea55a45f5f92b81cff67843",
+  "image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da",
   "image_path": "generated/LEGACY-1537433412857144846.jpg",
-  "visual_description": "A modest interrogation office bathed in soft, diffused ceiling light. A dark‑suited lawyer sits at a plain wooden table, leaning forward with his right hand holding a black ballpoint pen poised over the top page of an open, thick paper dossier titled “interrogation record.” His left hand rests on the file, indicating careful review. Across the table, a uniformed police officer in a light‑blue shirt stands, one hand holding a small digital voice recorder placed beside a half‑filled coffee mug. The camera is positioned at a slight high angle, looking down the length of the table to frame the lawyer’s focused expression, the open file, the pen, and the recorder as the central visual elements. Even illumination highlights the papers and faces, while gentle shadows fall under the chairs, giving the scene a quiet, procedural atmosphere. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): The generated image is a total mismatch for the required scene described in the visual brief. | Contains visible English text ('CV', 'UCH-LINE') which was not requested and is distracting. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A close‑up, over‑the‑shoulder view of a person sitting at a modest wooden kitchen table, carefully examining a thick, multi‑page legal report. The hands hold the open report, thumb resting on a highlighted paragraph, while a red ball‑point pen rests on the page, poised to mark a missing signature line. Beside the report lies a small notebook with a few handwritten check‑marks, a steaming coffee mug, and a digital alarm clock displaying the time. Soft natural daylight streams in from a nearby window on the left, casting gentle shadows and giving the scene a calm, attentive atmosphere. The background – a blurred kitchen countertop and a potted plant – is out of focus, keeping the viewer’s attention on the document and the careful scrutiny being applied. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Content Mismatch | Missing required subjects (lawyer, police officer) | Visible brand/text 'VauPe' on products | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. | Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "binder, folder, file, office, organizer, storage, document, archive, filing, stationery, black, yellow, standing, row, order, organization, business, closeup, isolated, ring-binder",
-    "source_page": "https://pixabay.com/photos/binder-folder-binders-office-order-428299/",
-    "source_url": "https://pixabay.com/get/gd3f1ea57bf94456130477b321dd736044e45da3f1520615df6cd3572704f31f73d083a39cb19743623066b3c9ec09662fb13627caa507788257400b14e461661_1280.jpg",
+    "title": "woman, acoustic guitar, guitar, musician, guitar player, music, attic, music room, vinyl record, record player, musical instrument, string instrument, hobby, indoor, cozy, home studio, warm light, string light, music poster, rustic",
+    "source_page": "https://pixabay.com/photos/music-guitar-woman-hobby-interior-10453872/",
+    "source_url": "https://pixabay.com/get/ge67cad5ed3021707d88f04c63c9930ae09dd98c6a53a0b934bb2639bbc9c4227af4d77a06c5eb907b95aae020a912185e603bad318ff3ecaff3d884db5afca8f_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "jarmoluk",
+    "artist": "TANK153",
     "attribution_required": "false",
-    "search_query": "lawyer office interview record documents file",
-    "image_id": "428299"
+    "search_query": "lawyer interview room written statement legal record legal investigation record",
+    "image_id": "10453872"
   },
   "qa_model": "gemini-3.1-flash-lite",
   "qa_overall_score": 15,
   "qa_relevance_score": 10,
   "qa_issues": [
-    "Content Mismatch",
-    "Missing required subjects (lawyer, police officer)",
-    "Visible brand/text 'VauPe' on products",
+    "Major content mismatch",
+    "Violation of the no-women-or-girls policy",
+    "Prominent generated text (brand names and posters)",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "294ec125b7ba34f7a4483e4c22663eabe29dde1733aaf17f6f2fb873d8a09143"
+  "qa_checked_image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da"
 }
