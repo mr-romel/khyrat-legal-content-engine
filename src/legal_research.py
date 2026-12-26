@@ -436,21 +436,29 @@ def _matching_source_words(terms: list[str], text: str) -> list[tuple[str, int]]
 
 
 def _topic_match_satisfied(topic: str, searchable: str) -> bool:
-    """Require evidence for both the search-and-seizure act and the device concept.
+    """Require positive evidence for both the search act and device concept.
 
-    Arabic legal sources may describe phone searches as ضبط/فحص جهاز محمول,
-    rather than repeating the editorial phrase تفتيش الهاتف. Treat these as
-    two explicit concepts, not as a looser one-word match.
+    Explicitly negated mentions (for example, "دون أي إشارة إلى التفتيش")
+    are not evidence that a source discusses the legal issue.
     """
     normalized_topic = _norm_legal_text(topic)
     if "تفتيش" in normalized_topic and any(
         term in normalized_topic for term in ("هاتف", "موبايل", "محمول")
     ):
+        positive_text = _norm_legal_text(searchable)
+        negative_patterns = (
+            r"(?:دون|بدون)\\s+(?:اي\\s+)?اشاره\\s+الي\\s+[^،؛.!؟]{0,180}",
+            r"(?:لا|لم)\\s+(?:يتناول|يشير|يتطرق|يتضمن|يذكر)\\s+[^،؛.!؟]{0,180}",
+            r"لا\\s+(?:توجد|يوجد)\\s+(?:اي\\s+)?اشاره\\s+الي\\s+[^،؛.!؟]{0,180}",
+            r"ليس\\s+به\\s+(?:اي\\s+)?ذكر\\s+لـ?[^،؛.!؟]{0,180}",
+        )
+        for pattern in negative_patterns:
+            positive_text = re.sub(pattern, " ", positive_text)
         act_terms = ["تفتيش", "ضبط", "فحص"]
         device_terms = ["هاتف", "محمول", "موبايل", "جهاز", "الكتروني", "رقمي", "بيانات"]
         return bool(
-            _matching_source_words(act_terms, searchable)
-            and _matching_source_words(device_terms, searchable)
+            _matching_source_words(act_terms, positive_text)
+            and _matching_source_words(device_terms, positive_text)
         )
     core_terms = _research_topic_terms(topic)
     matched = [term for term in core_terms if _matching_source_words([term], searchable)]
@@ -462,6 +470,9 @@ def _source_evidence(text: str, topic: str) -> str:
     value = _norm_legal_text(text)
     terms = _topic_evidence_terms(topic)
     if not value or not terms:
+        return ""
+    # Explicitly negated mentions are not topic evidence.
+    if not _topic_match_satisfied(topic, value):
         return ""
     core_terms = _research_topic_terms(topic)
     core_matches = sum(1 for term in core_terms if _matching_source_words([term], value))
