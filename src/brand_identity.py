@@ -35,7 +35,7 @@ def build_editorial_image_prompt(*, topic: str, post_context: str, visual_descri
     # actual subject the image must depict.
     return (
         "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: "
-        f"{scene[:720]}\n"
+        f"{scene[:560]}\n"
         f"LEGAL TOPIC: {topic[:140] or 'Not specified'}\n"
         "Create one photorealistic editorial image in a setting appropriate to the described scene. "
         "Use contemporary 2020s architecture, infrastructure, clothing and materials. "
@@ -45,5 +45,5 @@ def build_editorial_image_prompt(*, topic: str, post_context: str, visual_descri
         "PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with natural and respectful appearance. Prefer a people-free scene when a person is not essential. Do not substitute a woman-shaped silhouette or obscure female figure.\n"
         "No ancient Egyptian, Pharaonic, archaeological, fantasy or historical imagery.\n"
         "STRICT PUBLIC-FIGURE EXCLUSION: Never depict, reference, imitate, or generate the recognizable face, likeness, portrait, silhouette, caricature, or photograph of any current or former head of state, president, prime minister, monarch, political leader, or government official. Do not use political leaders as visual examples. Prefer topic-specific objects, documents, locations, neutral abstract scenes, or anonymous non-identifiable figures.\n"
-        f"SHORT SOURCE CONTEXT: {context[:420] or 'Use only the primary visual brief.'}"
+        f"POST CONTEXT (SOURCE FACTS): {context[:180] or 'Use only the primary visual brief.'}"
     )
