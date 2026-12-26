@@ -549,6 +549,40 @@ jobs:
           FACEBOOK_COMMENT_REPLY_MAX_COMMENT_AGE_HOURS: "720"
         run: PYTHONPATH=src python src/facebook_private_reply_worker.py
 
+  facebook_stories:
+    concurrency:
+      group: khyrat-facebook-stories
+      cancel-in-progress: false
+    name: 7. Facebook Stories Publisher
+    needs: publish
+    if: ${{ needs.publish.result == 'success' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Story worker dependencies and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+          python -m pip install --upgrade pip
+          pip install -r requirements-worker.txt
+      - name: Publish due Facebook Stories independently
+        env:
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_GRAPH_VERSION: ${{ secrets.FACEBOOK_GRAPH_VERSION || '26.0' }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON || secrets.GOOGLE_CREDENTIALS }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          GOOGLE_SHEET_URL: ${{ secrets.GOOGLE_SHEET_URL }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SHEET_RANGE: ${{ secrets.GOOGLE_SHEET_RANGE || 'Content!A:CB' }}
+        run: PYTHONPATH=src python src/facebook_story_worker.py
+
   package:
     concurrency:
       group: khyrat-publishing-artifact
