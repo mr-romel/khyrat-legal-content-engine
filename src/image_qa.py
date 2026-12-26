@@ -234,7 +234,8 @@ def _apply_lenient_relevance_policy(data: dict[str, Any], hard: dict[str, Any]) 
                 material_defect = True
                 break
     women_detected = bool(data.get("women_detected", False))
-    hard_failure = explicit_unrelated or material_defect or women_detected
+    leaders_detected = bool(data.get("leaders_detected", False))
+    hard_failure = explicit_unrelated or material_defect or women_detected or leaders_detected
 
     data["advisories"] = list(data.get("advisories") or [])
     data["qa_policy"] = "NO_WOMEN_NO_PUBLIC_FIGURES_OR_UNRELATED_OR_SEVERE_DISTORTION_V2"
@@ -391,7 +392,8 @@ def qa_image(
     data["reference_score"] = 100
     data["overall_score"] = _normalize_score(data.get("overall_score"))
     data["text_detected"] = bool(data.get("text_detected", False))
-    data["women_detected"] = bool(data.get("women_detected", False))\n    data["leaders_detected"] = bool(data.get("leaders_detected", False))
+    data["women_detected"] = bool(data.get("women_detected", False))
+    data["leaders_detected"] = bool(data.get("leaders_detected", False))
     for field in ("detected_text", "composition_findings", "relevance_findings", "reference_findings", "issues"):
         value = data.get(field, [])
         if not isinstance(value, list):
