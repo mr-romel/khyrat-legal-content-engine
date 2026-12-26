@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from recovery_engine import classify_failure, next_retry_at, is_stale_processing, retry_is_due, choose_fair_candidate
+from recovery_engine import classify_failure, next_retry_at, is_stale_processing, retry_is_due, choose_fair_candidate, choose_priority_candidate
 
 class RecoveryEngineTests(unittest.TestCase):
     def test_auth_failure_is_held(self):
@@ -28,6 +28,16 @@ class RecoveryEngineTests(unittest.TestCase):
     def test_fair_selector_chooses_oldest_attempt(self):
         chosen=choose_fair_candidate([(2,{"وقت آخر تشغيل":"2026-11-21T10:00:00+02:00"}),(3,{"وقت آخر تشغيل":"2026-11-21T09:00:00+02:00"})])
         self.assertEqual(chosen[0],3)
+    def test_due_ready_post_takes_priority_over_failed_recovery(self):
+        ready = [(4, {"الحالة": "READY", "وقت آخر تشغيل": "2026-12-26T19:50:00+02:00"})]
+        failed = [(11, {"الحالة": "FAILED", "وقت آخر تشغيل": "2026-12-01T09:00:00+02:00"})]
+        chosen = choose_priority_candidate(ready, failed)
+        self.assertEqual(chosen[0], 4)
+
+    def test_failed_recovery_is_used_when_no_ready_post_is_due(self):
+        failed = [(11, {"الحالة": "FAILED", "وقت آخر تشغيل": "2026-12-01T09:00:00+02:00"})]
+        chosen = choose_priority_candidate([], failed)
+        self.assertEqual(chosen[0], 11)
 
     def test_http_code_collision_does_not_trigger_recovery_lane(self):
         for value in ("request id 4010", "trace 42977", "job-50219", "reference 5039"):
