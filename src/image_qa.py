@@ -105,7 +105,7 @@ No character-reference images are supplied or required. Evaluate the generated s
 The generated scene must be new and directly communicate the legal situation without relying on a recurring-person identity.
 
 LEGAL RELEVANCE RULE:
-Judge the image as a complete visual story, not as a checklist of props. The main scene should reasonably communicate the legal topic or the practical situation described in the ORIGINAL VISUAL BRIEF. Accept a clear contextual, documentary, or symbolic depiction when the relationship is understandable from the dominant scene. Do NOT require every named supporting object, color, stamp, silhouette, hand, calendar, or background detail to appear. Missing one specified prop is not a topic mismatch when the overall scene still communicates the same situation. Do not impose an unrequested country, nationality, culture, historical period, or art style; do not impose any unrequested cast restriction beyond the mandatory no-women-or-girls publication rule. Do not invent mandatory props from examples or explanatory wording. Reject only when the dominant scene is clearly about a different subject, is genuinely generic with no recognizable connection to the brief, or would materially mislead viewers. Apply this mandatory publication cast rule: no women or girls may appear anywhere in the image, including background people, crowds, silhouettes, reflections, photographs, posters, or screens. Adult men are permitted when the visual brief requires a person; people-free scenes are also permitted. Detect whether any woman or girl is visibly present, and report this separately as women_detected=true. Do not infer gender from ambiguous clothing or uncertain facial appearance; set women_detected=true only when clearly identifiable.
+Judge the image as a complete visual story, not as a checklist of props. The main scene should reasonably communicate the legal topic or the practical situation described in the ORIGINAL VISUAL BRIEF. Accept a clear contextual, documentary, or symbolic depiction when the relationship is understandable from the dominant scene. Do NOT require every named supporting object, color, stamp, silhouette, hand, calendar, or background detail to appear. Missing one specified prop is not a topic mismatch when the overall scene still communicates the same situation. Do not impose an unrequested country, nationality, culture, historical period, or art style; do not impose any unrequested cast restriction beyond the mandatory no-women-or-girls publication rule and no-heads-of-state rule. Do not invent mandatory props from examples or explanatory wording. Reject only when the dominant scene is clearly about a different subject, is genuinely generic with no recognizable connection to the brief, or would materially mislead viewers. Apply this mandatory publication cast rule: no women or girls may appear anywhere in the image, including background people, crowds, silhouettes, reflections, photographs, posters, or screens. Adult men are permitted when the visual brief requires a person; people-free scenes are also permitted. Detect whether any woman or girl is visibly present, and report this separately as women_detected=true. Do not infer gender from ambiguous clothing or uncertain facial appearance; set women_detected=true only when clearly identifiable. Also detect any recognizable current or former head of state, president, prime minister, monarch, political leader, or senior government official; report leaders_detected=true if any such recognizable public figure appears, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. This is a hard rejection rule. Do not flag anonymous non-identifiable people or generic legal illustrations.
 
 BRAND OVERLAY RULE:
 A small bottom overlay reading "{ALLOWED_BRAND_TEXT}" and "{BRAND_OVERLAY_SUBTEXT}" is intentionally
@@ -122,7 +122,7 @@ CHECK THESE FIVE THINGS:
    bottom-right brand overlay described above. Text on papers/screens that are deliberately blurred or too small
    to read is not a defect. Mark text_detected=true only when invented writing is clearly visible and distracts
    from or damages the image.
-4. ANATOMY AND VISUAL INTEGRITY: Inspect visible people and objects at normal social-feed viewing size.
+4. PUBLIC-FIGURE EXCLUSION: No recognizable current or former head of state, president, prime minister, monarch, political leader, or government official may appear. Reject any identifiable likeness, portrait, photograph, screen image, poster, statue, caricature, or silhouette.\n5. ANATOMY AND VISUAL INTEGRITY: Inspect visible people and objects at normal social-feed viewing size.
    Reject only clear, material defects a viewer would readily notice, such as a visibly fused limb, impossible
    hand shape, duplicated major object, or broken geometry. Do not magnify or speculate about tiny details,
    reflections, shadows, or ambiguous artifacts. If the scene is a still life with no people, do not invent
@@ -237,7 +237,7 @@ def _apply_lenient_relevance_policy(data: dict[str, Any], hard: dict[str, Any]) 
     hard_failure = explicit_unrelated or material_defect or women_detected
 
     data["advisories"] = list(data.get("advisories") or [])
-    data["qa_policy"] = "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
+    data["qa_policy"] = "NO_WOMEN_NO_PUBLIC_FIGURES_OR_UNRELATED_OR_SEVERE_DISTORTION_V2"
     if data.get("decision") == "REGENERATE" and not hard_failure:
         data["decision"] = "PASS"
         data["qa_policy_override"] = (
@@ -247,7 +247,7 @@ def _apply_lenient_relevance_policy(data: dict[str, Any], hard: dict[str, Any]) 
         data["advisories"].append(data["qa_policy_override"])
     elif hard_failure:
         data["decision"] = "REGENERATE"
-        data["qa_policy_override"] = ("A woman or girl is visibly present; image rejected by mandatory cast policy." if women_detected else "The dominant scene is clearly unrelated/misleading or has a severe, readily visible visual distortion.")
+        data["qa_policy_override"] = ("A woman or girl is visibly present; image rejected by mandatory cast policy." if women_detected else "A recognizable head of state or political leader is present; image rejected by mandatory public-figure exclusion." if leaders_detected else "The dominant scene is clearly unrelated/misleading or has a severe, readily visible visual distortion.")
     return data
 
 
@@ -391,7 +391,7 @@ def qa_image(
     data["reference_score"] = 100
     data["overall_score"] = _normalize_score(data.get("overall_score"))
     data["text_detected"] = bool(data.get("text_detected", False))
-    data["women_detected"] = bool(data.get("women_detected", False))
+    data["women_detected"] = bool(data.get("women_detected", False))\n    data["leaders_detected"] = bool(data.get("leaders_detected", False))
     for field in ("detected_text", "composition_findings", "relevance_findings", "reference_findings", "issues"):
         value = data.get(field, [])
         if not isinstance(value, list):
