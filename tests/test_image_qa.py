@@ -182,7 +182,7 @@ def test_low_scores_and_missing_secondary_props_are_advisory():
         "advisories": [],
     }, {"aspect_ratio_ok": True})
     assert result["decision"] == "PASS"
-    assert result["qa_policy"] == "NO_WOMEN_OR_UNRELATED_OR_SEVERE_DISTORTION_V1"
+    assert result["qa_policy"] == "NO_WOMEN_NO_PUBLIC_FIGURES_OR_UNRELATED_OR_SEVERE_DISTORTION_V2"
     assert "no concrete publication-blocking defect" in result["qa_policy_override"]
 
 
