@@ -36,10 +36,10 @@ def build_editorial_image_prompt(*, topic: str, post_context: str, visual_descri
     return (
         "PRIMARY VISUAL BRIEF: " + scene[:560] + "\\n"
         + "LEGAL TOPIC: " + (topic[:140] or "Not specified") + "\\n"
-        + "Create one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use realistic contemporary Egyptian settings where relevant. "
+        + "Create one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. "
         + "Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. "
-        + "No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, or invented document writing. "
-        + "CAST RULE: No women or girls anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only; otherwise prefer a people-free scene. "
+        + "No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. "
+        + "CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only; otherwise prefer people-free scenes. "
         + "STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. "
         + "No ancient Egyptian, Pharaonic, fantasy, or historical imagery. "
         + f"SHORT SOURCE CONTEXT: {context[:180] or 'Use only the primary visual brief.'}"
