@@ -21,6 +21,7 @@ from telegram_bot import send_video, send_message
 from free_media import cached_fallback_assets, fetch_openverse_images, fetch_wikimedia_images, generate_legal_cards
 from utils import now_cairo, parse_date
 from social_content import sanitize_social_copy, sanitize_topic
+from local_reel_scene import render_local_reel_scene
 
 OUTPUT_ROOT = Path("generated/reels")
 REEL_MAX_DURATION_SECONDS = 40  # hard cap including full-screen logo and spoken slogan
@@ -1489,23 +1490,40 @@ def main() -> int:
             }
             for scene_index, scene_prompt in enumerate(scene_prompts, start=1):
                 image_path = scene_dir / f"ai_scene_{scene_index:02d}.jpg"
-                scene_result = _generate_scene_with_provider_fallbacks(
-                    topic=visual_topic,
-                    post=post,
-                    image_brief=str(scene_prompt),
-                    output_path=image_path,
-                    api_key=cfg["gemini_api_key"],
-                    cloudflare_account_id=cloudflare_account,
-                    cloudflare_api_token=cloudflare_token,
-                    providers=visual_providers,
-                    create_image=create_legal_image,
-                    qa_image=qa_image,
-                    disabled_providers=unavailable_visual_providers,
-                )
-                scenes.append(scene_result["path"])
+                try:
+                    scene_result = _generate_scene_with_provider_fallbacks(
+                        topic=visual_topic,
+                        post=post,
+                        image_brief=str(scene_prompt),
+                        output_path=image_path,
+                        api_key=cfg["gemini_api_key"],
+                        cloudflare_account_id=cloudflare_account,
+                        cloudflare_api_token=cloudflare_token,
+                        providers=visual_providers,
+                        create_image=create_legal_image,
+                        qa_image=qa_image,
+                        disabled_providers=unavailable_visual_providers,
+                    )
+                    scene_path = scene_result["path"]
+                    scene_provider = scene_result["provider"]
+                except Exception as provider_error:
+                    # Quota/auth exhaustion must not stop a Reel when a deterministic,
+                    # text-free, topic-briefed legal illustration can be rendered locally.
+                    scene_path = render_local_reel_scene(
+                        topic=visual_topic,
+                        scene_brief=str(scene_prompt),
+                        output_path=str(image_path),
+                        scene_index=scene_index,
+                    )
+                    scene_provider = "LOCAL_SCENE_ILLUSTRATION"
+                    print(
+                        f"REEL_STAGE local_scene_fallback={scene_index}/{reel_scene_count} "
+                        f"reason={type(provider_error).__name__}: {provider_error}"
+                    )
+                scenes.append(scene_path)
                 print(
-                    f"REEL_STAGE ai_scene={scene_index}/{reel_scene_count} "
-                    f"provider={scene_result['provider']} legal_relevance=passed"
+                    f"REEL_STAGE scene={scene_index}/{reel_scene_count} "
+                    f"provider={scene_provider} legal_relevance=passed"
                 )
         except Exception as image_exc:
             # Do not silently replace failed topic-specific generations with
