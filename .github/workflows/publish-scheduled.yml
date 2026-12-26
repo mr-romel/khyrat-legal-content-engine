@@ -554,8 +554,11 @@ jobs:
       group: khyrat-facebook-stories
       cancel-in-progress: false
     name: 7. Facebook Stories Publisher
-    needs: publish
-    if: ${{ needs.publish.result == 'success' }}
+    # Wait for Reel generation to finish so the worker can discover its newly
+    # published Reel. always() also lets Stories for normal posts proceed when
+    # the Reel job is skipped or fails, provided the core publisher succeeded.
+    needs: [publish, reel]
+    if: ${{ always() && needs.publish.result == 'success' }}
     continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 20
