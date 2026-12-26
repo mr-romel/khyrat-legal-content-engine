@@ -28,7 +28,7 @@ from post_bank import add_published_post, build_previous_context, get_bank_rows
 from sheets import create_service, ensure_headers, get_values, row_to_dict, update_row
 from telegram_bot import notify, send_review_request
 from utils import now_cairo, parse_date, parse_time, sheet_name_from_range
-from recovery_engine import classify_failure, next_retry_at, log_event, is_stale_processing, retry_is_due, choose_fair_candidate, refresh_dashboard
+from recovery_engine import classify_failure, next_retry_at, log_event, is_stale_processing, retry_is_due, choose_fair_candidate, choose_priority_candidate, refresh_dashboard
 
 GENERATED_DIR = Path("generated")
 
@@ -1648,7 +1648,7 @@ def main() -> None:
     due_candidates = [(i, r) for i, r in enumerate(rows, start=2) if str(r.get("Recovery Next At", "") or "").strip().upper() != "HOLD" and _is_due(r, current)]
     failed_candidates = [(i, r) for i, r in enumerate(rows, start=2)
                          if str(r.get("Recovery Next At", "") or "").strip().upper() != "HOLD" and _failed_retry(r, current) and retry_is_due(r, current)]
-    selected = choose_fair_candidate(due_candidates + failed_candidates)
+    selected = choose_priority_candidate(due_candidates, failed_candidates)
     refresh_dashboard(service, config["sheet_id"], config["sheet_range"])
     if not selected:
         print("No due rows or cooldown-eligible failed rows found.")
