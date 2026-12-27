@@ -381,7 +381,7 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
             }
             pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
-    if not bootstrapped:
+    if not bootstrapped and sources:
         marker_item = {
             "event_key": marker, "source_type": "SYSTEM", "source_id": marker,
             "topic": "One-time last-five bootstrap completed", "status": "SYSTEM",
