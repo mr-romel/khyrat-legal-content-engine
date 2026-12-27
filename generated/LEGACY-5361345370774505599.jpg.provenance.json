@@ -1,24 +1,36 @@
 {
   "topic": "بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر",
-  "provider": "DIRECT_CLOUDFLARE",
-  "model": "@cf/black-forest-labs/flux-2-dev",
-  "prompt": "PRIMARY VISUAL BRIEF: A portrait‑oriented (4:5) top‑down view of a tidy wooden desk. Centered on the surface is an open leather‑bound notebook with handwritten lines visible; a black fountain pen rests on the left page. To the right of the notebook lies a polished police badge, its insignia clearly visible, indicating an authorized investigative body. In front of the badge sits a silver analog wristwatch with the hands pointing to 2:30, emphasizing precise timing. Behind the notebook, a small wall‑mounted calendar is in view, the current day highlighted with a red circle, und\\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic, f\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 331a50c299a3",
-  "prompt_sha256": "fd0b703b0466bd61a57e7778716838cb3d604e2a9ba845ec5d4b0e0f4c68bb0d",
-  "image_sha256": "55da32dfc45333581a30beae468d8615ccf47edd2accf5f59a3cdd41fd6ba574",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF: A quiet home office bathed in soft natural light from a nearby window. The scene is a top‑down, slightly angled view of a polished wooden desk. Centered on the desk is an official‑looking interrogation report printed on white paper; the header clearly shows “Date: 2023‑07‑15, Time: 14:30, Location: Police Station”. Beneath the header, the body of the report lists questions and answers in neat columns. To the right of the report an open legal handbook titled “Criminal Procedure” lies flat, its pages visible. A pair of simple reading glasses rests on the r\\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic, f\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: fc88d21a5a5e",
+  "prompt_sha256": "58082dbfb8c189e11d98412489233f231fb74e12411c25dbd8964cff01a94aa0",
+  "image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da",
   "image_path": "generated/LEGACY-5361345370774505599.jpg",
-  "visual_description": "A portrait‑oriented (4:5) top‑down view of a tidy wooden desk. Centered on the surface is an open leather‑bound notebook with handwritten lines visible; a black fountain pen rests on the left page. To the right of the notebook lies a polished police badge, its insignia clearly visible, indicating an authorized investigative body. In front of the badge sits a silver analog wristwatch with the hands pointing to 2:30, emphasizing precise timing. Behind the notebook, a small wall‑mounted calendar is in view, the current day highlighted with a red circle, underscoring accurate dating. Soft natural daylight streams from a nearby window, casting gentle, even illumination and subtle shadows that give depth to the objects. The composition isolates these documentation items, conveying the importance of proper, lawful record‑keeping.",
+  "visual_description": "A quiet home office bathed in soft natural light from a nearby window. The scene is a top‑down, slightly angled view of a polished wooden desk. Centered on the desk is an official‑looking interrogation report printed on white paper; the header clearly shows “Date: 2023‑07‑15, Time: 14:30, Location: Police Station”. Beneath the header, the body of the report lists questions and answers in neat columns. To the right of the report an open legal handbook titled “Criminal Procedure” lies flat, its pages visible. A pair of simple reading glasses rests on the report, and a black ball‑point pen is poised above a signature line at the bottom of the document, as if someone is about to sign. A small potted succulent and a coffee mug sit in the background, adding a domestic feel. The camera captures the desk from about a 45‑degree angle, keeping the report, pen, and handbook in sharp focus while the surrounding items are softly blurred. Gentle daylight creates subtle shadows, emphasizing the precise documentation and the moment of signing that reflects the right to counsel and the need for accurate, uncoerced records.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
-  "source_metadata": {},
+  "qa_decision": "REGENERATE",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "woman, acoustic guitar, guitar, musician, guitar player, music, attic, music room, vinyl record, record player, musical instrument, string instrument, hobby, indoor, cozy, home studio, warm light, string light, music poster, rustic",
+    "source_page": "https://pixabay.com/photos/music-guitar-woman-hobby-interior-10453872/",
+    "source_url": "https://pixabay.com/get/g290a5248d75dc280c087b3076d6c7fc635300d733f039af7faaeaa4d67e126cb8cff4ec5676004e9108b1d8e80f70256c09e47016ebb5639368c2f2dcdfbbc93_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "TANK153",
+    "attribution_required": "false",
+    "search_query": "lawyer interview room written statement legal record legal investigation record",
+    "image_id": "10453872"
+  },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 10,
-  "qa_relevance_score": 10,
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
   "qa_issues": [
+    "Topic Mismatch",
+    "Publication Rule Violation (Women Present)",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
     "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "55da32dfc45333581a30beae468d8615ccf47edd2accf5f59a3cdd41fd6ba574"
+  "qa_checked_image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da"
 }
