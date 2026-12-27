@@ -1,0 +1,36 @@
+{
+  "topic": "رقابة القضاء على السبب — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF: A modern office with a large window letting in soft natural light. At a clean wooden desk sits a middle‑aged male manager in a crisp shirt, his eyebrows furrowed as he examines a thick printed administrative decision held in his left hand. He lifts a clear magnifying glass over a highlighted paragraph that lists the “reason” for halting his company’s activity. Directly in front of him, an open folder spills out several printed reports, and beside the folder rests a glossy photograph of a bustling factory floor – rows of operating machines, workers in saf\\nLEGAL TOPIC: رقابة القضاء على السبب — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egy\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 362d99659a06",
+  "prompt_sha256": "518764b615ffba91d68b0f51c0cd1a4fe68f25d9ed64bfa0639a774d3efcec02",
+  "image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b",
+  "image_path": "generated/20261217-1000-R017.jpg",
+  "visual_description": "A modern office with a large window letting in soft natural light. At a clean wooden desk sits a middle‑aged male manager in a crisp shirt, his eyebrows furrowed as he examines a thick printed administrative decision held in his left hand. He lifts a clear magnifying glass over a highlighted paragraph that lists the “reason” for halting his company’s activity. Directly in front of him, an open folder spills out several printed reports, and beside the folder rests a glossy photograph of a bustling factory floor – rows of operating machines, workers in safety helmets, and active conveyor belts. The contrast between the lively factory image and the document’s claim of a shutdown is evident. The camera is positioned at eye level, slightly angled to the right, focusing on the manager’s hands, the magnifying glass, and the juxtaposed documents, while the background office elements (a plant, a laptop, a coffee mug) are softly blurred. The lighting is bright but diffused, casting gentle shadows that emphasize the tension in the manager’s expression as he scrutinizes the discrepancy.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "REGENERATE",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "businesswoman, office, paperwork, folder, binder, document, overworked, overwhelmed, stress, tired, busy, professional, worker, clerk, corporate, fatigue, burden, glasses, isolated, portrait",
+    "source_page": "https://pixabay.com/photos/clerk-business-business-woman-busy-18915/",
+    "source_url": "https://pixabay.com/get/g6ecbecae33fa48897142be2e6c4f4938beaa6e0d7b046753cf400067f2c1990514865e61b2e16d3a5bae8df77b84b4b7_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "PublicDomainPictures",
+    "attribution_required": "false",
+    "search_query": "legal investigation record office paperwork documents رقابة القضاء علي السبب زاوية جديدة",
+    "image_id": "18915"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "Violates the mandatory publication cast rule: No women or girls may appear.",
+    "Major relevance mismatch: The image does not reflect the scene requested in the legal brief.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b"
+}
