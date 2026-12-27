@@ -339,7 +339,7 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     sources = _source_events(service, spreadsheet_id, cfg, bootstrap=not bootstrapped)
     known = {str(x.get("event_key", "")) for x in existing}
     pending = []
-    if not bootstrapped:
+    if not bootstrapped and sources:
         keep_sources = {str(event[1]) for event in sources}
         cleanup_updates = []
         for row_number, item in enumerate(existing, start=2):
