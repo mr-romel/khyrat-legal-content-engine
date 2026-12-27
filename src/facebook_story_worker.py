@@ -610,6 +610,20 @@ def run():
         return
     _seed_queue(service, spreadsheet_id, queue, cfg)
     queue = _read_queue(service, spreadsheet_id)
+    # Recover queue rows that an earlier worker incorrectly marked BLOCKED
+    # when Meta returned a transient "service temporarily unavailable" error.
+    for sheet_row, item in enumerate(queue, start=2):
+        if str(item.get("status", "")).upper() != "BLOCKED":
+            continue
+        previous_error = str(item.get("last_error", "")).lower()
+        if "temporarily unavailable" in previous_error or "story creation failed, please retry" in previous_error:
+            _update_queue(service, spreadsheet_id, sheet_row, {
+                "status": "FAILED",
+                "last_error": "Requeued after transient Meta Story service outage.",
+                "updated_at": _now().isoformat(),
+            })
+            print(f"FACEBOOK_STORY_TRANSIENT_BLOCK_REQUEUED source={item.get('source_id', '')}")
+    queue = _read_queue(service, spreadsheet_id)
     now = _now()
     processed = 0
     for sheet_row, item in enumerate(queue, start=2):
