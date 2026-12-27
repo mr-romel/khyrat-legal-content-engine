@@ -337,7 +337,11 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     marker = "SYSTEM_BOOTSTRAP_LAST5_V1"
     bootstrapped = any(str(x.get("event_key", "")) == marker for x in existing)
     sources = _source_events(service, spreadsheet_id, cfg, bootstrap=not bootstrapped)
-    known = {str(x.get("event_key", "")) for x in existing}
+    known = {
+        str(x.get("event_key", ""))
+        for x in existing
+        if str(x.get("status", "")).strip().upper() not in {"DELETED", "CANCELLED"}
+    }
     pending = []
     if not bootstrapped and sources:
         keep_sources = {str(event[1]) for event in sources}
