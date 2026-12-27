@@ -541,46 +541,6 @@
       "next_retry_at": "2026-12-25T18:01:27.578965+00:00"
     },
     {
-      "id": "6992987641499150961",
-      "title": "كيف تؤثر قرارات وزارة الإسكان على المشروعات في المناطق التراثية بمصر؟",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 7,
-      "failed_at": "2026-12-25T22:54:15.806183+00:00",
-      "next_retry_at": "2026-12-26T22:54:15.806183+00:00"
-    },
-    {
-      "id": "8076718455484431547",
-      "title": "بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب قانونية تلغيه",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 7,
-      "failed_at": "2026-12-25T22:54:18.284573+00:00",
-      "next_retry_at": "2026-12-26T22:54:18.284573+00:00"
-    },
-    {
-      "id": "4586039798501744287",
-      "title": "قرارات وزارة الإسكان لمشروعات التراث: دليل المستثمر في مصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 7,
-      "failed_at": "2026-12-25T22:54:32.802879+00:00",
-      "next_retry_at": "2026-12-26T22:54:32.802879+00:00"
-    },
-    {
-      "id": "7330289403404191253",
-      "title": "تأثير قرارات وزارة الإسكان على مشروعات التراث في مصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 6,
-      "failed_at": "2026-12-25T22:54:45.455905+00:00",
-      "next_retry_at": "2026-12-26T22:54:45.455905+00:00"
-    },
-    {
-      "id": "6001633171376243145",
-      "title": "كيف تؤثر قرارات وزارة الإسكان على مشاريع التراث في مصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 5,
-      "failed_at": "2026-12-25T22:54:57.343326+00:00",
-      "next_retry_at": "2026-12-26T22:54:57.343326+00:00"
-    },
-    {
       "id": "111556309841353782",
       "title": "ما تأثير قرارات وزارة الإسكان على مشاريع التراث في مصر؟",
       "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
@@ -659,6 +619,46 @@
       "attempts": 8,
       "failed_at": "2026-12-26T21:51:07.052680+00:00",
       "next_retry_at": "2026-12-27T21:51:07.052680+00:00"
+    },
+    {
+      "id": "6992987641499150961",
+      "title": "كيف تؤثر قرارات وزارة الإسكان على المشروعات في المناطق التراثية بمصر؟",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 8,
+      "failed_at": "2026-12-27T05:44:12.845303+00:00",
+      "next_retry_at": "2026-12-28T05:44:12.845303+00:00"
+    },
+    {
+      "id": "8076718455484431547",
+      "title": "بطلان قرار إنهاء خدمة الموظف العام: 3 عيوب قانونية تلغيه",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 8,
+      "failed_at": "2026-12-27T05:44:15.169068+00:00",
+      "next_retry_at": "2026-12-28T05:44:15.169068+00:00"
+    },
+    {
+      "id": "4586039798501744287",
+      "title": "قرارات وزارة الإسكان لمشروعات التراث: دليل المستثمر في مصر",
+      "error": "Extra data: line 52 column 5 (char 6081)",
+      "attempts": 8,
+      "failed_at": "2026-12-27T05:46:36.034042+00:00",
+      "next_retry_at": "2026-12-28T05:46:36.034042+00:00"
+    },
+    {
+      "id": "7330289403404191253",
+      "title": "تأثير قرارات وزارة الإسكان على مشروعات التراث في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 7,
+      "failed_at": "2026-12-27T05:46:51.546435+00:00",
+      "next_retry_at": "2026-12-28T05:46:51.546435+00:00"
+    },
+    {
+      "id": "6001633171376243145",
+      "title": "كيف تؤثر قرارات وزارة الإسكان على مشاريع التراث في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 6,
+      "failed_at": "2026-12-27T05:47:04.662618+00:00",
+      "next_retry_at": "2026-12-28T05:47:04.662618+00:00"
     }
   ],
   "last_batch_success_count": 0,
