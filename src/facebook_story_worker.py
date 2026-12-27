@@ -22,7 +22,7 @@ QUEUE_HEADERS = [
     "photo_id", "attempts", "last_error", "updated_at", "comment_scheduled_at", "comment_status", "comment_id", "comment_attempts", "comment_error",
 ]
 GRAPH_VERSION = os.getenv("FACEBOOK_GRAPH_VERSION", "26.0").strip().lstrip("v")
-STORY_OFFSETS_HOURS = (2, 6, 10)
+STORY_OFFSETS_HOURS = (2,)  # One Story per source; prevents excessive publishing.
 MAX_ATTEMPTS = 3
 MAX_SOURCES_PER_RUN = 200
 OUTPUT_DIR = Path("generated/facebook_stories")
@@ -276,11 +276,16 @@ def _page_feed_events(cfg: dict):
     return events
 
 
-def _source_events(service, spreadsheet_id: str, cfg: dict):
-    # Seed only newly published sources during the first two hours after rollout.
-    # This prevents a first deployment from backfilling old posts and blasting 3 overdue Stories at once.
-    seed_cutoff = _now() - timedelta(hours=2)
+def _source_events(service, spreadsheet_id: str, cfg: dict, *, bootstrap: bool = False):
+    # One-time bootstrap may inspect history to select exactly the five newest
+    # published sources. After bootstrap, poll only the recent window; the
+    # workflow runs every 15 minutes and sees both managed and manual Page posts.
+    seed_cutoff = None if bootstrap else _now() - timedelta(hours=2)
     current_time = _now()
+    def in_window(published_at):
+        return published_at is not None and published_at <= current_time and (
+            bootstrap or published_at >= seed_cutoff
+        )
     values = get_values(service, spreadsheet_id, "Content!A:CB")
     values = values or [[]]
     headers = [str(x or "").strip() for x in values[0]]
@@ -293,12 +298,12 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
         if str(row.get("Facebook Status", "")).strip().upper() == "PUBLISHED":
             post_id = str(row.get("Facebook Post ID", "")).strip()
             published_at = _parse_datetime(row.get("وقت آخر تشغيل", ""))
-            if post_id and published_at and seed_cutoff <= published_at <= current_time:
+            if post_id and in_window(published_at):
                 events.append(("POST", post_id, row_number, source_id, topic, image_url, published_at))
         if str(row.get("Reel Status", "")).strip().upper() == "PUBLISHED":
             reel_id = str(row.get("Reel Facebook ID", "")).strip()
             published_at = _parse_datetime(row.get("Reel Published At", ""))
-            if reel_id and published_at and seed_cutoff <= published_at <= current_time:
+            if reel_id and in_window(published_at):
                 events.append(("REEL", reel_id, row_number, source_id, topic, image_url, published_at))
     managed_post_ids = set()
     managed_reel_ids = set()
@@ -311,11 +316,15 @@ def _source_events(service, spreadsheet_id: str, cfg: dict):
     except Exception as exc:
         print(f"MANUAL_PAGE_FEED_DISCOVERY_UNAVAILABLE: {str(exc)[:900]}")
         manual_events = []
-    events.extend(event for event in manual_events if seed_cutoff <= event[6] <= current_time)
+    events.extend(event for event in manual_events if in_window(event[6]))
     deduplicated = {}
     for event in events:
         deduplicated[(event[0], event[1])] = event
-    return list(deduplicated.values())[:MAX_SOURCES_PER_RUN]
+    ordered = sorted(deduplicated.values(), key=lambda event: event[6], reverse=True)
+    if bootstrap:
+        ordered = ordered[:5]
+        print("FACEBOOK_STORY_BOOTSTRAP_SELECTED_LAST5=" + str(len(ordered)))
+    return ordered[:MAX_SOURCES_PER_RUN]
 
 
 def _comment_status_for_story(story_number: int) -> str:
@@ -323,9 +332,39 @@ def _comment_status_for_story(story_number: int) -> str:
 
 
 def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
+    # Persist a one-time bootstrap marker in the existing queue sheet. This
+    # prevents the five-source historical selection from being repeated.
+    marker = "SYSTEM_BOOTSTRAP_LAST5_V1"
+    bootstrapped = any(str(x.get("event_key", "")) == marker for x in existing)
+    sources = _source_events(service, spreadsheet_id, cfg, bootstrap=not bootstrapped)
     known = {str(x.get("event_key", "")) for x in existing}
     pending = []
-    for source_type, source_id, source_row, source_key, topic, image_url, published_at in _source_events(service, spreadsheet_id, cfg):
+    if not bootstrapped:
+        keep_sources = {str(event[1]) for event in sources}
+        cleanup_updates = []
+        for row_number, item in enumerate(existing, start=2):
+            status = str(item.get("status", "")).strip().upper()
+            if status in {"PUBLISHED", "BLOCKED", "DELETED", "CANCELLED", "MANUAL_REVIEW"}:
+                continue
+            source_id = str(item.get("source_id", "")).strip()
+            story_number = int(item.get("story_number", "1") or "1")
+            if source_id not in keep_sources or story_number != 1:
+                row = [str(item.get(key, "") or "") for key in QUEUE_HEADERS]
+                row[QUEUE_HEADERS.index("status")] = "CANCELLED"
+                row[QUEUE_HEADERS.index("last_error")] = "Cancelled during one-time reset: retain only one Story for each of the five newest Page sources."
+                row[QUEUE_HEADERS.index("updated_at")] = _now().isoformat()
+                cleanup_updates.append({
+                    "range": f"'{QUEUE_SHEET}'!A{row_number}:T{row_number}",
+                    "values": [row],
+                })
+        if cleanup_updates:
+            service.spreadsheets().values().batchUpdate(
+                spreadsheetId=spreadsheet_id,
+                body={"valueInputOption": "RAW", "data": cleanup_updates},
+            ).execute()
+            print(f"FACEBOOK_STORY_LEGACY_QUEUE_CANCELLED={len(cleanup_updates)}")
+
+    for source_type, source_id, source_row, source_key, topic, image_url, published_at in sources:
         for story_number, offset in enumerate(STORY_OFFSETS_HOURS, start=1):
             event_key = hashlib.sha256(f"{source_type}|{source_id}|{story_number}".encode("utf-8")).hexdigest()[:24]
             if event_key in known:
@@ -342,6 +381,13 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
             }
             pending.append([item.get(key, "") for key in QUEUE_HEADERS])
             known.add(event_key)
+    if not bootstrapped:
+        marker_item = {
+            "event_key": marker, "source_type": "SYSTEM", "source_id": marker,
+            "topic": "One-time last-five bootstrap completed", "status": "SYSTEM",
+            "updated_at": _now().isoformat(),
+        }
+        pending.append([marker_item.get(key, "") for key in QUEUE_HEADERS])
     if pending:
         service.spreadsheets().values().append(
             spreadsheetId=spreadsheet_id,
@@ -351,7 +397,6 @@ def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
             body={"values": pending},
         ).execute()
     print(f"FACEBOOK_STORY_QUEUE_SEEDED={len(pending)}")
-
 
 def _has_raqm() -> bool:
     """Return whether Pillow has its native HarfBuzz/FriBidi text layout engine."""
@@ -564,7 +609,7 @@ def run():
     now = _now()
     processed = 0
     for sheet_row, item in enumerate(queue, start=2):
-        if processed >= 20:
+        if processed >= 1:
             break
         source_id = str(item.get("source_id", "")).strip()
         comment_status = str(item.get("comment_status", "")).upper()
