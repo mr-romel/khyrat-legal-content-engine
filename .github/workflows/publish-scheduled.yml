@@ -188,7 +188,10 @@ jobs:
       cancel-in-progress: false
     name: 2. Reel Generator + Telegram Review
     needs: publish
-    if: ${{ needs.publish.result == 'success' && needs.publish.outputs.reel_source_available == 'true' }}
+    # Always invoke recovery after a successful core cycle. The Reel worker can
+    # rebuild a locked source from the oldest eligible published Sheet row when
+    # this cycle did not produce a fresh reel_source.json artifact.
+    if: ${{ needs.publish.result == 'success' }}
     continue-on-error: false
     runs-on: ubuntu-latest
     timeout-minutes: 45
