@@ -1,37 +1,24 @@
 {
   "topic": "بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A quiet office desk bathed in soft, diffused daylight from a nearby window. The camera looks down at a slight 45‑degree angle, capturing the arrangement from above. Centered on the wood surface is a thick, leather‑bound file folder with an embossed official seal on its front, representing the interrogation record. Resting on the left side of the folder is a plain lawyer’s identification card with a photo and a subtle metallic chip, indicating the attorney’s presence. On the right side, an open wall calendar shows a highlighted square (the date is not readable) and a small sticky note that displays a simple map pin icon, symbolizing the documented location. A red rubber stamp, its imprint a clear “NO COERCION” m\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with na\nPOST-SPECIFIC VISUAL VARIATION: camera: medium shot with contextual surroundings and one unmistakable topic-specific focal object. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: e4aaa08f4e81",
-  "prompt_sha256": "defcb10337cc84e40d915bc38760e76faa9fc5575a5c952a38c71bd42d329748",
-  "image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF: A portrait‑oriented (4:5) top‑down view of a tidy wooden desk. Centered on the surface is an open leather‑bound notebook with handwritten lines visible; a black fountain pen rests on the left page. To the right of the notebook lies a polished police badge, its insignia clearly visible, indicating an authorized investigative body. In front of the badge sits a silver analog wristwatch with the hands pointing to 2:30, emphasizing precise timing. Behind the notebook, a small wall‑mounted calendar is in view, the current day highlighted with a red circle, und\\nLEGAL TOPIC: بطلان الاستجواب في القانون المصري: 4 ضوابط لسلامة المحضر\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic, f\nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 331a50c299a3",
+  "prompt_sha256": "fd0b703b0466bd61a57e7778716838cb3d604e2a9ba845ec5d4b0e0f4c68bb0d",
+  "image_sha256": "55da32dfc45333581a30beae468d8615ccf47edd2accf5f59a3cdd41fd6ba574",
   "image_path": "generated/LEGACY-5361345370774505599.jpg",
-  "visual_description": "A quiet office desk bathed in soft, diffused daylight from a nearby window. The camera looks down at a slight 45‑degree angle, capturing the arrangement from above. Centered on the wood surface is a thick, leather‑bound file folder with an embossed official seal on its front, representing the interrogation record. Resting on the left side of the folder is a plain lawyer’s identification card with a photo and a subtle metallic chip, indicating the attorney’s presence. On the right side, an open wall calendar shows a highlighted square (the date is not readable) and a small sticky note that displays a simple map pin icon, symbolizing the documented location. A red rubber stamp, its imprint a clear “NO COERCION” mark (the wording itself is not legible), is pressed onto the bottom edge of the file. A sleek black ball‑point pen lies across the stamp, its tip poised as if about to sign the document. The composition is clean and orderly, with gentle shadows emphasizing the objects and underscoring the meticulous documentation required for a valid interrogation record.",
+  "visual_description": "A portrait‑oriented (4:5) top‑down view of a tidy wooden desk. Centered on the surface is an open leather‑bound notebook with handwritten lines visible; a black fountain pen rests on the left page. To the right of the notebook lies a polished police badge, its insignia clearly visible, indicating an authorized investigative body. In front of the badge sits a silver analog wristwatch with the hands pointing to 2:30, emphasizing precise timing. Behind the notebook, a small wall‑mounted calendar is in view, the current day highlighted with a red circle, underscoring accurate dating. Soft natural daylight streams from a nearby window, casting gentle, even illumination and subtle shadows that give depth to the objects. The composition isolates these documentation items, conveying the importance of proper, lawful record‑keeping.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "woman, acoustic guitar, guitar, musician, guitar player, music, attic, music room, vinyl record, record player, musical instrument, string instrument, hobby, indoor, cozy, home studio, warm light, string light, music poster, rustic",
-    "source_page": "https://pixabay.com/photos/music-guitar-woman-hobby-interior-10453872/",
-    "source_url": "https://pixabay.com/get/g431c0ab166ae83dbd43feb17e48e9ed474e3e32df23d680986adc8084adebd596df038d8d0ce737ef85253574033da577904889debd7c7b4c9c5442c0749c4aa_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "TANK153",
-    "attribution_required": "false",
-    "search_query": "lawyer interview room written statement legal record legal investigation record",
-    "image_id": "10453872"
-  },
+  "qa_decision": "PASS",
+  "source_metadata": {},
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 1,
-  "qa_relevance_score": 1,
+  "qa_overall_score": 10,
+  "qa_relevance_score": 10,
   "qa_issues": [
-    "The image does not depict the requested legal subject.",
-    "A woman is present, violating the mandatory publication rule.",
-    "Extensive irrelevant generated text (artist names/logos).",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
     "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "8644f42c4fde13e63df6cffc7dc1d072a546a3f74479bc750e79bbc89f3439da"
+  "qa_checked_image_sha256": "55da32dfc45333581a30beae468d8615ccf47edd2accf5f59a3cdd41fd6ba574"
 }
