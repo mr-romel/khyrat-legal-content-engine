@@ -589,11 +589,20 @@ def _write_reel_source_context(*, service, config, sheet_name: str, row_number: 
             REEL_SOURCE_PATH.unlink(missing_ok=True)
             print(f"Reel source blocked: row {row_number} has no verified topic-specific image.")
             return
+        topic = str(row.get("الموضوع", "") or "").strip()
+        post = str(row.get("المحتوى", "") or "").strip()
+        if not production_main._topic_post_aligned(topic, post):
+            REEL_SOURCE_PATH.unlink(missing_ok=True)
+            print(
+                f"Reel source blocked: row {row_number} was published but its topic and copy "
+                "do not describe the same legal subject; no Reel source was handed downstream."
+            )
+            return
         payload = {
             "row_number": row_number,
             "source_id": str(row.get("ID", "") or ""),
-            "topic": str(row.get("الموضوع", "") or ""),
-            "post": str(row.get("المحتوى", "") or ""),
+            "topic": topic,
+            "post": post,
             "facebook_post_id": str(row.get("Facebook Post ID", "") or ""),
             "linkedin_post_id": str(row.get("LinkedIn Post ID", "") or ""),
             "published_status": str(row.get("الحالة", "") or ""),
