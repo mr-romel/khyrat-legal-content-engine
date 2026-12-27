@@ -4,8 +4,8 @@ from zoneinfo import ZoneInfo
 from facebook_story_worker import STORY_OFFSETS_HOURS, _comment_status_for_story, _page_feed_events, _parse_datetime, _question_set
 
 
-def test_story_sequence_uses_two_four_four_hour_spacing():
-    assert STORY_OFFSETS_HOURS == (2, 6, 10)
+def test_story_sequence_publishes_one_story_per_source():
+    assert STORY_OFFSETS_HOURS == (2,)
 
 
 def test_publish_timestamp_is_normalized_to_cairo():
@@ -70,11 +70,11 @@ def test_page_feed_discovers_manual_posts_and_manual_reels(monkeypatch):
     assert [event[1] for event in events] == ["page_101", "page_102"]
 
 
-def test_comment_is_scheduled_once_on_first_story_only():
+def test_comment_is_scheduled_once_on_single_story_per_source():
     from facebook_story_worker import STORY_OFFSETS_HOURS
 
-    assert STORY_OFFSETS_HOURS[0] == 2
-    assert len(STORY_OFFSETS_HOURS) == 3
+    assert STORY_OFFSETS_HOURS == (2,)
+    assert len(STORY_OFFSETS_HOURS) == 1
 
 
 def test_opening_comment_is_queued_only_once_per_content_item():
