@@ -188,7 +188,7 @@ jobs:
       cancel-in-progress: false
     name: 2. Reel Generator + Telegram Review
     needs: publish
-    # REEL_CATCH_UP_NOW also forces one controlled run; invoke recovery after a successful core cycle. The Reel worker can
+    # REEL_CATCH_UP_NOW also forces a controlled catch-up; invoke recovery after a successful core cycle. The Reel worker can
     # rebuild a locked source from the oldest eligible published Sheet row when
     # this cycle did not produce a fresh reel_source.json artifact.
     if: ${{ needs.publish.result == 'success' }}
