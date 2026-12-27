@@ -20,6 +20,9 @@ concurrency:
 
 jobs:
   publish-stories:
+    # Retired: this legacy workflow ran cleanup-only every 15 minutes and
+    # conflicted with the active publisher. Keep the schedule inert.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
