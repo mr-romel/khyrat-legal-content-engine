@@ -1556,9 +1556,21 @@ def main() -> int:
             provenance_file = scene.with_suffix(scene.suffix + ".provenance.json")
             if not provenance_file.exists():
                 continue
-            provenance = json.loads(provenance_file.read_text(encoding="utf-8"))
+            try:
+                provenance = json.loads(provenance_file.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError) as provenance_error:
+                # Provenance is supplementary metadata. A malformed sidecar must
+                # never abort an otherwise complete, topic-relevant Reel image pack.
+                print(
+                    f"REEL_STAGE provenance_sidecar_ignored file={provenance_file.name} "
+                    f"reason={type(provenance_error).__name__}: {provenance_error}"
+                )
+                continue
+            if not isinstance(provenance, dict):
+                print(f"REEL_STAGE provenance_sidecar_ignored file={provenance_file.name} reason=not_an_object")
+                continue
             metadata = provenance.get("source_metadata") or {}
-            if metadata.get("source") not in {"Wikimedia Commons", "Openverse"}:
+            if not isinstance(metadata, dict) or metadata.get("source") not in {"Wikimedia Commons", "Openverse"}:
                 continue
             license_name = str(metadata.get("license", ""))
             sources.append({
