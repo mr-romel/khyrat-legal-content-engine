@@ -668,7 +668,25 @@ def run():
             print(f"FACEBOOK_STORY_PUBLISHED type={item.get('source_type')} source={item.get('source_id')} story={story_number} id={story_id}")
         except Exception as exc:
             message = f"{type(exc).__name__}: {exc}"[:1400]
-            blocked = "PHOTO_STORY_PUBLISH_FAILED HTTP 400" in message or "Unsupported post request" in message or "permission" in message.lower()
+            # Meta sometimes wraps a transient Story service outage in HTTP 400.
+            # Do not permanently block the queue item for code=2/subcode=1363141.
+            transient_story_outage = (
+                "temporarily unavailable" in message.lower()
+                or "story creation failed, please retry" in message.lower()
+                or '"code":2' in message.replace(" ", "")
+                or '"error_subcode":1363141' in message.replace(" ", "")
+                or "HTTP 429" in message
+                or "HTTP 5" in message
+            )
+            blocked = (
+                not transient_story_outage
+                and (
+                    "PHOTO_STORY_PUBLISH_FAILED HTTP 400" in message
+                    or "Unsupported post request" in message
+                    or "permission" in message.lower()
+                    or "HTTP 403" in message
+                )
+            )
             _update_queue(service, spreadsheet_id, sheet_row, {
                 "status": "BLOCKED" if blocked else "FAILED",
                 "attempts": attempts + 1, "last_error": message, "updated_at": now.isoformat(),
