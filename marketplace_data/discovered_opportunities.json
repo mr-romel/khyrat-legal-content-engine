@@ -12,9 +12,19 @@
   {
     "platform": "mostaql",
     "title": "1300433 مطلوب متخصص لاستخراج عقود ومستندات ملكية عقار قديمة من سنة 1961 وما قبلها",
-    "description": "Title: Markdown Content: JavaScript is disabled In order to continue, we need to verify that you're not a robot. This requires JavaScript. Enable JavaScript and then reload the page.",
+    "description": "أمتلك حصة شائعة في عقار سكني، وأرغب في الاستعانة بشخص لديه خبرة عملية في البحث واستخراج المستندات والعقود العقارية القديمة. يتوفر لدي عدد من المستندات، منها أحكام صحة توقيع وإعلامات وراثة وبعض الأوراق المتعلقة بالعقار، ولكن أحتاج إلى الوصول إلى المستندات الأقدم، ومنها: عقد الملكية الأصلي للعقار. العقد الذي كانت الأرض بموجبه أرضًا فضاء قبل إنشاء المبنى. العقود القديمة المتعاقبة التي انتقلت بها الملكية. صور رسمية من العقود والأحكام والمستندات الموجودة لدى الجهات المختصة. المطلوب شخص لديه خبرة في التعامل مع الشهر العقاري ومأمورياته والمحاكم والأرشيفات والجهات الحكومية المختصة، ويستطيع تحديد طريقة البحث عن المستندات القديمة واستخراج صور رسمية منها وفق الإجراءات القانونية. يشترط توضيح الخبرة السابقة في استخراج العقود القديمة، وتحديد التكلفة ومدة التنفيذ. بطاقة المشروع حالة المشروع مفتوح تاريخ النشر منذ 4 أيام نوع المشروع مبلغ ثابت",
     "source_url": "https://mostaql.com/project/1300433-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5-%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B9%D9%82%D9%88%D8%AF-%D9%88%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA-%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%B9%D9%82%D8%A7%D8%B1-%D9%82%D8%AF%D9%8A%D9%85%D8%A9-%D9%85%D9%86-%D8%B3%D9%86%D8%A9-1961-%D9%88%D9%85%D8%A7-%D9%82%D8%A8%D9%84%D9%87%D8%A7",
-    "discovery_score": 73,
+    "discovery_score": 100,
+    "live": true,
+    "source_filter": "https://mostaql.com/projects/business",
+    "source_kind": "mostaql_business_filter"
+  },
+  {
+    "platform": "mostaql",
+    "title": "1301182 استشارة قانونية متخصصة لمشروع تقني قائم على الذكاء الاصطناعي",
+    "description": "Title: Markdown Content: JavaScript is disabled In order to continue, we need to verify that you're not a robot. This requires JavaScript. Enable JavaScript and then reload the page.",
+    "source_url": "https://mostaql.com/project/1301182-%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A%D8%A9-%D9%85%D8%AA%D8%AE%D8%B5%D8%B5%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AA%D9%82%D9%86%D9%8A-%D9%82%D8%A7%D8%A6%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+    "discovery_score": 100,
     "live": true,
     "source_filter": "https://mostaql.com/projects/business",
     "source_kind": "mostaql_business_filter"
