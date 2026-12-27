@@ -334,7 +334,7 @@ def _comment_status_for_story(story_number: int) -> str:
 def _seed_queue(service, spreadsheet_id: str, existing: list[dict], cfg: dict):
     # Persist a one-time bootstrap marker in the existing queue sheet. This
     # prevents the five-source historical selection from being repeated.
-    marker = "SYSTEM_BOOTSTRAP_LAST5_V1"
+    marker = "SYSTEM_BOOTSTRAP_LAST5_V2"
     bootstrapped = any(str(x.get("event_key", "")) == marker for x in existing)
     sources = _source_events(service, spreadsheet_id, cfg, bootstrap=not bootstrapped)
     known = {
