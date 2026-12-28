@@ -59,6 +59,23 @@ def test_identity_impersonation_uses_its_own_reel_visual_family():
     )
 
 
+def test_reel_classifier_recognizes_criminal_prosecution_movement():
+    from reel_pipeline import _visual_topic_family, _visual_topic_content_aligned
+
+    topic = "تحريك الدعوى الجنائية"
+    post = "تحريك الدعوى الجنائية يبدأ وفق الضوابط والإجراءات المقررة في قانون الإجراءات الجنائية."
+    assert _visual_topic_family(topic) == "criminal"
+    assert _visual_topic_content_aligned(topic, post)
+
+
+def test_reel_metadata_loader_recovers_adjacent_json_records(tmp_path):
+    from reel_pipeline import _load_json_collection
+
+    source = tmp_path / "sources.json"
+    source.write_text('[{"source":"one"}]\n{"source":"two"}', encoding="utf-8")
+    assert _load_json_collection(source) == [{"source": "one"}, {"source": "two"}]
+
+
 def test_reel_recovery_skips_mismatched_legal_topic_rows():
     from reel_pipeline import _visual_topic_content_aligned
 
