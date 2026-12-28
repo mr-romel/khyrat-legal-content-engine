@@ -11,6 +11,10 @@ class RecoveryEngineTests(unittest.TestCase):
         self.assertEqual(cls, "AUTHORIZATION")
         self.assertEqual(strategy, "HOLD_AND_ALERT")
         self.assertIsNone(next_retry_at(datetime.now(timezone.utc), cls, 1))
+    def test_topic_content_mismatch_uses_bounded_alignment_recovery(self):
+        cls, strategy, _ = classify_failure("TOPIC_CONTENT_MISMATCH: generated post remained outside the scheduled legal topic")
+        self.assertEqual(cls, "CONTENT_ALIGNMENT")
+        self.assertEqual(strategy, "CLEAN_RESTART_BOUNDED")
     def test_visual_failure_selects_rebuild_strategy(self):
         cls, strategy, _ = classify_failure("IMAGE_QA_BLOCKED: semantic QA rejected")
         self.assertEqual(cls, "VISUAL_ASSET")
