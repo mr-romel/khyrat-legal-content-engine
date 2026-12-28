@@ -25,6 +25,8 @@ def classify_failure(error: str, row: dict[str, Any] | None = None) -> tuple[str
         signature in value for signature in ("token has expired", "userinfo failed", "blocked_token")
     ):
         return "AUTHORIZATION", "HOLD_AND_ALERT", "Renew the affected platform credential; do not retry-loop."
+    if any(x in value for x in ("topic_content_mismatch", "reel_source_topic_mismatch", "reel_script_topic_mismatch")):
+        return "CONTENT_ALIGNMENT", "CLEAN_RESTART_BOUNDED", "Rebuild only from the original approved topic and post; keep publication blocked until both match."
     if any(x in value for x in ("legal_citation_gate", "mandatory_legal_review", "no retrieved primary", "legal_source")):
         return "LEGAL_EVIDENCE", "REFRESH_PRIMARY_SOURCES", "Refresh primary/official legal sources; publication gate remains closed."
     if any(x in value for x in ("image_qa", "semantic qa", "visual relevance", "image_required_blocked", "image_provider")):
