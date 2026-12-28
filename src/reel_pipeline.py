@@ -634,6 +634,35 @@ def _generate_scene_with_provider_fallbacks(
 
 
 
+def _load_json_collection(path: Path) -> list[Any]:
+    """Read JSON metadata and recover adjacent records left by interrupted appends."""
+    raw = path.read_text(encoding="utf-8-sig").strip()
+    if not raw:
+        return []
+    try:
+        value = json.loads(raw)
+        return value if isinstance(value, list) else [value]
+    except json.JSONDecodeError as original_error:
+        decoder = json.JSONDecoder()
+        values: list[Any] = []
+        position = 0
+        while position < len(raw):
+            while position < len(raw) and (raw[position].isspace() or raw[position] == ","):
+                position += 1
+            if position >= len(raw):
+                break
+            try:
+                value, end = decoder.raw_decode(raw, position)
+            except json.JSONDecodeError:
+                raise original_error
+            values.extend(value if isinstance(value, list) else [value])
+            position = end
+        if not values:
+            raise original_error
+        print(f"REEL_METADATA_JSON_RECOVERED file={path.name} records={len(values)}")
+        return values
+
+
 def _visual_topic_family(topic: str) -> str:
     """Resolve the legal subject without mistaking editorial angle words for legal topics."""
     value = " ".join(str(topic or "").split()).casefold()
@@ -670,7 +699,7 @@ def _visual_topic_family(topic: str) -> str:
         ("payments", ("شيك", "إيصال", "ايصال", "دفع", "تحويل", "مديونية", "مبلغ")),
         ("inheritance", ("ميراث", "تركة", "ورثة", "وصية")),
         ("compensation", ("تعويض", "إصابة", "اصابة", "ضرر", "مسؤولية مدنية")),
-        ("criminal", ("جريمة", "جنائي", "سرقة", "ضرب", "قتل", "سب", "قذف", "نصب", "احتيال")),
+        ("criminal", ("الدعوى الجنائية", "تحريك الدعوى", "النيابة العامة", "جنائية", "جريمة", "جنائي", "سرقة", "ضرب", "قتل", "سب", "قذف", "نصب", "احتيال")),
     ]
     for family, terms in families:
         for term in terms:
@@ -1550,7 +1579,7 @@ def main() -> int:
                 normalized_scenes.append(scene)
         scenes = normalized_scenes
         source_file = scene_dir / "sources.json"
-        sources = json.loads(source_file.read_text(encoding="utf-8")) if source_file.exists() else []
+        sources = _load_json_collection(source_file) if source_file.exists() else []
         # Preserve Commons attribution and license metadata alongside each visual.
         for scene in scenes:
             provenance_file = scene.with_suffix(scene.suffix + ".provenance.json")
