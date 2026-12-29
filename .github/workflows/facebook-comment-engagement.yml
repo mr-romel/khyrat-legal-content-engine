@@ -2,8 +2,16 @@ name: Facebook Comment Engagement
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/facebook-comment-engagement.yml"
+      - "src/facebook_private_reply_worker.py"
+      - "src/comment_moderation.py"
+      - "src/facebook_publisher.py"
+      - "src/config.py"
 
 permissions:
   contents: read
@@ -42,7 +50,7 @@ jobs:
           GOOGLE_SHEET_URL: ${{ secrets.GOOGLE_SHEET_URL }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GOOGLE_SHEET_RANGE: ${{ secrets.GOOGLE_SHEET_RANGE || 'Content!A:AF' }}
-          FACEBOOK_COMMENT_REPLY_RECENT_POSTS: "30"
-          FACEBOOK_COMMENT_REPLY_MAX_COMMENTS_PER_RUN: "20"
+          FACEBOOK_COMMENT_REPLY_RECENT_POSTS: "100"
+          FACEBOOK_COMMENT_REPLY_MAX_COMMENTS_PER_RUN: "50"
           FACEBOOK_COMMENT_REPLY_MAX_COMMENT_AGE_HOURS: "720"
         run: PYTHONPATH=src python src/facebook_private_reply_worker.py
