@@ -454,6 +454,13 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
         )
         for pattern in negative_patterns:
             positive_text = re.sub(pattern, " ", positive_text)
+        # Explicitly negative references must not count as positive legal coverage.
+        # Keep this second, compact guard after normalization to cover punctuation
+        # and OCR variants in government pages.
+        explicit_negative = re.compile(
+            r"(?:دون|بدون)\\s+(?:اي\\s+)?اشاره\\s+الي\\s+(?:التفتيش|الضبط|الفحص)"
+        )
+        positive_text = explicit_negative.sub(" ", positive_text)
         act_terms = ["تفتيش", "ضبط", "فحص"]
         device_terms = ["هاتف", "محمول", "موبايل", "جهاز", "الكتروني", "رقمي", "بيانات"]
         return bool(
@@ -463,7 +470,15 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
     core_terms = _research_topic_terms(topic)
     matched = [term for term in core_terms if _matching_source_words([term], searchable)]
     evidence_terms = _topic_evidence_terms(topic)
-    alias_terms = [term for term in evidence_terms if term not in core_terms]
+    generic_aliases = {
+        "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
+        "الاداريه", "العامه", "العامة", "حق", "على", "المواطنين",
+        "للمواطنين", "قانون", "القانون",
+    }
+    alias_terms = [
+        term for term in evidence_terms
+        if term not in core_terms and term not in generic_aliases
+    ]
     alias_matches = [term for term in alias_terms if _matching_source_words([term], searchable)]
     # Some official Egyptian sources use the statutory synonym rather than the
     # editorial wording (e.g. "الوظائف المدنية" instead of "الوظيفة العامة").
@@ -486,7 +501,15 @@ def _source_evidence(text: str, topic: str) -> str:
         return ""
     core_terms = _research_topic_terms(topic)
     core_matches = sum(1 for term in core_terms if _matching_source_words([term], value))
-    alias_terms = [term for term in terms if term not in core_terms]
+    generic_aliases = {
+        "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
+        "الاداريه", "العامه", "العامة", "حق", "على", "المواطنين",
+        "للمواطنين", "قانون", "القانون",
+    }
+    alias_terms = [
+        term for term in terms
+        if term not in core_terms and term not in generic_aliases
+    ]
     alias_matches = sum(1 for term in alias_terms if _matching_source_words([term], value))
     # Generic words such as "قرار" or "إدارة" cannot make an unrelated
     # government page look topic-relevant. Require two core matches, or one
