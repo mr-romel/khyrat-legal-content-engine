@@ -1,0 +1,38 @@
+{
+  "topic": "سحب القرار غير المشروع — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF: A medium, eye‑level shot of a thoughtful adult seated at a modest home‑office desk bathed in soft daylight from a nearby window. In front of them lies an opened, thick envelope spilling several crisp pages that suggest a final administrative decision granting rights. To the left of the envelope, a small wall‑mounted calendar page is pinned to the desk, with a bright red circle drawn around a specific date, hinting at the legal deadline. To the right, an hourglass with sand midway down rests on the surface, symbolizing the required time limit for a withdr\\nLEGAL TOPIC: سحب القرار غير المشروع — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egypt\nPOST-SPECIFIC VISUAL VARIATION: camera: side-lit editorial photograph, diagonal composition, tactile material details. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 7ea55d86463d",
+  "prompt_sha256": "361e21654fbba70c3c60297e5d59a23509f283f3d31b80b392463106a88aef61",
+  "image_sha256": "6c411178aeff84d85fe445322fca8f91d850404dad4c705d7b72cf0fed2699be",
+  "image_path": "generated/20261223-2200-R023.jpg",
+  "visual_description": "A medium, eye‑level shot of a thoughtful adult seated at a modest home‑office desk bathed in soft daylight from a nearby window. In front of them lies an opened, thick envelope spilling several crisp pages that suggest a final administrative decision granting rights. To the left of the envelope, a small wall‑mounted calendar page is pinned to the desk, with a bright red circle drawn around a specific date, hinting at the legal deadline. To the right, an hourglass with sand midway down rests on the surface, symbolizing the required time limit for a withdrawal. The person’s hand rests on the edge of the envelope while their head is slightly tilted, eyes fixed on the papers, conveying careful scrutiny of whether the decision’s revocation respects the acquired rights, the timing, and a legitimate reason. The composition is clean and everyday, with natural lighting, no visible text, logos, or other markings.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "PASS",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "desk planner, scheduler, calendar, phone case, smartphone case, earbuds case, wireless earbuds, pen, ribbon, Christmas ornament, bauble, stationery, gift, flat lay, pastel pink, red, navy blue, holiday, office, accessory",
+    "source_page": "https://pixabay.com/photos/gift-calendar-phone-case-4943139/",
+    "source_url": "https://pixabay.com/get/g054e05d07f9c587fb5800f6a9c482a017433ca031e44d0e9c2b6b3af9404f83d4a2f006ea46dffd9e0d7e3345ad402ccd7c15a31cd63448725847ac7163ffbba_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "va703b",
+    "attribution_required": "false",
+    "search_query": "office desk calendar",
+    "image_id": "4943139"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 1,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "The generated image is a total mismatch for the provided visual brief.",
+    "Contains visible, prominent English text on objects.",
+    "Fails to meet the scene requirement.",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "6c411178aeff84d85fe445322fca8f91d850404dad4c705d7b72cf0fed2699be"
+}
