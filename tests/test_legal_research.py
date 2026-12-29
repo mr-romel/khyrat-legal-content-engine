@@ -1070,3 +1070,26 @@ def test_phone_search_topic_rejects_generic_phone_or_generic_search_mentions(mon
     packet = legal_research.research_legal_topic("تفتيش الهاتف")
     assert not legal_research.has_verified_legal_source(packet)
 
+def test_topic_evidence_accepts_official_statutory_synonyms_for_public_employment():
+    from legal_research import _source_evidence
+
+    source = "قانون الخدمة المدنية. الوظائف المدنية حق للمواطنين على أساس الكفاءة والجدارة."
+    evidence = _source_evidence(source, "الوظيفة العامة والتعيين")
+    assert "الوظائف المدنية" in evidence
+
+
+def test_verified_source_gate_rejects_official_page_without_topic_relevance():
+    from legal_research import has_verified_legal_source
+
+    packet = """LEGAL RESEARCH PACKET — VERIFIED WEB SOURCES ONLY
+Research date: 2026-12-29
+Topic: تفتيش الهاتف
+SOURCE 1
+Type: official_government_source
+Court/source: moj.gov.eg
+Title: أجهزة الهاتف المحمول
+URL: https://moj.gov.eg/news/general
+VERIFIED SOURCE TEXT (retrieved): يتناول الخبر استخدام الهاتف المحمول في الخدمات الرقمية دون أي إشارة إلى التفتيش أو الضبط أو الفحص.
+"""
+    assert not has_verified_legal_source(packet)
+
