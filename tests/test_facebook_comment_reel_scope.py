@@ -95,3 +95,42 @@ def test_list_comments_paginates_beyond_first_page(monkeypatch):
     assert error == ""
     assert len(calls) == 2
     assert calls[1]["after"] == "cursor_2"
+
+
+def test_recent_posts_includes_manual_page_posts_and_reels(monkeypatch):
+    now = datetime(2026, 10, 16, 12, 0, tzinfo=ZoneInfo("Africa/Cairo"))
+    monkeypatch.setattr(worker, "now", lambda: now)
+    monkeypatch.setattr(worker, "read_content", lambda *_: [])
+
+    class Response:
+        ok = True
+        status_code = 200
+
+        def __init__(self, payload):
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    def fake_get(url, *, params, timeout):
+        if url.endswith("/published_posts"):
+            return Response({"data": [{
+                "id": "manual_post_1",
+                "created_time": "2026-10-16T10:00:00+0000",
+                "message": "منشور يدوي",
+                "permalink_url": "https://facebook.com/post/1",
+            }]})
+        if url.endswith("/video_reels"):
+            return Response({"data": [{
+                "id": "manual_reel_1",
+                "created_time": "2026-10-16T11:00:00+0000",
+                "description": "ريل يدوي",
+                "permalink_url": "https://facebook.com/reel/1",
+            }]})
+        raise AssertionError(url)
+
+    monkeypatch.setattr(worker.requests, "get", fake_get)
+    targets = worker.recent_posts(object(), "sheet", "Content!A:BC", page_id="page_1", token="token")
+
+    assert {item[2] for item in targets} == {"manual_post_1", "manual_reel_1"}
+    assert len(targets) == 2
