@@ -160,8 +160,71 @@ def _include_reel_columns(sheet_range: str) -> str:
     return f"{match.group(1)}{end_column if end_index >= 55 else 'BC'}"
 
 
-def recent_posts(service, spreadsheet_id, sheet_range):
-    """Return recent Facebook feed posts AND published Reels from the content sheet."""
+def _parse_graph_time(value, fallback):
+    try:
+        return datetime.fromisoformat(str(value or "").replace("Z", "+00:00")).astimezone(CAIRO)
+    except (TypeError, ValueError):
+        return fallback
+
+
+def discover_page_targets(page_id, token):
+    """Discover Page-published posts and Reels, including manually published content.
+
+    Sheet-only discovery misses posts/reels uploaded directly in the Facebook app.
+    Both edges are read independently; failures are logged without hiding targets
+    already discovered from the other edge.
+    """
+    found = []
+    current = now()
+    for edge, fields, kind in (
+        ("published_posts", "id,created_time,permalink_url,message", "post"),
+        ("video_reels", "id,created_time,permalink_url,description", "reel"),
+    ):
+        url = graph_url(page_id, edge)
+        params = {"access_token": token, "fields": fields, "limit": "100"}
+        edge_count = 0
+        for _page in range(5):
+            try:
+                response = requests.get(url, params=params, timeout=45)
+            except requests.RequestException as exc:
+                print(f"Facebook Page {kind} discovery network error: {exc}")
+                break
+            if not response.ok:
+                print(f"Facebook Page {kind} discovery failed: http={response.status_code} error={api_error(response)}")
+                break
+            try:
+                payload = response.json()
+            except ValueError:
+                print(f"Facebook Page {kind} discovery returned invalid JSON.")
+                break
+            for item in payload.get("data", []) or []:
+                object_id = str(item.get("id", "")).strip()
+                if not object_id:
+                    continue
+                found.append((
+                    _parse_graph_time(item.get("created_time"), current),
+                    0,
+                    object_id,
+                    {
+                        "Facebook Post ID": object_id if kind == "post" else "",
+                        "Reel Facebook ID": object_id if kind == "reel" else "",
+                        "الموضوع": str(item.get("message") or item.get("description") or "").strip()[:300],
+                        "Facebook Permalink": str(item.get("permalink_url", "")).strip(),
+                        "_source": "facebook_page_api",
+                    },
+                ))
+                edge_count += 1
+            paging = payload.get("paging") or {}
+            after = str((paging.get("cursors") or {}).get("after", "")).strip()
+            if not paging.get("next") or not after:
+                break
+            params["after"] = after
+        print(f"Facebook Page {kind} targets discovered directly from Page: {edge_count}")
+    return found
+
+
+def recent_posts(service, spreadsheet_id, sheet_range, page_id="", token=""):
+    """Return recent sheet targets plus Page API posts/Reels, including manual uploads."""
     candidates = []
     seen_ids = set()
     current = now()
@@ -175,13 +238,18 @@ def recent_posts(service, spreadsheet_id, sheet_range):
             seen_ids.add(post_id)
             candidates.append((published_at, source_row, post_id, row))
 
-        # Reel fields live after AF in the content sheet. The workflow must read
-        # through BC so the Reel Facebook ID is actually available to this worker.
         reel_id = str(row.get("Reel Facebook ID", "")).strip()
         reel_status = str(row.get("Reel Status", "")).strip().upper()
         if reel_id and reel_status == "PUBLISHED" and reel_id not in seen_ids:
             seen_ids.add(reel_id)
             candidates.append((published_at, source_row, reel_id, row))
+
+    if page_id and token:
+        for item in discover_page_targets(page_id, token):
+            object_id = item[2]
+            if object_id not in seen_ids:
+                seen_ids.add(object_id)
+                candidates.append(item)
 
     candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
     print(
@@ -284,7 +352,7 @@ def main():
     reply_done_states = {"REPLIED", "REPLIED_UNVERIFIED", "SKIPPED_ALREADY_REPLIED", "SKIPPED_NOT_REPLYABLE", "SKIPPED_SPAM", "REVIEW_REQUIRED"}
     like_done_states = {"LIKED", "SKIPPED_ALREADY_LIKED", "SKIPPED_REVIEW"}
 
-    posts = recent_posts(service, sheet_id, sheet_range)
+    posts = recent_posts(service, sheet_id, sheet_range, page_id=page_id, token=token)
     print(f"Facebook public comment reply scope: latest {len(posts)} post(s)")
     if not posts:
         return 0
