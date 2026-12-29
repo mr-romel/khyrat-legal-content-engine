@@ -472,7 +472,7 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
     evidence_terms = _topic_evidence_terms(topic)
     generic_aliases = {
         "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
-        "الاداريه", "العامه", "العامة", "حق", "على", "المواطنين",
+        "الاداريه", "الادارية", "ادارية", "العامه", "العامة", "حق", "على", "المواطنين",
         "للمواطنين", "قانون", "القانون",
     }
     alias_terms = [
@@ -503,7 +503,7 @@ def _source_evidence(text: str, topic: str) -> str:
     core_matches = sum(1 for term in core_terms if _matching_source_words([term], value))
     generic_aliases = {
         "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
-        "الاداريه", "العامه", "العامة", "حق", "على", "المواطنين",
+        "الاداريه", "الادارية", "ادارية", "العامه", "العامة", "حق", "على", "المواطنين",
         "للمواطنين", "قانون", "القانون",
     }
     alias_terms = [
