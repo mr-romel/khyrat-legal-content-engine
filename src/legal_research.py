@@ -462,7 +462,17 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
         )
     core_terms = _research_topic_terms(topic)
     matched = [term for term in core_terms if _matching_source_words([term], searchable)]
-    return bool(core_terms) and len(set(matched)) >= min(2, len(core_terms))
+    evidence_terms = _topic_evidence_terms(topic)
+    alias_terms = [term for term in evidence_terms if term not in core_terms]
+    alias_matches = [term for term in alias_terms if _matching_source_words([term], searchable)]
+    # Some official Egyptian sources use the statutory synonym rather than the
+    # editorial wording (e.g. "الوظائف المدنية" instead of "الوظيفة العامة").
+    # Accept two distinct topic-specific aliases, but never generic title words.
+    return bool(core_terms) and (
+        len(set(matched)) >= min(2, len(core_terms))
+        or (bool(matched) and bool(alias_matches))
+        or len(set(alias_matches)) >= 2
+    )
 
 
 def _source_evidence(text: str, topic: str) -> str:
@@ -481,7 +491,11 @@ def _source_evidence(text: str, topic: str) -> str:
     # Generic words such as "قرار" or "إدارة" cannot make an unrelated
     # government page look topic-relevant. Require two core matches, or one
     # core match plus a distinct legal synonym/alias.
-    if not (core_matches >= 2 or (core_matches >= 1 and alias_matches >= 1)):
+    if not (
+        core_matches >= 2
+        or (core_matches >= 1 and alias_matches >= 1)
+        or alias_matches >= 2
+    ):
         return ""
 
     windows = []
@@ -658,10 +672,14 @@ def has_verified_legal_source(packet: str) -> bool:
         evidence = re.search(r"(?ms)^VERIFIED SOURCE TEXT \(retrieved\):\s*(.+)$", block)
         evidence_text = " ".join(evidence.group(1).split()) if evidence else ""
         title = re.search(r"(?m)^Title:\s*\S", block)
+        topic_match = re.search(r"(?m)^Topic:\\s*(.+)$", text)
+        topic = topic_match.group(1).strip() if topic_match else ""
+        topic_relevant = not topic or bool(_source_evidence(evidence_text, topic))
         if (
             match and source_type and source_type.group(1) in allowed_types
             and len(evidence_text) >= 30 and title
             and _allowed(match.group(1).rstrip(").,;"))
+            and topic_relevant
         ):
             return True
     return False
