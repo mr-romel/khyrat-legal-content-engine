@@ -1,20 +1,36 @@
 {
   "topic": "تنفيذ الحكم الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
-  "provider": "DIRECT_CLOUDFLARE",
-  "model": "@cf/black-forest-labs/flux-2-dev",
-  "prompt": "PRIMARY VISUAL BRIEF — FOLLOW THIS SCENE EXACTLY: A close‑up, eye‑level view of a modest government office desk. On the polished surface lie two official‑looking documents: the larger one is a thick, cream‑colored paper with a raised red seal and a faint watermark that suggests a final court judgment; beside it rests a newer, thinner sheet bearing a bold “Pending” stamp and a marginal note that looks like a procedural decision. A right hand, wearing a plain sleeve, holds a black ballpoint pen and is just about to place a check mark in a small box labeled “Delay” on the newer document. A simple metal pen holder, a half‑filled coffee mug, and a closed laptop are scattered nearby, adding to the everyday office atmosphere. The lighting is soft, natural daylight co\nLEGAL TOPIC: تنفيذ الحكم الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\nCreate one photorealistic editorial image in a setting appropriate to the described scene. Use contemporary 2020s architecture, infrastructure, clothing and materials. The exact subject and action in the primary visual brief must occupy the visual center and be immediately recognizable at normal social-feed size. Keep the main subject large, clear and visually dominant, with natural lighting and realistic proportions. Do not replace the requested subject with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork or unrelated office. Do not add generic legal symbols as substitutes for the described scene. No readable text, letters, numbers, logos, seals, signatures, watermarks or invented legal documents. PEOPLE AND CAST RULE: Do not depict any woman or girl, whether foreground, background, reflection, photograph, poster, silhouette, crowd member, or incidental figure. If a human is essential to the exact legal scene, depict adult men only, with nat\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 52af78f41475",
-  "prompt_sha256": "f36394652a226bb308230cd25a7523c0d3831daff7bb4c18afb3662740bc057f",
-  "image_sha256": "c7c569b8be5bf6007a7a4283ef99a1d11a2df0c00af361d01d6dcc5d18dbba67",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF: A thoughtful adult sits at a simple wooden desk in a modest, sun‑lit apartment living room. In front of them lies a single printed sheet of paper—its edges visible but its surface blank, representing the enforcement order. Next to the sheet is an open spiral notebook with three hand‑checked boxes, a pen resting on the page, and a small coffee mug. The person’s hands rest lightly on the paper as they examine it, eyes focused, conveying careful review. A nearby window lets in warm natural light that casts soft shadows across the desk, while the background \\nLEGAL TOPIC: تنفيذ الحكم الإداري — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, \nPOST-SPECIFIC VISUAL VARIATION: camera: eye-level documentary view, strong leading lines, subject placed off-center. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: cff74a522744",
+  "prompt_sha256": "c305720e111a4d4ef4e2a12d95097be311cae5857aaf8013218bd2aa9d4efe07",
+  "image_sha256": "7688075d6d1ae1521f3baa4287b379eae1fd2f01cd8a86d6933e1e6d07ce7b03",
   "image_path": "generated/20261213-1100-R013.jpg",
-  "visual_description": "A close‑up, eye‑level view of a modest government office desk. On the polished surface lie two official‑looking documents: the larger one is a thick, cream‑colored paper with a raised red seal and a faint watermark that suggests a final court judgment; beside it rests a newer, thinner sheet bearing a bold “Pending” stamp and a marginal note that looks like a procedural decision. A right hand, wearing a plain sleeve, holds a black ballpoint pen and is just about to place a check mark in a small box labeled “Delay” on the newer document. A simple metal pen holder, a half‑filled coffee mug, and a closed laptop are scattered nearby, adding to the everyday office atmosphere. The lighting is soft, natural daylight coming from a window to the left, casting gentle shadows that emphasize the texture of the papers and the deliberate action of marking the delay. The composition centers on the two documents and the hand’s motion, clearly conveying the act of an administrative authority attempting to postpone the execution of a court judgment. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): Violates mandatory no-women publication policy. | Fails to adhere to the visual brief (subject, action, props, and overall scene context). | Completely mismatching the required legal narrative. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A thoughtful adult sits at a simple wooden desk in a modest, sun‑lit apartment living room. In front of them lies a single printed sheet of paper—its edges visible but its surface blank, representing the enforcement order. Next to the sheet is an open spiral notebook with three hand‑checked boxes, a pen resting on the page, and a small coffee mug. The person’s hands rest lightly on the paper as they examine it, eyes focused, conveying careful review. A nearby window lets in warm natural light that casts soft shadows across the desk, while the background shows a modest bookshelf and a potted plant, giving the scene an everyday, contemporary feel. The camera is positioned at eye level, slightly angled to capture both the person’s profile and the desk layout, emphasizing the act of scrutinizing the legal document and checklist.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
   "qa_decision": "PASS",
-  "source_metadata": {},
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "clipboard, blank, paper, document, checklist, notepad, sheet, template, mockup, office, stationery, clip, wood, metal, white, vertical, copy-space, isolated, top-view, minimal",
+    "source_page": "https://pixabay.com/photos/clipboard-document-paper-clip-2693417/",
+    "source_url": "https://pixabay.com/get/g391a824981604b37e1ced8d90a1a4e478d14713a633a7e278b1093a1499d55ff957655d9ed540e716a880e05864271f258922dcfa63d73d647f2b3f0aa16d1b8_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "BRRT",
+    "attribution_required": "false",
+    "search_query": "desk plant document checklist",
+    "image_id": "2693417"
+  },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 98,
-  "qa_relevance_score": 100,
-  "qa_issues": [],
-  "qa_checked_image_sha256": "c7c569b8be5bf6007a7a4283ef99a1d11a2df0c00af361d01d6dcc5d18dbba67"
+  "qa_overall_score": 2,
+  "qa_relevance_score": 2,
+  "qa_issues": [
+    "The image is too generic and fails to depict the core elements of the visual brief (person, desk, atmosphere).",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60.",
+    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+  ],
+  "qa_checked_image_sha256": "7688075d6d1ae1521f3baa4287b379eae1fd2f01cd8a86d6933e1e6d07ce7b03"
 }
