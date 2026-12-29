@@ -447,9 +447,9 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
     ):
         positive_text = _norm_legal_text(searchable)
         negative_patterns = (
-            r"(?:دون|بدون)\s+(?:اي\s+)?اشاره\s+الي\s+[^،؛.!؟]{0,180}",
+            r"(?:دون|بدون)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+[^،؛.!؟]{0,180}",
             r"(?:لا|لم)\s+(?:يتناول|يشير|يتطرق|يتضمن|يذكر)\s+[^،؛.!؟]{0,180}",
-            r"لا\s+(?:توجد|يوجد)\s+(?:اي\s+)?اشاره\s+الي\s+[^،؛.!؟]{0,180}",
+            r"لا\s+(?:توجد|يوجد)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+[^،؛.!؟]{0,180}",
             r"ليس\s+به\s+(?:اي\s+)?ذكر\s+لـ?[^،؛.!؟]{0,180}",
         )
         for pattern in negative_patterns:
@@ -458,7 +458,7 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
         # Keep this second, compact guard after normalization to cover punctuation
         # and OCR variants in government pages.
         explicit_negative = re.compile(
-            r"(?:دون|بدون)\s+(?:اي\s+)?اشاره\s+الي\s+(?:التفتيش|الضبط|الفحص)"
+            r"(?:دون|بدون)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+(?:التفتيش|الضبط|الفحص)"
         )
         positive_text = explicit_negative.sub(" ", positive_text)
         act_terms = ["تفتيش", "ضبط", "فحص"]
