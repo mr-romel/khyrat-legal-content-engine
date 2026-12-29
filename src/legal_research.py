@@ -447,13 +447,20 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
     ):
         positive_text = _norm_legal_text(searchable)
         negative_patterns = (
-            r"(?:دون|بدون)\s+(?:اي\s+)?اشاره\s+الي\s+[^،؛.!؟]{0,180}",
+            r"(?:دون|بدون)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+[^،؛.!؟]{0,180}",
             r"(?:لا|لم)\s+(?:يتناول|يشير|يتطرق|يتضمن|يذكر)\s+[^،؛.!؟]{0,180}",
-            r"لا\s+(?:توجد|يوجد)\s+(?:اي\s+)?اشاره\s+الي\s+[^،؛.!؟]{0,180}",
+            r"لا\s+(?:توجد|يوجد)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+[^،؛.!؟]{0,180}",
             r"ليس\s+به\s+(?:اي\s+)?ذكر\s+لـ?[^،؛.!؟]{0,180}",
         )
         for pattern in negative_patterns:
             positive_text = re.sub(pattern, " ", positive_text)
+        # Explicitly negative references must not count as positive legal coverage.
+        # Keep this second, compact guard after normalization to cover punctuation
+        # and OCR variants in government pages.
+        explicit_negative = re.compile(
+            r"(?:دون|بدون)\s+(?:اي\s+)?اشار(?:ه|ة)\s+الي\s+(?:التفتيش|الضبط|الفحص)"
+        )
+        positive_text = explicit_negative.sub(" ", positive_text)
         act_terms = ["تفتيش", "ضبط", "فحص"]
         device_terms = ["هاتف", "محمول", "موبايل", "جهاز", "الكتروني", "رقمي", "بيانات"]
         return bool(
@@ -462,7 +469,25 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
         )
     core_terms = _research_topic_terms(topic)
     matched = [term for term in core_terms if _matching_source_words([term], searchable)]
-    return bool(core_terms) and len(set(matched)) >= min(2, len(core_terms))
+    evidence_terms = _topic_evidence_terms(topic)
+    generic_aliases = {
+        "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
+        "الاداريه", "الادارية", "ادارية", "العامه", "العامة", "حق", "على", "المواطنين",
+        "للمواطنين", "قانون", "القانون",
+    }
+    alias_terms = [
+        term for term in evidence_terms
+        if term not in core_terms and term not in generic_aliases
+    ]
+    alias_matches = [term for term in alias_terms if _matching_source_words([term], searchable)]
+    # Some official Egyptian sources use the statutory synonym rather than the
+    # editorial wording (e.g. "الوظائف المدنية" instead of "الوظيفة العامة").
+    # Accept two distinct topic-specific aliases, but never generic title words.
+    return bool(core_terms) and (
+        len(set(matched)) >= min(2, len(core_terms))
+        or (bool(matched) and bool(alias_matches))
+        or len(set(alias_matches)) >= 2
+    )
 
 
 def _source_evidence(text: str, topic: str) -> str:
@@ -476,12 +501,24 @@ def _source_evidence(text: str, topic: str) -> str:
         return ""
     core_terms = _research_topic_terms(topic)
     core_matches = sum(1 for term in core_terms if _matching_source_words([term], value))
-    alias_terms = [term for term in terms if term not in core_terms]
+    generic_aliases = {
+        "الاداره", "الادارة", "اداره", "القرار", "قرار", "اداري", "الاداري",
+        "الاداريه", "الادارية", "ادارية", "العامه", "العامة", "حق", "على", "المواطنين",
+        "للمواطنين", "قانون", "القانون",
+    }
+    alias_terms = [
+        term for term in terms
+        if term not in core_terms and term not in generic_aliases
+    ]
     alias_matches = sum(1 for term in alias_terms if _matching_source_words([term], value))
     # Generic words such as "قرار" or "إدارة" cannot make an unrelated
     # government page look topic-relevant. Require two core matches, or one
     # core match plus a distinct legal synonym/alias.
-    if not (core_matches >= 2 or (core_matches >= 1 and alias_matches >= 1)):
+    if not (
+        core_matches >= 2
+        or (core_matches >= 1 and alias_matches >= 1)
+        or alias_matches >= 2
+    ):
         return ""
 
     windows = []
@@ -658,10 +695,14 @@ def has_verified_legal_source(packet: str) -> bool:
         evidence = re.search(r"(?ms)^VERIFIED SOURCE TEXT \(retrieved\):\s*(.+)$", block)
         evidence_text = " ".join(evidence.group(1).split()) if evidence else ""
         title = re.search(r"(?m)^Title:\s*\S", block)
+        topic_match = re.search(r"(?m)^Topic:\s*(.+)$", text)
+        topic = topic_match.group(1).strip() if topic_match else ""
+        topic_relevant = not topic or bool(_source_evidence(evidence_text, topic))
         if (
             match and source_type and source_type.group(1) in allowed_types
             and len(evidence_text) >= 30 and title
             and _allowed(match.group(1).rstrip(").,;"))
+            and topic_relevant
         ):
             return True
     return False
