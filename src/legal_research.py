@@ -458,7 +458,7 @@ def _topic_match_satisfied(topic: str, searchable: str) -> bool:
         # Keep this second, compact guard after normalization to cover punctuation
         # and OCR variants in government pages.
         explicit_negative = re.compile(
-            r"(?:دون|بدون)\\s+(?:اي\\s+)?اشاره\\s+الي\\s+(?:التفتيش|الضبط|الفحص)"
+            r"(?:دون|بدون)\s+(?:اي\s+)?اشاره\s+الي\s+(?:التفتيش|الضبط|الفحص)"
         )
         positive_text = explicit_negative.sub(" ", positive_text)
         act_terms = ["تفتيش", "ضبط", "فحص"]
