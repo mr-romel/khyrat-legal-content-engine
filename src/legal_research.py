@@ -672,7 +672,7 @@ def has_verified_legal_source(packet: str) -> bool:
         evidence = re.search(r"(?ms)^VERIFIED SOURCE TEXT \(retrieved\):\s*(.+)$", block)
         evidence_text = " ".join(evidence.group(1).split()) if evidence else ""
         title = re.search(r"(?m)^Title:\s*\S", block)
-        topic_match = re.search(r"(?m)^Topic:\\s*(.+)$", text)
+        topic_match = re.search(r"(?m)^Topic:\s*(.+)$", text)
         topic = topic_match.group(1).strip() if topic_match else ""
         topic_relevant = not topic or bool(_source_evidence(evidence_text, topic))
         if (
