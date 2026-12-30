@@ -720,6 +720,17 @@ def _visual_topic_content_aligned(topic: str, post: str) -> bool:
     # Require both title and published copy to resolve to the same legal family.
     return topic_family == post_family
 
+def _reel_source_topic_aligned(topic: str, post: str) -> bool:
+    """Apply the exact public-copy normalization before selecting a Reel source.
+
+    Recovery selection and final generation must classify the same sanitized
+    values. Otherwise an editorial line removed during sanitization can make a
+    raw row appear aligned during recovery but fail the final publication gate.
+    """
+    normalized_topic = sanitize_topic(topic)
+    normalized_post = sanitize_social_copy(post)
+    return _visual_topic_content_aligned(normalized_topic, normalized_post)
+
 
 _VISUAL_SCENES = {
     "identity_impersonation": [
@@ -1331,7 +1342,7 @@ def main() -> int:
                 if not source_id or not post_text or not (fb_status == "PUBLISHED" or li_status == "PUBLISHED"):
                     continue
                 candidate_topic = str(candidate.get("الموضوع", "") or "").strip()
-                if not _visual_topic_content_aligned(candidate_topic, post_text):
+                if not _reel_source_topic_aligned(candidate_topic, post_text):
                     print(
                         f"Reel recovery fallback skips row {row_number}: "
                         f"topic/content mismatch (topic_family={_visual_topic_family(candidate_topic)}, "
