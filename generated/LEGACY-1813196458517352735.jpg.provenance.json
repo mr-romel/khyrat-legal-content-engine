@@ -1,38 +1,24 @@
 {
   "topic": "بطلان الاستجواب: دليل عملي للمتهم قبل بدء أي إجراء",
-  "provider": "PIXABAY_SCENE_STOCK",
-  "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF: A nervous young man sits at a modest wooden kitchen table, his hands clasped together, while a plain‑clothed police officer in a dark jacket leans forward, holding a small handheld voice recorder. Beside the officer, a calm‑looking lawyer in a simple blazer holds an open notebook. A wall clock behind them clearly shows the time, and a window lets in soft daylight that casts gentle shadows across the scene. The camera is positioned at eye level, framing the three figures from a slight side angle so the table surface—with the recorder, notebook, and a half\\nLEGAL TOPIC: بطلان الاستجواب: دليل عملي للمتهم قبل بدء أي إجراء\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic, fantas\nPOST-SPECIFIC VISUAL VARIATION: camera: wide environmental view with the relevant action or place as the focal point. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 704022dc7e28",
-  "prompt_sha256": "ddff7a7fd19d967d7cfe178f631109b3c071b5b179e41a9b6f802f3104f0998a",
-  "image_sha256": "3fa624aa324ac364efa2ac11cc3cb2bbe7fb460b658b2a70877073748cfcd13a",
+  "provider": "DIRECT_CLOUDFLARE",
+  "model": "@cf/black-forest-labs/flux-2-dev",
+  "prompt": "PRIMARY VISUAL BRIEF: A modest interrogation room with plain gray walls. A metal folding table sits in the center, a single wooden chair pulled up to it. A middle‑aged man in a plain shirt is seated, hands clasped, looking toward a uniformed police officer standing beside the table. The officer holds up a small white card (the rights‑notification notice) and gestures toward it while speaking. On the table are an open notebook with visible handwritten lines, a digital voice recorder with a tiny red recording light, and a simple coffee mug. The composition is centered: the offi\\nLEGAL TOPIC: بطلان الاستجواب: دليل عملي للمتهم قبل بدء أي إجراء\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic, fanta\nPOST-SPECIFIC VISUAL VARIATION: camera: three-quarter desk view, layered foreground and background, asymmetric layout. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 2382a1a9152d",
+  "prompt_sha256": "5bb0903c97b85e2e2a18945d6925f2242998c13737ffaa595a796d519e5fe758",
+  "image_sha256": "8ca594249091eacda22c21d82b1489821459c2489ccca8dcaaeb9be0438f5104",
   "image_path": "generated/LEGACY-1813196458517352735.jpg",
-  "visual_description": "A nervous young man sits at a modest wooden kitchen table, his hands clasped together, while a plain‑clothed police officer in a dark jacket leans forward, holding a small handheld voice recorder. Beside the officer, a calm‑looking lawyer in a simple blazer holds an open notebook. A wall clock behind them clearly shows the time, and a window lets in soft daylight that casts gentle shadows across the scene. The camera is positioned at eye level, framing the three figures from a slight side angle so the table surface—with the recorder, notebook, and a half‑filled glass of water—is prominent. The everyday home setting, the presence of legal counsel, and the act of documenting the questioning are all clearly visible. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): Violation of the no-women-or-girls publication rule. | Major relevance failure (the image is unrelated to the legal brief). | Inclusion of a recognizable public figure (Paul McCartney) on the album cover. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A modest interrogation room with plain gray walls. A metal folding table sits in the center, a single wooden chair pulled up to it. A middle‑aged man in a plain shirt is seated, hands clasped, looking toward a uniformed police officer standing beside the table. The officer holds up a small white card (the rights‑notification notice) and gestures toward it while speaking. On the table are an open notebook with visible handwritten lines, a digital voice recorder with a tiny red recording light, and a simple coffee mug. The composition is centered: the officer on the left, the detainee on the right, the documentation items between them. The scene is shot from a slightly low eye‑level angle, capturing both faces and the paperwork, illuminated by soft, neutral overhead fluorescent lighting that gives the room a clinical but everyday feel. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: Image generation attempt 3 failed: Pollinations image request failed: HTTP 402 - {\"success\":false,\"error\":{\"message\":\"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"INSUFFICIENT_BALANCE\",\"timestamp\":\"2026-12-29T03:02:04.530Z\",\"fixUrl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402} PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "REGENERATE",
-  "source_metadata": {
-    "source": "Pixabay",
-    "title": "woman, vinyl record, record collection, headphone, music, album cover, record player, music lover, listening, browsing, selection, retro, vintage, home interior, music room, shelf, audio, entertainment, hobby, relaxation",
-    "source_page": "https://pixabay.com/photos/vinyl-young-woman-music-library-7097827/",
-    "source_url": "https://pixabay.com/get/gaf526488d0c76de28346fec9d09695734eb3019ba9a765c555a7064643328ff86e15700b3ae95520eab3d3bd5456df97ed1216a1e8b53cb117b4ee23fbb81c26_1280.jpg",
-    "license": "Pixabay Content License",
-    "artist": "Sunriseforever",
-    "attribution_required": "false",
-    "search_query": "lawyer interview room written statement legal record legal investigation record",
-    "image_id": "7097827"
-  },
+  "qa_decision": "PASS",
+  "source_metadata": {},
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 15,
+  "qa_overall_score": 10,
   "qa_relevance_score": 10,
   "qa_issues": [
-    "Violation of the no-women-or-girls publication rule.",
-    "Major relevance failure (the image is unrelated to the legal brief).",
-    "Inclusion of a recognizable public figure (Paul McCartney).",
-    "Significant mismatch with the visual brief.",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
     "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "3fa624aa324ac364efa2ac11cc3cb2bbe7fb460b658b2a70877073748cfcd13a"
+  "qa_checked_image_sha256": "8ca594249091eacda22c21d82b1489821459c2489ccca8dcaaeb9be0438f5104"
 }
