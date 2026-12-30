@@ -1,0 +1,37 @@
+{
+  "topic": "صفة المدعي في دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار",
+  "provider": "PIXABAY_SCENE_STOCK",
+  "model": "pixabay-scene-search",
+  "prompt": "PRIMARY VISUAL BRIEF: A solitary adult in casual home clothing sits at a small kitchen table near a bright window. They hold a plain‑looking official document – a thick, white sheet with a stamped seal and no readable text – turning it over with a concerned expression, hand supporting the chin. In front of them lies an open notebook with three simple check‑boxes (unchecked) and a coffee mug; a laptop rests nearby with a blank screen. The scene is lit by soft natural daylight spilling from the window, casting gentle shadows. The camera captures a medium, eye‑level view from sl\\nLEGAL TOPIC: صفة المدعي في دعوى الإلغاء — زاوية جديدة: 3 علامات تحذيرية قبل اتخاذ القرار\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egypt\nPOST-SPECIFIC VISUAL VARIATION: camera: overhead flat-lay with distinct object spacing and clear visual hierarchy. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: 7a21a92b01f3",
+  "prompt_sha256": "dd38fbecec29e2872820e863961e91a35aab0bc4b0c35100098dcb51973244ab",
+  "image_sha256": "eaaa8a6b6bd9ce635d28c233f9ff090a1ba0da22327348ab62f43be962d12572",
+  "image_path": "generated/20261229-1900-R029.jpg",
+  "visual_description": "A solitary adult in casual home clothing sits at a small kitchen table near a bright window. They hold a plain‑looking official document – a thick, white sheet with a stamped seal and no readable text – turning it over with a concerned expression, hand supporting the chin. In front of them lies an open notebook with three simple check‑boxes (unchecked) and a coffee mug; a laptop rests nearby with a blank screen. The scene is lit by soft natural daylight spilling from the window, casting gentle shadows. The camera captures a medium, eye‑level view from slightly to the side, showing both the person’s thoughtful pose and the administrative notice they are scrutinizing.",
+  "aspect_ratio": "4:5",
+  "width": 1024,
+  "height": 1280,
+  "qa_decision": "REGENERATE",
+  "source_metadata": {
+    "source": "Pixabay",
+    "title": "camera, vintage, map, photograph, retro, antique, travel, flat-lay, wooden, tabletop, memory, nostalgia, film, lens, leaf, plant, souvenir, paper, document, exploration",
+    "source_page": "https://pixabay.com/photos/camera-vintage-map-plant-flat-lay-2168170/",
+    "source_url": "https://pixabay.com/get/ga0cd2f80947b3bca015debf4b3703d9726c78a6585ff5bd26c453d9d7272e5decf1158f4d36ac3028c86c80c4d768b1f5696c813da719ca2a3bbc7a219315bb4_1280.jpg",
+    "license": "Pixabay Content License",
+    "artist": "AnnieSpratt",
+    "attribution_required": "false",
+    "search_query": "document",
+    "image_id": "2168170"
+  },
+  "qa_model": "gemini-3.1-flash-lite",
+  "qa_overall_score": 2,
+  "qa_relevance_score": 1,
+  "qa_issues": [
+    "Subject matter mismatch",
+    "Violation of mandatory cast rules (women/girls detected in photographs)",
+    "Generated text present",
+    "Composition advisory below 55.",
+    "Relevance advisory below 72.",
+    "Overall advisory below 60."
+  ],
+  "qa_checked_image_sha256": "eaaa8a6b6bd9ce635d28c233f9ff090a1ba0da22327348ab62f43be962d12572"
+}
