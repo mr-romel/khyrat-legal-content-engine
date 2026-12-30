@@ -613,6 +613,19 @@ def test_pollinations_insufficient_balance_opens_daily_circuit(monkeypatch, tmp_
     assert image_generator.is_image_provider_blocked("pollinations")
 
 
+
+def test_pixabay_cast_policy_rejects_women_and_female_coded_statues():
+    assert image_generator._pixabay_tags_violate_cast_policy(
+        "law justice lady justice statue bronze scales"
+    )
+    assert image_generator._pixabay_tags_violate_cast_policy(
+        "woman portrait legal office"
+    )
+    assert not image_generator._pixabay_tags_violate_cast_policy(
+        "lawyer interview room written statement legal record"
+    )
+
+
 def test_editorial_prompt_excludes_women_and_prefers_people_free_scenes():
     from brand_identity import build_editorial_image_prompt
     prompt = build_editorial_image_prompt(
@@ -623,6 +636,7 @@ def test_editorial_prompt_excludes_women_and_prefers_people_free_scenes():
     assert "Do not depict any woman or girl" in prompt
     assert "adult men only" in prompt
     assert "Prefer a people-free scene" in prompt
+    assert "statues, sculptures, figurines, mannequins" in prompt
 
 
 

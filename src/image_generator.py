@@ -363,6 +363,18 @@ def _image_provider_timeout_seconds() -> int:
         return 60
 
 
+def _pixabay_tags_violate_cast_policy(tags: str) -> bool:
+    """Reject stock metadata that signals women or female-coded statues before download."""
+    tokens = set(re.findall(r"[a-z]+", str(tags or "").casefold()))
+    disallowed = {
+        "woman", "women", "girl", "girls", "female", "females",
+        "lady", "ladies", "goddess", "statue", "statues",
+        "sculpture", "sculptures", "figurine", "figurines",
+        "mannequin", "mannequins",
+    }
+    return bool(tokens & disallowed)
+
+
 def _pixabay_scene_queries(topic: str, visual_description: str) -> tuple[str, str]:
     """Build concise, subject-led stock-search queries rather than camera-direction queries."""
     stopwords = {
@@ -827,6 +839,9 @@ def create_legal_image(
             for hit in hits:
                 tags = str(hit.get("tags", "") or "")
                 if not (hit.get("largeImageURL") or hit.get("webformatURL")):
+                    continue
+                if _pixabay_tags_violate_cast_policy(tags):
+                    print(f"Pixabay candidate rejected before download: cast-policy metadata conflict ({tags[:140]}).")
                     continue
                 if not _scene_metadata_matches_query(query, tags):
                     print(f"Pixabay candidate rejected before download: tag mismatch ({tags[:140]}).")
