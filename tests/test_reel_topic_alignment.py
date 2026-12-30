@@ -191,3 +191,32 @@ def test_cyber_extortion_topic_uses_dedicated_blackmail_scene_family():
     assert len(set(scenes)) == 8
     assert all(any(term in scene.lower() for term in ("blackmail", "extortion", "threatening", "anonymous")) for scene in scenes)
 
+def test_reel_recovery_alignment_uses_sanitized_public_copy(monkeypatch):
+    import reel_pipeline
+
+    monkeypatch.setattr(reel_pipeline, "sanitize_topic", lambda value: value.strip())
+    monkeypatch.setattr(
+        reel_pipeline,
+        "sanitize_social_copy",
+        lambda _value: "المرفق العام الاقتصادي يقدم خدمة عامة منتظمة للجمهور.",
+    )
+
+    # Raw Sheet text may contain editorial material that is removed before
+    # generation. Recovery must reject the same mismatch the final gate rejects.
+    assert not reel_pipeline._reel_source_topic_aligned(
+        "عقد التوريد الإداري",
+        "عقد توريد مع جهة عامة.\nملاحظة تحريرية: المرفق العام الاقتصادي.",
+    )
+
+
+def test_reel_recovery_alignment_accepts_matching_sanitized_public_copy(monkeypatch):
+    import reel_pipeline
+
+    monkeypatch.setattr(reel_pipeline, "sanitize_topic", lambda value: value.strip())
+    monkeypatch.setattr(reel_pipeline, "sanitize_social_copy", lambda value: value.strip())
+
+    assert reel_pipeline._reel_source_topic_aligned(
+        "فسخ عقد الإيجار",
+        "فسخ عقد الإيجار وآثاره القانونية.",
+    )
+
