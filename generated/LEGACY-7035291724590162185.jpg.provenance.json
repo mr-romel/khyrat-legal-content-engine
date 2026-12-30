@@ -2,36 +2,35 @@
   "topic": "أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري",
   "provider": "PIXABAY_SCENE_STOCK",
   "model": "pixabay-scene-search",
-  "prompt": "PRIMARY VISUAL BRIEF: A mid‑30s civil servant sits at a modest government office desk bathed in soft daylight from a nearby window. On the desk are two official‑looking papers spread side by side: a thick personnel file and a single‑page termination decision. The employee, in a plain white shirt, leans forward, holding a pen, eyes fixed as they align the documents to compare the stated reasons with the recorded facts. Behind them a metal filing cabinet and a small potted plant complete the everyday office setting. The camera is positioned at eye level, capturing a medium shot\\nLEGAL TOPIC: أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Pharaonic,\nPOST-SPECIFIC VISUAL VARIATION: camera: close-up evidence detail, shallow depth of field, subject fills the frame. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: d363e6882223",
-  "prompt_sha256": "21a3b245f272df3b88327f5ad6f4d7931adcf322a2e8dfa13c1104bcf5d01c9b",
-  "image_sha256": "dbdba1ede5e5f337660c19ccec9f6df62c4e78ccd8106dc6106b18a93a824e07",
+  "prompt": "PRIMARY VISUAL BRIEF: A close‑up, slightly elevated view of a tidy government office desk. The focal point is a pair of hands: the right hand holds an official‑looking termination notice (paper edges crisp, text indistinct), while the left hand rests on an open legal code book opened to a relevant article. Beside them lie a neat stack of additional paperwork, a closed folder, a black ballpoint pen, and a steaming coffee mug. A small desk lamp casts warm, directional light onto the documents, while soft natural light filters in from a window to the left, creating gentle shadow\\nLEGAL TOPIC: أسباب إلغاء قرار إنهاء خدمة الموظف العام أمام القضاء الإداري\\nCreate one photorealistic editorial image. The exact subject and action above must dominate the frame, be immediately recognizable, and use a setting appropriate to the described scene, with realistic contemporary Egyptian settings where relevant. Do not replace the scene with a generic lawyer portrait, courthouse, scales, gavel, handshake, generic paperwork, or unrelated office. No readable text, letters, numbers, logos, seals, signatures, watermarks, signage, captions, invented legal documents, or invented document writing. CAST RULE: Do not depict any woman or girl anywhere, including background, reflections, photographs, posters, silhouettes, or crowds. If a person is essential, depict adult men only. Prefer a people-free scene whenever the legal situation can be communicated clearly without a person; use people only when they are essential to the exact described action. STRICT PUBLIC-FIGURE EXCLUSION: Do not depict or imitate any current or former head of state, president, prime minister, monarch, political leader, or senior government official, including portraits, photographs, screens, posters, statues, caricatures, or silhouettes. No ancient Egyptian, Phar\nPOST-SPECIFIC VISUAL VARIATION: camera: low oblique angle, foreground object prominent, realistic depth and perspective. Distinct composition, not a recolor, crop, or near-duplicate. VISUAL ID: f06fb73dc50d",
+  "prompt_sha256": "e917ece4f675407c0236c5a0613402bf053b9ec90fecf470c4c0312284e92da0",
+  "image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b",
   "image_path": "generated/LEGACY-7035291724590162185.jpg",
-  "visual_description": "A mid‑30s civil servant sits at a modest government office desk bathed in soft daylight from a nearby window. On the desk are two official‑looking papers spread side by side: a thick personnel file and a single‑page termination decision. The employee, in a plain white shirt, leans forward, holding a pen, eyes fixed as they align the documents to compare the stated reasons with the recorded facts. Behind them a metal filing cabinet and a small potted plant complete the everyday office setting. The camera is positioned at eye level, capturing a medium shot that frames the person, the desk, and the papers, with natural light gently illuminating the scene. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): WOMEN_DETECTED: Forbidden content. | SCENE_MISMATCH: Failed to render the office desk scene. | GENERATED_TEXT: Prominent gibberish text on the blue folder. | FAILED_INSTRUCTIONS: Did not preserve the required desk/prop setup. | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
+  "visual_description": "A close‑up, slightly elevated view of a tidy government office desk. The focal point is a pair of hands: the right hand holds an official‑looking termination notice (paper edges crisp, text indistinct), while the left hand rests on an open legal code book opened to a relevant article. Beside them lie a neat stack of additional paperwork, a closed folder, a black ballpoint pen, and a steaming coffee mug. A small desk lamp casts warm, directional light onto the documents, while soft natural light filters in from a window to the left, creating gentle shadows on the wooden surface. The composition centers on the hands and papers, emphasizing the careful comparison of the termination decision with the legal reference. No visible text, logos, or numbers appear. QA CORRECTION — FIX ONLY THE IDENTIFIED DEFECT: IMAGE_QA_REJECTED_BLOCKED: no image passed semantic QA after 3 attempt(s): PROHIBITED_CAST_WOMAN | TOTAL_MISMATCH_WITH_VISUAL_BRIEF | Composition advisory below 55. | Relevance advisory below 72. | Overall advisory below 60. PRESERVE THE ORIGINAL VISUAL BRIEF: Keep every required subject, person, action, setting, interaction, and legal prop stated above. Do not remove requested people or hands, do not replace the scene with a still life, and do not add new exclusions. Change only what is necessary to correct the QA findings.",
   "aspect_ratio": "4:5",
   "width": 1024,
   "height": 1280,
-  "qa_decision": "PASS",
+  "qa_decision": "REGENERATE",
   "source_metadata": {
     "source": "Pixabay",
-    "title": "binder, file-binder, ring-binder, archive, filing, document, office, organization, administration, record, registry, folder, spine, close-up, row, yellow, green, beige, storage, sorting",
-    "source_page": "https://pixabay.com/photos/folder-federal-folder-filing-626331/",
-    "source_url": "https://pixabay.com/get/g66f9e65c77625470dd452bde1b77424b5a6ac1e00b84ecd16bad781e6d089beba0403087450fa6845f37259a5e57494d22672e7e55051b96765e4fa23d8b4a82_1280.jpg",
+    "title": "businesswoman, office, paperwork, folder, binder, document, overworked, overwhelmed, stress, tired, busy, professional, worker, clerk, corporate, fatigue, burden, glasses, isolated, portrait",
+    "source_page": "https://pixabay.com/photos/clerk-business-business-woman-busy-18915/",
+    "source_url": "https://pixabay.com/get/g70daa752a37392cfe2b2b77d76555e725420a81f2994a68b525e5c00bbfb15454bae140c79ba827716d703e21f14d52f_1280.jpg",
     "license": "Pixabay Content License",
-    "artist": "422737",
+    "artist": "PublicDomainPictures",
     "attribution_required": "false",
-    "search_query": "administrative investigation personnel file office paperwork legal investigation record",
-    "image_id": "626331"
+    "search_query": "legal investigation record office paperwork documents government office personnel file",
+    "image_id": "18915"
   },
   "qa_model": "gemini-3.1-flash-lite",
-  "qa_overall_score": 20,
+  "qa_overall_score": 25,
   "qa_relevance_score": 20,
   "qa_issues": [
-    "SCENE_MISMATCH: The generated image is a still life of folders instead of the requested office scene with a person.",
-    "FAILED_INSTRUCTIONS: Did not preserve the required desk/prop/person setup.",
+    "PROHIBITED_CAST_WOMAN",
+    "TOTAL_MISMATCH_WITH_VISUAL_BRIEF",
     "Composition advisory below 55.",
     "Relevance advisory below 72.",
-    "Overall advisory below 60.",
-    "Model regeneration request was based on advisory scores, incomplete scene details, or subjective composition; no concrete publication-blocking defect was identified."
+    "Overall advisory below 60."
   ],
-  "qa_checked_image_sha256": "dbdba1ede5e5f337660c19ccec9f6df62c4e78ccd8106dc6106b18a93a824e07"
+  "qa_checked_image_sha256": "fd6f30bb7ea17ab65be87476812b266c888dcc7f0c3f70486a0d4315c140a52b"
 }
