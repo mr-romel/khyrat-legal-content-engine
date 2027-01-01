@@ -581,46 +581,6 @@
       "next_retry_at": "2027-01-01T06:21:19.802182+00:00"
     },
     {
-      "id": "1760503798989257410",
-      "title": "قرارات وزارة الإسكان للمشروعات التراثية في مصر: دليل عملي",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 12,
-      "failed_at": "2026-12-31T19:50:22.628204+00:00",
-      "next_retry_at": "2027-01-01T19:50:22.628204+00:00"
-    },
-    {
-      "id": "1753142752923375279",
-      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام وكيفية الطعن عليه",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 12,
-      "failed_at": "2026-12-31T19:50:27.245064+00:00",
-      "next_retry_at": "2027-01-01T19:50:27.245064+00:00"
-    },
-    {
-      "id": "5389530139842838909",
-      "title": "ترخيص البناء في المناطق التراثية بمصر: الأثر القانوني وضوابط الإسكان",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 12,
-      "failed_at": "2026-12-31T19:50:41.134734+00:00",
-      "next_retry_at": "2027-01-01T19:50:41.134734+00:00"
-    },
-    {
-      "id": "2510718362386023998",
-      "title": "تطوير العقارات التراثية بمصر: الضوابط القانونية وموافقات الإسكان",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 12,
-      "failed_at": "2026-12-31T19:50:57.163028+00:00",
-      "next_retry_at": "2027-01-01T19:50:57.163028+00:00"
-    },
-    {
-      "id": "2503040006821519100",
-      "title": "انتهاء خدمة الموظف العام: 3 علامات تحذيرية قبل اتخاذ القرار",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 12,
-      "failed_at": "2026-12-31T19:51:20.452474+00:00",
-      "next_retry_at": "2027-01-01T19:51:20.452474+00:00"
-    },
-    {
       "id": "6992987641499150961",
       "title": "كيف تؤثر قرارات وزارة الإسكان على المشروعات في المناطق التراثية بمصر؟",
       "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
@@ -659,6 +619,46 @@
       "attempts": 10,
       "failed_at": "2027-01-01T06:54:19.361411+00:00",
       "next_retry_at": "2027-01-02T06:54:19.361411+00:00"
+    },
+    {
+      "id": "1760503798989257410",
+      "title": "قرارات وزارة الإسكان للمشروعات التراثية في مصر: دليل عملي",
+      "error": "Legal citation validation blocked legacy article rewrite: إحالة قانونية دقيقة لم تظهر حرفيًا في أدلة المصادر المسترجعة: قانون رقم 106 لسنة 1976",
+      "attempts": 13,
+      "failed_at": "2027-01-01T19:52:53.897598+00:00",
+      "next_retry_at": "2027-01-02T19:52:53.897598+00:00"
+    },
+    {
+      "id": "1753142752923375279",
+      "title": "أسباب بطلان قرار إنهاء خدمة الموظف العام وكيفية الطعن عليه",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 13,
+      "failed_at": "2027-01-01T19:52:56.038865+00:00",
+      "next_retry_at": "2027-01-02T19:52:56.038865+00:00"
+    },
+    {
+      "id": "5389530139842838909",
+      "title": "ترخيص البناء في المناطق التراثية بمصر: الأثر القانوني وضوابط الإسكان",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 13,
+      "failed_at": "2027-01-01T19:53:09.286820+00:00",
+      "next_retry_at": "2027-01-02T19:53:09.286820+00:00"
+    },
+    {
+      "id": "2510718362386023998",
+      "title": "تطوير العقارات التراثية بمصر: الضوابط القانونية وموافقات الإسكان",
+      "error": "NO_TOPIC_SPECIFIC_IMAGE: all credential-ready stock providers failed. Openverse=Openverse returned no openly licensed scene images for: heritage building historic building preservation housing project urban planning تطوير العقارات; Wikimedia=Wikimedia Commons returned no scene matches for: heritage building historic building preservation housing project urban planning تطوير العقارات; Pixabay=PIXABAY_API_KEY is missing; add it as a GitHub Actions secret.",
+      "attempts": 13,
+      "failed_at": "2027-01-01T19:53:56.621136+00:00",
+      "next_retry_at": "2027-01-02T19:53:56.621136+00:00"
+    },
+    {
+      "id": "2503040006821519100",
+      "title": "انتهاء خدمة الموظف العام: 3 علامات تحذيرية قبل اتخاذ القرار",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 13,
+      "failed_at": "2027-01-01T19:54:19.489004+00:00",
+      "next_retry_at": "2027-01-02T19:54:19.489004+00:00"
     }
   ],
   "last_batch_success_count": 0,
