@@ -541,38 +541,6 @@
       "next_retry_at": "2026-12-25T18:01:27.578965+00:00"
     },
     {
-      "id": "6001633171376243145",
-      "title": "كيف تؤثر قرارات وزارة الإسكان على مشاريع التراث في مصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 8,
-      "failed_at": "2026-12-31T06:20:28.704022+00:00",
-      "next_retry_at": "2027-01-01T06:20:28.704022+00:00"
-    },
-    {
-      "id": "1311815244894057488",
-      "title": "قرارات وزارة الإسكان لمشاريع التراث في مصر: دليل المستثمر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 8,
-      "failed_at": "2026-12-31T06:20:47.501891+00:00",
-      "next_retry_at": "2027-01-01T06:20:47.501891+00:00"
-    },
-    {
-      "id": "2876092186181111241",
-      "title": "3 ثغرات قانونية تُبطل قرار إنهاء خدمة الموظف العام في مصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 8,
-      "failed_at": "2026-12-31T06:20:52.138288+00:00",
-      "next_retry_at": "2027-01-01T06:20:52.138288+00:00"
-    },
-    {
-      "id": "7366667388125681834",
-      "title": "الأثر القانوني لقرارات وزارة الإسكان على تطوير العقارات التراثية بمصر",
-      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
-      "attempts": 8,
-      "failed_at": "2026-12-31T06:21:06.321357+00:00",
-      "next_retry_at": "2027-01-01T06:21:06.321357+00:00"
-    },
-    {
       "id": "3738692353509247336",
       "title": "التراث العقاري في مصر: خطوات مشروعك وفق قرارات وزارة الإسكان",
       "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
@@ -659,6 +627,46 @@
       "attempts": 13,
       "failed_at": "2027-01-01T19:54:19.489004+00:00",
       "next_retry_at": "2027-01-02T19:54:19.489004+00:00"
+    },
+    {
+      "id": "4370116313892930917",
+      "title": "الحد الأدنى للأجور للقطاع الخاص بمصر: الحل القانوني والإجراءات",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 1,
+      "failed_at": "2027-01-02T06:11:29.719604+00:00",
+      "next_retry_at": "2027-01-02T12:11:29.719604+00:00"
+    },
+    {
+      "id": "6001633171376243145",
+      "title": "كيف تؤثر قرارات وزارة الإسكان على مشاريع التراث في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 9,
+      "failed_at": "2027-01-02T06:11:43.970241+00:00",
+      "next_retry_at": "2027-01-03T06:11:43.970241+00:00"
+    },
+    {
+      "id": "1311815244894057488",
+      "title": "قرارات وزارة الإسكان لمشاريع التراث في مصر: دليل المستثمر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 9,
+      "failed_at": "2027-01-02T06:11:57.056958+00:00",
+      "next_retry_at": "2027-01-03T06:11:57.056958+00:00"
+    },
+    {
+      "id": "2876092186181111241",
+      "title": "3 ثغرات قانونية تُبطل قرار إنهاء خدمة الموظف العام في مصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 9,
+      "failed_at": "2027-01-02T06:11:58.876849+00:00",
+      "next_retry_at": "2027-01-03T06:11:58.876849+00:00"
+    },
+    {
+      "id": "7366667388125681834",
+      "title": "الأثر القانوني لقرارات وزارة الإسكان على تطوير العقارات التراثية بمصر",
+      "error": "No retrieved, topic-relevant Egyptian primary/official legal source; legacy article left unchanged for a later retry.",
+      "attempts": 9,
+      "failed_at": "2027-01-02T06:12:10.540667+00:00",
+      "next_retry_at": "2027-01-03T06:12:10.540667+00:00"
     }
   ],
   "last_batch_success_count": 0,
